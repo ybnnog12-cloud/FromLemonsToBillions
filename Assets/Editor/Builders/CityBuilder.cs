@@ -107,6 +107,8 @@ namespace Lemons.Editor.Builders
         private static readonly Color GlassDark = new Color(0.22f, 0.28f, 0.38f);
         private static readonly Color Pole = new Color(0.2f, 0.35f, 0.4f);
         private static readonly Color Leaf = new Color(0.35f, 0.7f, 0.35f);
+        /// <summary>Alfa 0 en el color de vértice: el shader toon lo mece con el viento.</summary>
+        private static Color Sway(Color c) { c.a = 0; return c; }
         private static readonly Color Trunk = new Color(0.62f, 0.45f, 0.3f);
         private static readonly Color Terracotta = new Color(0.82f, 0.42f, 0.3f);
 
@@ -287,6 +289,7 @@ namespace Lemons.Editor.Builders
             var r = WorldRect();
             // Mar: un plano grande al sur (y bajo toda la ciudad, por si se asoma algo).
             var sea = kit.Mat("Sea", p.sea, 0.5f, 0.6f);
+            sea.SetFloat("_Water", 1f);
             sea.SetShaderPassEnabled("SRPDefaultUnlit", false);
             var seaGo = kit.Part("Sea", root, kit.Box(new Vector3(2400, 0.1f, 1400), 0.01f), sea, new Vector3(r.center.x, -0.4f, r.yMin + 120 - 700));
             seaGo.isStatic = true;
@@ -586,8 +589,8 @@ namespace Lemons.Editor.Builders
         {
             float h = 2.6f + (float)rng.NextDouble() * 1.4f;
             b.Cyl(body, at + new Vector3(0, h / 2, 0), 0.18f, h, Trunk, 8, 0.13f);
-            b.Ball(body, at + new Vector3(0, h + 0.9f, 0), 1.6f, new Vector3(1, 0.9f, 1), Leaf * (0.9f + 0.2f * (float)rng.NextDouble()));
-            b.Ball(body, at + new Vector3(0.7f, h + 0.3f, 0.4f), 1.0f, Vector3.one, Leaf * 0.9f);
+            b.Ball(body, at + new Vector3(0, h + 0.9f, 0), 1.6f, new Vector3(1, 0.9f, 1), Sway(Leaf * (0.9f + 0.2f * (float)rng.NextDouble())));
+            b.Ball(body, at + new Vector3(0.7f, h + 0.3f, 0.4f), 1.0f, Vector3.one, Sway(Leaf * 0.9f));
             Col(at + new Vector3(0, 1.5f, 0), new Vector3(0.4f, 3, 0.4f));
         }
 
@@ -597,7 +600,7 @@ namespace Lemons.Editor.Builders
             for (int k = 0; k < 5; k++)
             {
                 var dir = Quaternion.Euler(0, k * 72 + (float)rng.NextDouble() * 20, 0) * Vector3.right;
-                b.Ball(body, at + dir * 1.0f + new Vector3(0, 4.4f, 0), 1.0f, new Vector3(1.6f, 0.3f, 0.6f), Leaf);
+                b.Ball(body, at + dir * 1.0f + new Vector3(0, 4.4f, 0), 1.0f, new Vector3(1.6f, 0.3f, 0.6f), Sway(Leaf));
             }
             Col(at + new Vector3(0, 1.5f, 0), new Vector3(0.35f, 3, 0.35f));
         }

@@ -128,6 +128,29 @@ namespace Lemons.Game
             yield return Wait(1.6f);
             yield return Shot("m45-milestone-after");
 
+            // Calidad gráfica: Alto y Bajo desde la calle del puesto, con tiempo medio por fotograma.
+            foreach (var q in new[] { Lemons.Core.Settings.GraphicsQuality.High, Lemons.Core.Settings.GraphicsQuality.Low })
+            {
+                var gs = boot.Ctx.Settings.Clone();
+                gs.Graphics = q;
+                boot.ApplySettings(gs);
+                Look(new Vector3(-9f, 0.15f, 2.5f), new Vector3(2f, 3.5f, 14f));
+                yield return Wait(0.5f);
+                int frames = 0; float t0 = Time.realtimeSinceStartup;
+                while (Time.realtimeSinceStartup - t0 < 3f) { frames++; yield return null; }
+                Debug.Log($"[Lemons] Calidad {q}: {frames / (Time.realtimeSinceStartup - t0):0.0} FPS (render por software en la máquina de capturas)");
+                yield return Shot("m45-quality-" + q.ToString().ToLowerInvariant());
+            }
+            var auto = boot.Ctx.Settings.Clone();
+            auto.Graphics = null;
+            boot.ApplySettings(auto);
+
+            // El mar con destellos y los árboles al viento.
+            // Fila 26: el paseo marítimo; al sur, el mar.
+            Look(TileWorld(11, 26) + new Vector3(0, 0, 4f), TileWorld(13, 28) + Vector3.down * 1f);
+            yield return Wait(1.0f);
+            yield return Shot("m45-sea");
+
             // Los demás locales con sus artículos.
             sim.State.Money += 50_000_000;
             foreach (var d in sim.Data.City.DistrictDefs) sim.Execute(new BuyPermitCommand { DistrictId = d.Id });

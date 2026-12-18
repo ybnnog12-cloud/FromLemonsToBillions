@@ -2031,6 +2031,26 @@ MonoBehaviour:
     m_Localized: "{0} level {1}: \xD7{2} per sale!"
     m_Metadata:
       m_Items: []
+  - m_Id: 132326885801984
+    m_Localized: Graphics quality
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132326910967808
+    m_Localized: Automatic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132326910967809
+    m_Localized: Low (fastest)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132326910967810
+    m_Localized: Medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132326910967811
+    m_Localized: High (prettiest)
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

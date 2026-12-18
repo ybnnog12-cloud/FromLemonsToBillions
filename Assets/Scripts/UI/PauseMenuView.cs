@@ -67,6 +67,12 @@ namespace Lemons.UI
             shape.RegisterValueChangedCallback(_ => { current.Crosshair = (CrosshairShape)shape.index; Emit(); });
             scroll.Add(shape);
 
+            // Calidad gráfica: automática o fija.
+            var qualities = new List<string> { Loc.T("graphics.auto"), Loc.T("graphics.low"), Loc.T("graphics.medium"), Loc.T("graphics.high") };
+            var quality = new DropdownField(Loc.T("settings.graphics"), qualities, current.Graphics.HasValue ? (int)current.Graphics.Value + 1 : 0) { name = "graphics" };
+            quality.RegisterValueChangedCallback(_ => { current.Graphics = quality.index == 0 ? (GraphicsQuality?)null : (GraphicsQuality)(quality.index - 1); Emit(); });
+            scroll.Add(quality);
+
             AddToggle(scroll, "settings.motionBlur", current.MotionBlur, v => current.MotionBlur = v);
             AddToggle(scroll, "settings.reduceFlashes", current.ReduceFlashes, v => current.ReduceFlashes = v);
 

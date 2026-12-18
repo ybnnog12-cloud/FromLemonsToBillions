@@ -23,6 +23,7 @@ namespace Lemons.Game.Rendering
         [SerializeField] private float sunYaw = -35f;
 
         private static readonly int NightId = Shader.PropertyToID("_LemonsNight");
+        private static readonly int WindId = Shader.PropertyToID("_LemonsWind");
         private Material sky;
         private float skyExposure = 1.2f, fogStart, fogEnd, weatherBlend, heatBlend;
         private Color skyTint, daySun, dayAmbientSky, dayAmbientEquator, dayAmbientGround, dayFog;
@@ -54,6 +55,7 @@ namespace Lemons.Game.Rendering
         private void OnDestroy()
         {
             Shader.SetGlobalFloat(NightId, 0);
+            Shader.SetGlobalFloat(WindId, 0);
             if (sky != null) Destroy(sky);
         }
 
@@ -96,6 +98,8 @@ namespace Lemons.Game.Rendering
                 if (sky.HasProperty("_SkyTint")) sky.SetColor("_SkyTint", Color.Lerp(skyTint, grey, weatherBlend * 0.7f));
             }
             Shader.SetGlobalFloat(NightId, Night);
+            // Viento: brisa suave que sopla más fuerte con lluvia.
+            Shader.SetGlobalFloat(WindId, Mathf.Lerp(0.07f, 0.2f, weatherBlend));
 
             if (rain != null)
             {

@@ -662,7 +662,9 @@ namespace Lemons.Editor.Builders
                     {
                         case "fountain":
                             kit.Part("Basin", m, kit.Cyl(3f, 0.7f, 24), stone, new Vector3(0, 0.35f, 0));
-                            kit.Part("Water", m, kit.Cyl(2.7f, 0.06f, 24), kit.Mat("FountainWater", new Color(0.45f, 0.78f, 0.95f), 0.5f, 0.6f), new Vector3(0, 0.66f, 0));
+                            var fw = kit.Mat("FountainWater", new Color(0.45f, 0.78f, 0.95f), 0.5f, 0.6f);
+                            fw.SetFloat("_Water", 1f);
+                            kit.Part("Water", m, kit.Cyl(2.7f, 0.06f, 24), fw, new Vector3(0, 0.66f, 0));
                             kit.Part("Pillar", m, kit.Cyl(0.35f, 2.2f, 12), stone, new Vector3(0, 1.8f, 0));
                             kit.Part("Lemon", m, kit.Ball(1.0f, new Vector3(1.35f, 1, 1)), kit.Mat("Lemon", new Color(1f, 0.88f, 0.15f), 0.35f, 0.3f), new Vector3(0, 3.6f, 0));
                             kit.Part("Leaf", m, kit.Ball(0.4f, new Vector3(1.6f, 0.4f, 0.6f)), kit.Mat("LemonLeaf", new Color(0.35f, 0.7f, 0.3f), 0.2f, 0.1f), new Vector3(0.6f, 4.5f, 0), new Vector3(0, 0, 30));

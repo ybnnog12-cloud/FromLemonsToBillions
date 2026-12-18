@@ -19,6 +19,7 @@ Shader "Lemons/Toon"
         _OutlineColor ("Color de contorno", Color) = (0.06, 0.05, 0.08, 1)
         _OutlineWidth ("Grosor de contorno (px a 1080p)", Range(0, 8)) = 2.2
         [HDR] _EmissionColor ("Emisión (ventanas y farolas de noche)", Color) = (0, 0, 0, 1)
+        _Water ("Destellos de agua", Range(0, 1)) = 0
     }
 
     SubShader
@@ -43,9 +44,23 @@ Shader "Lemons/Toon"
             half4 _OutlineColor;
             half _OutlineWidth;
             half4 _EmissionColor;
+            half _Water;
         CBUFFER_END
         // Global: 0 de día, 1 de noche (lo pone DayNightCycle). Las ventanas y farolas solo brillan de noche.
         half _LemonsNight;
+        // Global: fuerza del viento en metros (la pone DayNightCycle según el clima).
+        half _LemonsWind;
+
+        // Vaivén con el viento: solo los vértices con alfa de color < 0,5 (copas de árboles, palmeras).
+        float3 LemonsSway(float3 ws, half alpha)
+        {
+            half w = saturate((0.5 - alpha) * 2.0) * _LemonsWind;
+            float ph = _Time.y * 1.7 + ws.x * 0.13 + ws.z * 0.09;
+            ws.x += sin(ph) * w;
+            ws.z += sin(ph * 0.8 + 1.3) * w * 0.6;
+            return ws;
+        }
+
         ENDHLSL
 
         Pass
@@ -88,12 +103,12 @@ Shader "Lemons/Toon"
                 Varyings o = (Varyings)0;
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_TRANSFER_INSTANCE_ID(v, o);
-                VertexPositionInputs p = GetVertexPositionInputs(v.positionOS.xyz);
-                o.positionCS = p.positionCS;
-                o.positionWS = p.positionWS;
+                float3 ws = LemonsSway(TransformObjectToWorld(v.positionOS.xyz), v.color.a);
+                o.positionCS = TransformWorldToHClip(ws);
+                o.positionWS = ws;
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
                 o.color = v.color;
-                o.fog = ComputeFogFactor(p.positionCS.z);
+                o.fog = ComputeFogFactor(o.positionCS.z);
                 return o;
             }
 
@@ -125,6 +140,16 @@ Shader "Lemons/Toon"
                 col += rim * _RimStrength * _RimColor.rgb;
                 col += _EmissionColor.rgb * i.color.rgb * _LemonsNight;
 
+                // Agua: destellos que se mueven con el oleaje.
+                if (_Water > 0)
+                {
+                    float2 q = i.positionWS.xz;
+                    half wave = sin(q.x * 0.35 + _Time.y * 1.3 + sin(q.y * 0.22 + _Time.y * 0.9) * 2.2)
+                              * sin(q.y * 0.41 - _Time.y * 1.1 + sin(q.x * 0.17) * 1.7);
+                    half glint = smoothstep(0.82, 0.97, wave);
+                    col = lerp(col, col * 0.9, saturate(-wave) * 0.4) + glint * _Water * light.color * 0.6;
+                }
+
                 col = MixFog(col, i.fog);
                 return half4(col, 1);
             }
@@ -148,6 +173,7 @@ Shader "Lemons/Toon"
             {
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
+                half4 color : COLOR;
                 float4 smoothNormal : TEXCOORD3;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
@@ -166,7 +192,7 @@ Shader "Lemons/Toon"
                 UNITY_TRANSFER_INSTANCE_ID(v, o);
                 // Normal suavizada (sin huecos en aristas duras) si la malla la trae; si no, la normal normal.
                 float3 nOS = dot(v.smoothNormal.xyz, v.smoothNormal.xyz) > 0.01 ? v.smoothNormal.xyz : v.normalOS;
-                float4 posCS = TransformObjectToHClip(v.positionOS.xyz);
+                float4 posCS = TransformWorldToHClip(LemonsSway(TransformObjectToWorld(v.positionOS.xyz), v.color.a));
                 float3 nWS = TransformObjectToWorldNormal(nOS);
                 float2 nCS = mul((float3x3)GetWorldToHClipMatrix(), nWS).xy;
                 float len = max(length(nCS), 1e-4);
@@ -208,13 +234,14 @@ Shader "Lemons/Toon"
             {
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
+                half4 color : COLOR;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             float4 Vert(Attributes v) : SV_POSITION
             {
                 UNITY_SETUP_INSTANCE_ID(v);
-                float3 positionWS = TransformObjectToWorld(v.positionOS.xyz);
+                float3 positionWS = LemonsSway(TransformObjectToWorld(v.positionOS.xyz), v.color.a);
                 float3 normalWS = TransformObjectToWorldNormal(v.normalOS);
             #if _CASTING_PUNCTUAL_LIGHT_SHADOW
                 float3 lightDir = normalize(_LightPosition - positionWS);
@@ -245,13 +272,14 @@ Shader "Lemons/Toon"
             struct Attributes
             {
                 float4 positionOS : POSITION;
+                half4 color : COLOR;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             float4 Vert(Attributes v) : SV_POSITION
             {
                 UNITY_SETUP_INSTANCE_ID(v);
-                return TransformObjectToHClip(v.positionOS.xyz);
+                return TransformWorldToHClip(LemonsSway(TransformObjectToWorld(v.positionOS.xyz), v.color.a));
             }
 
             half Frag() : SV_Target { return 0; }
@@ -274,6 +302,7 @@ Shader "Lemons/Toon"
             {
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
+                half4 color : COLOR;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -287,7 +316,7 @@ Shader "Lemons/Toon"
             {
                 Varyings o;
                 UNITY_SETUP_INSTANCE_ID(v);
-                o.positionCS = TransformObjectToHClip(v.positionOS.xyz);
+                o.positionCS = TransformWorldToHClip(LemonsSway(TransformObjectToWorld(v.positionOS.xyz), v.color.a));
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
                 return o;
             }

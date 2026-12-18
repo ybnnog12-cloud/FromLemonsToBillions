@@ -2,6 +2,7 @@ using Lemons.Core;
 using Lemons.Core.Data;
 using Lemons.Core.Economy;
 using Lemons.Core.Events;
+using Lemons.Core.Settings;
 using Lemons.Core.Shop;
 using Lemons.Core.Simulation;
 using Lemons.Core.Tutorial;
@@ -162,6 +163,28 @@ namespace Lemons.Tests
             var d = TestData.Fresh();
             d.Shop.Items[0].Cost = 0;
             CollectionAssert.IsNotEmpty(DataValidator.Validate(d));
+        }
+
+        [Test]
+        public void GraphicsAutoPicksLowOnIntegratedGpus()
+        {
+            var s = new GameSettings();
+            Assert.IsNull(s.Graphics);
+            Assert.IsTrue(GameSettings.IsWeakGpu("Intel(R) UHD Graphics 600", 4096));
+            Assert.IsTrue(GameSettings.IsWeakGpu("Some GPU", 1024));
+            Assert.IsFalse(GameSettings.IsWeakGpu("Radeon RX 6600", 8192));
+            Assert.AreEqual(GraphicsQuality.Low, s.ResolveGraphics(true));
+            Assert.AreEqual(GraphicsQuality.High, s.ResolveGraphics(false));
+            s.Graphics = GraphicsQuality.Medium;
+            Assert.AreEqual(GraphicsQuality.Medium, s.ResolveGraphics(true));
+        }
+
+        [Test]
+        public void GraphicsOutOfRangeFallsBackToAuto()
+        {
+            var s = new GameSettings { Graphics = (GraphicsQuality)42 }.Sanitize();
+            Assert.IsNull(s.Graphics);
+            Assert.AreEqual(GraphicsQuality.High, new GameSettings { Graphics = GraphicsQuality.High }.Sanitize().Graphics);
         }
     }
 }

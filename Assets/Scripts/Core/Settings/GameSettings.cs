@@ -5,6 +5,9 @@ namespace Lemons.Core.Settings
 {
     public enum CrosshairShape { Dot = 0, Cross = 1, Circle = 2, None = 3 }
 
+    /// <summary>Calidad gráfica. Bajo está pensado para gráficas integradas (≥ 30 FPS en la calle del puesto).</summary>
+    public enum GraphicsQuality { Low = 0, Medium = 1, High = 2 }
+
     /// <summary>
     /// Ajustes del jugador, incluidas las opciones de confort obligatorias de §4.
     /// Los rangos vienen del diseño (no son balance), por eso viven aquí y no en JSON.
@@ -29,6 +32,8 @@ namespace Lemons.Core.Settings
         public bool ReduceFlashes { get; set; }
         /// <summary>Null = el idioma del sistema (español si es español, si no inglés).</summary>
         public Language? Language { get; set; }
+        /// <summary>Null = automático: Bajo en gráficas integradas o con poca memoria, Alto en el resto.</summary>
+        public GraphicsQuality? Graphics { get; set; }
 
         /// <summary>Corrige valores fuera de rango (archivo editado a mano o de otra versión).</summary>
         public GameSettings Sanitize()
@@ -39,6 +44,7 @@ namespace Lemons.Core.Settings
             CrosshairSize = Clamp(CrosshairSize, CrosshairSizeMin, CrosshairSizeMax, 1f);
             if (!Enum.IsDefined(typeof(CrosshairShape), Crosshair)) Crosshair = CrosshairShape.Dot;
             if (Language.HasValue && !Enum.IsDefined(typeof(Language), Language.Value)) Language = null;
+            if (Graphics.HasValue && !Enum.IsDefined(typeof(GraphicsQuality), Graphics.Value)) Graphics = null;
             Version = CurrentVersion;
             return this;
         }
@@ -48,6 +54,13 @@ namespace Lemons.Core.Settings
         /// <summary>Idioma efectivo a partir del código ISO del sistema ("es", "en"...).</summary>
         public Language ResolveLanguage(string systemIsoCode) =>
             Language ?? (string.Equals(systemIsoCode, "es", StringComparison.OrdinalIgnoreCase) ? Format.Language.Spanish : Format.Language.English);
+
+        /// <summary>Calidad efectiva: la elegida o, en automático, según la gráfica del equipo.</summary>
+        public GraphicsQuality ResolveGraphics(bool weakGpu) => Graphics ?? (weakGpu ? GraphicsQuality.Low : GraphicsQuality.High);
+
+        /// <summary>Gráfica floja: integrada (Intel, la mayoría) o con menos de 2 GB propios.</summary>
+        public static bool IsWeakGpu(string deviceName, int memoryMb) =>
+            memoryMb < 2048 || (deviceName != null && deviceName.IndexOf("Intel", StringComparison.OrdinalIgnoreCase) >= 0);
 
         private static float Clamp(float v, float min, float max, float fallback) =>
             float.IsNaN(v) || float.IsInfinity(v) ? fallback : Math.Max(min, Math.Min(max, v));

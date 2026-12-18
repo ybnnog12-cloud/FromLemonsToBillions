@@ -2039,6 +2039,26 @@ MonoBehaviour:
     m_Localized: "{0} nivel {1}: \xA1\xD7{2} por venta!"
     m_Metadata:
       m_Items: []
+  - m_Id: 132326885801984
+    m_Localized: "Calidad gr\xE1fica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132326910967808
+    m_Localized: "Autom\xE1tica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132326910967809
+    m_Localized: "Baja (m\xE1s fluida)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132326910967810
+    m_Localized: Media
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132326910967811
+    m_Localized: "Alta (m\xE1s bonita)"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

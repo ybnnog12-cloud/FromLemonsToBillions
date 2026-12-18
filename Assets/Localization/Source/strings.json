@@ -2464,6 +2464,31 @@
       "key": "milestone.ticket",
       "en": "{0} level {1}: ×{2} per sale!",
       "es": "{0} nivel {1}: ¡×{2} por venta!"
+    },
+    {
+      "key": "settings.graphics",
+      "en": "Graphics quality",
+      "es": "Calidad gráfica"
+    },
+    {
+      "key": "graphics.auto",
+      "en": "Automatic",
+      "es": "Automática"
+    },
+    {
+      "key": "graphics.low",
+      "en": "Low (fastest)",
+      "es": "Baja (más fluida)"
+    },
+    {
+      "key": "graphics.medium",
+      "en": "Medium",
+      "es": "Media"
+    },
+    {
+      "key": "graphics.high",
+      "en": "High (prettiest)",
+      "es": "Alta (más bonita)"
     }
   ]
 }

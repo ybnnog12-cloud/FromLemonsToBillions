@@ -1987,6 +1987,26 @@ MonoBehaviour:
     m_Key: milestone.ticket
     m_Metadata:
       m_Items: []
+  - m_Id: 132326885801984
+    m_Key: settings.graphics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132326910967808
+    m_Key: graphics.auto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132326910967809
+    m_Key: graphics.low
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132326910967810
+    m_Key: graphics.medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132326910967811
+    m_Key: graphics.high
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

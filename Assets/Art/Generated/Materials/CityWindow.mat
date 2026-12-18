@@ -35,6 +35,7 @@ Material:
     - _RimStrength: 0.3
     - _SpecSize: 0.97
     - _SpecStrength: 0.5
+    - _Water: 0
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 1.5, g: 1.25, b: 0.65, a: 1}

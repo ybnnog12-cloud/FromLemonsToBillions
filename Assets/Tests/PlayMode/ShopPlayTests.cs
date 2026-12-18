@@ -1,11 +1,15 @@
 using System.Collections;
 using Lemons.Core.Simulation;
 using Lemons.Game;
+using Lemons.Core.Settings;
 using Lemons.Game.Player;
+using Lemons.Game.Rendering;
 using Lemons.Game.Shop;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
@@ -121,6 +125,33 @@ namespace Lemons.Tests.PlayMode
             yield return null;
             yield return null;
             Assert.IsTrue(View("watch").Shown, "El reloj no está en la muñeca");
+        }
+
+        [UnityTest]
+        public IEnumerator GraphicsQualityChangesRenderScaleAndRestores()
+        {
+            yield return LoadScene();
+            var boot = Object.FindFirstObjectByType<GameBootstrap>();
+            var fx = Object.FindFirstObjectByType<PostFxSettings>();
+            var before = boot.Ctx.Settings.Clone();
+            try
+            {
+                var s = before.Clone();
+                s.Graphics = GraphicsQuality.Low;
+                boot.ApplySettings(s);
+                yield return null;
+                Assert.AreEqual(GraphicsQuality.Low, fx.Current);
+                var urp = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
+                Assert.AreEqual(0.75f, urp.renderScale, 0.001f, "Bajo debería dibujar a menos resolución");
+                Assert.Less(Camera.main.farClipPlane, 300f, "Bajo debería dibujar menos lejos");
+
+                s.Graphics = GraphicsQuality.High;
+                boot.ApplySettings(s);
+                yield return null;
+                Assert.AreEqual(1f, (GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset).renderScale, 0.001f);
+                Assert.GreaterOrEqual(Camera.main.farClipPlane, 300f);
+            }
+            finally { boot.ApplySettings(before); }
         }
     }
 }

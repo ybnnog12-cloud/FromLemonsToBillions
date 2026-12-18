@@ -7,7 +7,9 @@
         "Lemons.UI",
         "Unity.InputSystem",
         "Unity.InputSystem.TestFramework",
-        "UnityEngine.TestRunner"
+        "UnityEngine.TestRunner",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime"
     ],
     "overrideReferences": true,
     "precompiledReferences": [
