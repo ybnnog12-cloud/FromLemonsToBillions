@@ -6,6 +6,8 @@ namespace Lemons.Core.Data
     public sealed class EconomyConfig
     {
         public double TaxRate { get; set; }
+        /// <summary>Descuento fiscal con la bandera "tax_haven" (§6.4, §9.2).</summary>
+        public double TaxHavenDiscount { get; set; } = 0.05;
         public double SecondsPerGameDay { get; set; }
         public double PriceMin { get; set; }
         public double PriceMax { get; set; }
@@ -44,6 +46,18 @@ namespace Lemons.Core.Data
         public int Min { get; set; }
         public int Max { get; set; }
         public double CustomerMult { get; set; }
+        /// <summary>Descuento en permisos municipales (p. ej. 0,75 para tiburón, §9.1).</summary>
+        public double PermitCostMult { get; set; } = 1.0;
+        /// <summary>Descuento en parcelas (§9.1).</summary>
+        public double PlotCostMult { get; set; } = 1.0;
+        /// <summary>Multiplicador de probabilidad de inspecciones.</summary>
+        public double InspectionMult { get; set; } = 1.0;
+        /// <summary>Multiplicador del intervalo entre sabotajes del rival (> 1 = ataca menos).</summary>
+        public double RivalAttackMult { get; set; } = 1.0;
+        /// <summary>Subvención municipal diaria como fracción del beneficio del día (§9.1).</summary>
+        public double DailyGrantFraction { get; set; }
+        /// <summary>False para "Empresario ejemplar": sin atajos turbios ni sobornos.</summary>
+        public bool AllowShady { get; set; } = true;
     }
 
     public sealed class BusinessDef
@@ -101,6 +115,11 @@ namespace Lemons.Core.Data
         public List<VehicleDef> Vehicles { get; set; } = new List<VehicleDef>();
         /// <summary>Bazar El Chollo (shop.json, §11.3). Puede faltar en datos de prueba.</summary>
         public ShopData Shop { get; set; }
+        /// <summary>Eventos de la ciudad actual (events/*.json, §9.2). Puede faltar en datos de prueba.</summary>
+        public EventsData Events { get; set; }
+        /// <summary>El rival Max Profitt (rival.json, §10). Puede faltar en datos de prueba.</summary>
+        public RivalData Rival { get; set; }
+
         public VehicleDef Vehicle(string id)
         {
             for (int i = 0; i < Vehicles.Count; i++) if (Vehicles[i].Id == id) return Vehicles[i];
@@ -135,7 +154,6 @@ namespace Lemons.Core.Data
 
     public sealed class TacosConfig
     {
-        /// <summary>El primero es la base (tortilla) y siempre abre la comanda.</summary>
         public List<string> Ingredients { get; set; } = new List<string>();
         public int OrderMin { get; set; }
         public int OrderMax { get; set; }
@@ -191,39 +209,30 @@ namespace Lemons.Core.Data
         public double MaxSeconds { get; set; }
     }
 
-    /// <summary>Minijuego de limonada (§7.1). Las cantidades son fracciones de vaso/azúcar (0-1).</summary>
     public sealed class LemonadeMinigameConfig
     {
         public double JuiceFillPerSecond { get; set; }
-        /// <summary>Jugo mínimo para pasar a endulzar al soltar.</summary>
         public double JuiceMinToContinue { get; set; }
         public double JuiceGreat { get; set; }
         public double JuicePerfect { get; set; }
-        /// <summary>Por encima de esto el vaso rebosa (derrame).</summary>
         public double JuiceSpill { get; set; }
         public double SugarPerNotch { get; set; }
         public double SugarZoneMin { get; set; }
         public double SugarZoneMax { get; set; }
-        /// <summary>Margen fuera de la zona verde que aún cuenta como "Genial".</summary>
         public double SugarNearMargin { get; set; }
-        /// <summary>Tope del acelerón que dan los niveles de estación a cada fase.</summary>
         public double MaxPhaseSpeedMult { get; set; }
-        /// <summary>Si se agota, se sirve lo que haya.</summary>
         public double MaxSeconds { get; set; }
     }
 
     public sealed class CustomersConfig
     {
         public int MaxQueue { get; set; }
-        /// <summary>Segundos que aguanta el primero de la cola sin que nadie le atienda antes de irse enfadado (0: infinita).</summary>
         public double PatienceSeconds { get; set; }
     }
 
     public sealed class TutorialConfig
     {
-        /// <summary>Meta de ahorro que aparece al terminar el tutorial (§15).</summary>
         public double SaveGoal { get; set; }
-        /// <summary>Mejoras del puesto que hay que comprar antes de que llegue el primo (§6.5 revisado: el principio cuesta más).</summary>
         public int UpgradesBeforeCousin { get; set; } = 1;
     }
 }

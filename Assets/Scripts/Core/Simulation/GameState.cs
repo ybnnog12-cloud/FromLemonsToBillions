@@ -2,6 +2,31 @@ using System.Collections.Generic;
 
 namespace Lemons.Core.Simulation
 {
+    public enum PlotOwner { Free = 0, Player = 1, Rival = 2 }
+
+    public sealed class TimedModifier
+    {
+        public string SourceId { get; set; }
+        /// <summary>Vacío o null = afecta a todos los negocios.</summary>
+        public string BusinessId { get; set; }
+        public double DemandMult { get; set; } = 1.0;
+        public double RemainingSeconds { get; set; }
+    }
+
+    public sealed class PendingDilemma
+    {
+        public string EventId { get; set; }
+        public bool IsSabotage { get; set; }
+        public double CreatedAt { get; set; }
+    }
+
+    public sealed class NewspaperEntry
+    {
+        public int Day { get; set; }
+        public string Key { get; set; }
+        public string Arg { get; set; }
+    }
+
     /// <summary>Estado completo y serializable de una partida (§20.3).</summary>
     public sealed class GameState
     {
@@ -34,6 +59,21 @@ namespace Lemons.Core.Simulation
         public List<string> OwnedItems { get; set; } = new List<string>();
         /// <summary>Último día al que se le sorteó el clima.</summary>
         public int WeatherDay { get; set; }
+
+        // --- M6: Reputación, eventos, periódico, rival y LemonPhone (§9-§10, §14.3) ---
+        public Dictionary<string, PlotOwner> Plots { get; set; } = new Dictionary<string, PlotOwner>();
+        public List<string> Flags { get; set; } = new List<string>();
+        public List<string> ShownEvents { get; set; } = new List<string>();
+        public List<TimedModifier> Modifiers { get; set; } = new List<TimedModifier>();
+        public List<NewspaperEntry> Headlines { get; set; } = new List<NewspaperEntry>();
+        public PendingDilemma Pending { get; set; }
+        public bool PhoneUnlocked { get; set; }
+        public bool RivalArrived { get; set; }
+        public int LastNewspaperDay { get; set; }
+        public double NextEventAt { get; set; }
+        public double NextSabotageAt { get; set; }
+        public double NextRivalPlotAt { get; set; }
+        public int RivalBuyouts { get; set; }
     }
 
     /// <summary>Situación laboral de un negocio (§8.3).</summary>
@@ -43,7 +83,7 @@ namespace Lemons.Core.Simulation
     {
         public string Id { get; set; }
         public double Price { get; set; } = 1.0;
-        /// <summary>Cuota del rival en el barrio del negocio (0-1). Se rellena en M6.</summary>
+        /// <summary>Cuota del rival en el barrio del negocio (0-1).</summary>
         public double RivalShare { get; set; }
         public double NeighbourhoodMult { get; set; } = 1.0;
         /// <summary>Segundos restantes de "Toque del Jefe" (§3.1).</summary>
@@ -57,16 +97,12 @@ namespace Lemons.Core.Simulation
         public double SalesProgress { get; set; }
 
         // --- Plantilla (§8) ---
-        /// <summary>Sueldos respecto al mercado (1 = sueldo de mercado).</summary>
         public double WageMult { get; set; } = 1.0;
         public bool Overtime { get; set; }
-        /// <summary>"Cultura de empresa": mesa de pimpón y fruta los lunes.</summary>
         public bool CulturePerk { get; set; }
         public StrikeStatus Strike { get; set; }
-        /// <summary>Segundos seguidos con la moral media por debajo del umbral de huelga.</summary>
         public double LowMoraleSeconds { get; set; }
         public List<WorkerState> Candidates { get; set; } = new List<WorkerState>();
-        /// <summary>Gerente del negocio (§3.1 paso 4); null si no hay.</summary>
         public WorkerState Manager { get; set; }
 
         public IEnumerable<WorkerState> AllWorkers()
@@ -93,21 +129,14 @@ namespace Lemons.Core.Simulation
     public sealed class WorkerState
     {
         public string Id { get; set; }
-        /// <summary>1-5.</summary>
         public int Speed { get; set; } = 3;
-        /// <summary>0-100.</summary>
         public double Morale { get; set; } = 70;
-        /// <summary>Sueldo pedido al contratar (antes de la política de sueldos y los rasgos).</summary>
         public double SalaryPerDay { get; set; }
         public string Name { get; set; }
-        /// <summary>1-5: propinas y satisfacción.</summary>
         public int Kindness { get; set; } = 3;
-        /// <summary>1-5: cuanto más baja, más "pérdidas de caja".</summary>
         public int Honesty { get; set; } = 3;
         public string TraitId { get; set; }
-        /// <summary>Semilla de su aspecto (cara, pelo, ropa).</summary>
         public int Look { get; set; }
-        /// <summary>El primo del tutorial.</summary>
         public bool IsCousin { get; set; }
     }
 }

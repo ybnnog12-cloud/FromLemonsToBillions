@@ -33,6 +33,12 @@ namespace Lemons.Core.Simulation
     public enum StrikeOption { RaiseWages, PizzaParty, ReplaceWithMachines }
     public sealed class ResolveStrikeCommand : ICommand { public string BusinessId; public StrikeOption Option; }
 
+
+    // --- Eventos, periódico y rival (M6, §9-§10) ---
+    public sealed class ResolveEventCommand : ICommand { public int Option; }
+    public sealed class BuyPlotCommand : ICommand { public string PlotId; }
+    public sealed class MarkNewspaperReadCommand : ICommand { }
+
     /// <summary>Failed: se intentó y salió mal (la pizza no convenció), pero el coste se paga.</summary>
     public enum CommandResult { Ok, NotEnoughMoney, InvalidTarget, AlreadyDone, Failed, Locked }
 }

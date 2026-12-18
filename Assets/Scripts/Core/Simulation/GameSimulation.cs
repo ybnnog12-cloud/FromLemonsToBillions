@@ -15,12 +15,16 @@ namespace Lemons.Core.Simulation
         public EventBus Events { get; } = new EventBus();
         private double accumulator;
         private readonly StaffSystem staff;
+        public EventSystem EventsSystem { get; }
+        public RivalSystem Rival { get; }
 
         public GameSimulation(GameData data, GameState state)
         {
             Data = data ?? throw new ArgumentNullException(nameof(data));
             State = state ?? throw new ArgumentNullException(nameof(state));
             staff = new StaffSystem(this);
+            EventsSystem = new EventSystem(this);
+            Rival = new RivalSystem(this);
         }
 
         public static GameState NewGame(GameData data, ulong seed)
@@ -38,6 +42,24 @@ namespace Lemons.Core.Simulation
                 StaffSystem.FillCandidates(data, g, first, g.Businesses[first.Id]);
             }
             return g;
+        }
+
+        public bool HasLemonPhone
+        {
+            get
+            {
+                if (State.PhoneUnlocked) return true;
+                foreach (var b in State.Businesses.Values) if (b.Manager != null) return true;
+                return false;
+            }
+        }
+
+        public void AddHeadline(string key, string arg = "") => EventsSystem.AddHeadline(key, arg);
+
+        private CommandResult MarkNewspaperRead()
+        {
+            State.LastNewspaperDay = EconomyModel.Day(Data.Economy, State.Time);
+            return CommandResult.Ok;
         }
 
         /// <summary>El primo pide trabajo en este negocio (lo llama el tutorial).</summary>
@@ -99,6 +121,8 @@ namespace Lemons.Core.Simulation
             State.Time += dt;
             ApplyDailyTax();
             RollWeather();
+            EventsSystem.Tick(dt);
+            Rival.Tick(dt);
         }
 
         /// <summary>Clima de cada día (§5.4): sorteo con pesos, salvo que el de ayer obligue (lluvia → después de la lluvia).</summary>
@@ -148,7 +172,7 @@ namespace Lemons.Core.Simulation
         {
             double value = 0;
             foreach (var st in State.Businesses.Values) value += st.Invested;
-            return State.Money + value * Data.Economy.BusinessBookValue;
+            return State.Money + value * Data.Economy.BusinessBookValue + RivalModel.PlayerPlotsValue(Data, State);
         }
 
         public bool DistrictOpen(string districtId) => Data.City == null || State.Districts.Contains(districtId);
@@ -164,9 +188,12 @@ namespace Lemons.Core.Simulation
         }
 
         /// <summary>Precio del permiso, con o sin sobre.</summary>
-        public double PermitCost(DistrictDef d, bool bribe) => bribe ? d.PermitCost * Data.City.Permits.BribeCostMult : d.PermitCost;
+        public double PermitCost(DistrictDef d, bool bribe) =>
+            bribe ? d.PermitCost * Data.City.Permits.BribeCostMult
+                  : d.PermitCost * (EconomyModel.ReputationTierOf(Data.Economy, State.Reputation)?.PermitCostMult ?? 1.0);
 
-        public bool CanBribe => Data.City?.Permits != null && State.Reputation <= Data.City.Permits.BribeMaxReputation;
+        public bool CanBribe => Data.City?.Permits != null && State.Reputation <= Data.City.Permits.BribeMaxReputation
+                                && (EconomyModel.ReputationTierOf(Data.Economy, State.Reputation)?.AllowShady ?? true);
 
         private CommandResult BuyPermit(BuyPermitCommand cmd)
         {
@@ -178,7 +205,11 @@ namespace Lemons.Core.Simulation
             if (State.Money < cost) return CommandResult.NotEnoughMoney;
             State.Money -= cost;
             State.Districts.Add(d.Id);
-            if (cmd.Bribe) State.Reputation = Math.Max(-100, State.Reputation + Data.City.Permits.BribeReputation);
+            if (cmd.Bribe)
+            {
+                State.Reputation = Math.Max(-100, State.Reputation + Data.City.Permits.BribeReputation);
+                AddHeadline("news.permit_bribe", d.Id);
+            }
             Events.Publish(new DistrictUnlockedEvent(d.Id, cmd.Bribe));
             return CommandResult.Ok;
         }
@@ -213,9 +244,17 @@ namespace Lemons.Core.Simulation
         {
             int day = EconomyModel.Day(Data.Economy, State.Time);
             if (day <= State.LastTaxedDay) return;
-            double tax = Math.Max(0, State.DayProfit) * Data.Economy.TaxRate;
+            double tax = Math.Max(0, State.DayProfit) * EconomyModel.EffectiveTaxRate(Data.Economy, State);
             State.Money -= tax;
             State.TaxesPaid += tax;
+            double grantRate = EconomyModel.ReputationTierOf(Data.Economy, State.Reputation)?.DailyGrantFraction ?? 0;
+            if (grantRate > 0 && State.DayProfit > 0)
+            {
+                double grant = State.DayProfit * grantRate;
+                State.Money += grant;
+                State.TotalEarned += grant;
+                Events.Publish(new DailyGrantEvent(grant, day));
+            }
             State.DayProfit = 0;
             State.LastTaxedDay = day;
         }
@@ -240,6 +279,9 @@ namespace Lemons.Core.Simulation
                 case RefreshCandidatesCommand rc: return staff.Refresh(rc);
                 case SetStaffPolicyCommand sp: return staff.SetPolicy(sp);
                 case ResolveStrikeCommand rs: return staff.ResolveStrike(rs);
+                case ResolveEventCommand re: return EventsSystem.Resolve(re);
+                case BuyPlotCommand bpl: return Rival.BuyPlot(bpl);
+                case MarkNewspaperReadCommand _: return MarkNewspaperRead();
                 default: return CommandResult.InvalidTarget;
             }
         }
@@ -263,6 +305,7 @@ namespace Lemons.Core.Simulation
             st.Invested = def.UnlockCost;
             State.Businesses[def.Id] = st;
             StaffSystem.FillCandidates(Data, State, def, st);
+            RivalModel.SyncRivalShares(Data, State);
             Events.Publish(new BusinessUnlockedEvent(def.Id));
             return CommandResult.Ok;
         }

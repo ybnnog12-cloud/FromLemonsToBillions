@@ -171,5 +171,30 @@ namespace Lemons.Core.City
         public static (int x, int y) TileAt(CityDef c, double worldX, double worldZ) =>
             ((int)System.Math.Floor((worldX + c.Width * c.TileSize / 2) / c.TileSize),
              (int)System.Math.Floor((c.Height * c.TileSize / 2 - worldZ) / c.TileSize));
+
+        public readonly struct PlotInfo
+        {
+            public readonly string Id;
+            public readonly int X, Y;
+            public readonly string DistrictId;
+            public PlotInfo(string id, int x, int y, string districtId) { Id = id; X = x; Y = y; DistrictId = districtId; }
+        }
+
+        public static string PlotId(int x, int y) => $"p_{x}_{y}";
+
+        /// <summary>Todas las parcelas (tesela 'P') de la ciudad, en orden determinista.</summary>
+        public static List<PlotInfo> Plots(CityDef c)
+        {
+            var list = new List<PlotInfo>();
+            if (c == null) return list;
+            for (int y = 0; y < c.Height; y++)
+                for (int x = 0; x < c.Width; x++)
+                    if (Tile(c, x, y) == TileKind.Plot)
+                    {
+                        var d = c.DistrictByIndex(DistrictIndex(c, x, y));
+                        if (d != null) list.Add(new PlotInfo(PlotId(x, y), x, y, d.Id));
+                    }
+            return list;
+        }
     }
 }

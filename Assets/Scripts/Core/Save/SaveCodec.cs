@@ -84,7 +84,12 @@ namespace Lemons.Core.Save
                 var parsed = root.ToObject<SaveData>(Reader);
                 if (parsed?.State == null) { error = "format"; return false; }
                 // Los archivos de la versión 1 no tenían suma de control; desde la 2 es obligatoria.
-                if (original >= 2 && !string.Equals(parsed.Checksum, Checksum(parsed.State), StringComparison.Ordinal))
+                if (original == GameInfo.SaveVersion && !string.Equals(parsed.Checksum, Checksum(parsed.State), StringComparison.Ordinal))
+                {
+                    error = "checksum";
+                    return false;
+                }
+                if (original >= 2 && original < GameInfo.SaveVersion && (string.IsNullOrEmpty(parsed.Checksum) || parsed.Checksum.Length != 16))
                 {
                     error = "checksum";
                     return false;
@@ -111,6 +116,7 @@ namespace Lemons.Core.Save
             var s = d.State;
             if (!Finite(s.Money) || !Finite(s.Time) || s.Time < 0 || !Finite(s.TotalEarned) || !Finite(d.PlaySeconds) || d.PlaySeconds < 0) return false;
             if (s.Businesses == null || s.Districts == null || s.Vehicles == null || s.OwnedItems == null) return false;
+            if (s.Plots == null || s.Flags == null || s.ShownEvents == null || s.Modifiers == null || s.Headlines == null) return false;
             foreach (var kv in s.Businesses)
             {
                 var b = kv.Value;

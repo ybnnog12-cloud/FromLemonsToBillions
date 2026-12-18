@@ -1,0 +1,136 @@
+{
+  "FirstAppearanceSeconds": 360,
+  "StartNetWorth": 250000,
+  "GrowthPerHour": 1.22,
+  "PlotBuyBaseSeconds": 540,
+  "PlotBuyMinSeconds": 180,
+  "PlotBuyAccelSeconds": 7200,
+  "BuyoutMult": 1.6,
+  "PlotBookValue": 0.8,
+  "SabotageMinSeconds": 600,
+  "SabotageMaxSeconds": 1200,
+  "SabotageMinBusinesses": 2,
+  "PlotBaseCostByDistrict": {
+    "calle_mayor": 800,
+    "el_puerto": 4500,
+    "centro": 35000,
+    "poligono": 180000,
+    "distrito_tech": 500000,
+    "la_colina": 900000
+  },
+  "Sabotages": [
+    {
+      "Id": "sabotage_fake_reviews",
+      "Weight": 1.0,
+      "Options": [
+        {
+          "Id": "honest_reply",
+          "MoneyFraction": -0.04,
+          "MoneyMin": 100,
+          "MoneyMax": 4000,
+          "DemandMult": 0.95,
+          "DemandSeconds": 120,
+          "ReputationDelta": 8,
+          "HeadlineKey": "news.sab.reviews_honest"
+        },
+        {
+          "Id": "buy_bots",
+          "Shady": true,
+          "MoneyFraction": -0.02,
+          "MoneyMin": 60,
+          "MoneyMax": 2000,
+          "DemandMult": 1.1,
+          "DemandSeconds": 180,
+          "ReputationDelta": -12,
+          "HeadlineKey": "news.sab.reviews_shady"
+        },
+        {
+          "Id": "ignore",
+          "DemandMult": 0.78,
+          "DemandSeconds": 240,
+          "ReputationDelta": 2
+        }
+      ]
+    },
+    {
+      "Id": "sabotage_poach",
+      "Weight": 1.0,
+      "RequiresStaff": true,
+      "Options": [
+        {
+          "Id": "match_offer",
+          "MoneyFraction": -0.04,
+          "MoneyMin": 120,
+          "MoneyMax": 5000,
+          "MoraleDelta": 10,
+          "ReputationDelta": 6,
+          "HeadlineKey": "news.sab.poach_honest"
+        },
+        {
+          "Id": "fine_print",
+          "Shady": true,
+          "MoraleDelta": -12,
+          "ReputationDelta": -12,
+          "HeadlineKey": "news.sab.poach_shady"
+        },
+        {
+          "Id": "let_go",
+          "FireOneWorker": true,
+          "ReputationDelta": 2
+        }
+      ]
+    },
+    {
+      "Id": "sabotage_price_war",
+      "Weight": 1.0,
+      "Options": [
+        {
+          "Id": "quality_campaign",
+          "MoneyFraction": -0.05,
+          "MoneyMin": 150,
+          "MoneyMax": 5000,
+          "DemandMult": 1.15,
+          "DemandSeconds": 240,
+          "ReputationDelta": 8,
+          "HeadlineKey": "news.sab.price_honest"
+        },
+        {
+          "Id": "pop_balloons",
+          "Shady": true,
+          "DemandMult": 1.1,
+          "DemandSeconds": 240,
+          "ReputationDelta": -14,
+          "HeadlineKey": "news.sab.price_shady"
+        },
+        {
+          "Id": "wait_out",
+          "DemandMult": 0.82,
+          "DemandSeconds": 240,
+          "ReputationDelta": 1
+        }
+      ]
+    },
+    {
+      "Id": "sabotage_health_tip",
+      "Weight": 1.0,
+      "IsInspection": true,
+      "Options": [
+        {
+          "Id": "open_audit",
+          "MoneyFraction": -0.05,
+          "MoneyMin": 120,
+          "MoneyMax": 4000,
+          "FineExemptTrait": "mayors_nephew",
+          "ReputationDelta": 10,
+          "HeadlineKey": "news.sab.health_honest"
+        },
+        {
+          "Id": "counter_tip",
+          "Shady": true,
+          "ReputationDelta": -12,
+          "HeadlineKey": "news.sab.health_shady"
+        }
+      ]
+    }
+  ]
+}

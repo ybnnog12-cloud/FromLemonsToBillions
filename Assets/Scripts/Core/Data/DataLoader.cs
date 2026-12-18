@@ -13,7 +13,7 @@ namespace Lemons.Core.Data
         };
 
         public static GameData Load(string economyJson, string businessesJson, string weatherJson, string minigamesJson = null, string employeesJson = null,
-            string cityJson = null, string vehiclesJson = null, string shopJson = null)
+            string cityJson = null, string vehiclesJson = null, string shopJson = null, string eventsJson = null, string rivalJson = null)
         {
             var data = new GameData
             {
@@ -25,6 +25,8 @@ namespace Lemons.Core.Data
                 City = cityJson == null ? null : JsonConvert.DeserializeObject<CityDef>(cityJson, Settings),
                 Vehicles = vehiclesJson == null ? new List<VehicleDef>() : JsonConvert.DeserializeObject<List<VehicleDef>>(vehiclesJson, Settings),
                 Shop = shopJson == null ? null : JsonConvert.DeserializeObject<ShopData>(shopJson, Settings),
+                Events = eventsJson == null ? null : JsonConvert.DeserializeObject<EventsData>(eventsJson, Settings),
+                Rival = rivalJson == null ? null : JsonConvert.DeserializeObject<RivalData>(rivalJson, Settings),
             };
             var errors = DataValidator.Validate(data);
             if (errors.Count > 0) throw new InvalidOperationException("Datos inválidos:\n" + string.Join("\n", errors));
@@ -40,6 +42,7 @@ namespace Lemons.Core.Data
             if (d.Economy == null) { e.Add("Falta economy"); return e; }
             var ec = d.Economy;
             if (ec.TaxRate < 0 || ec.TaxRate >= 1) e.Add("economy.TaxRate fuera de [0,1)");
+            if (ec.TaxHavenDiscount < 0 || ec.TaxHavenDiscount > ec.TaxRate) e.Add("economy.TaxHavenDiscount inválido");
             if (ec.SecondsPerGameDay <= 0) e.Add("economy.SecondsPerGameDay debe ser > 0");
             if (ec.OfflineCapHours <= 0) e.Add("economy.OfflineCapHours debe ser > 0");
             if (ec.OfflineMinSeconds < 0) e.Add("economy.OfflineMinSeconds no puede ser negativo");
@@ -58,6 +61,12 @@ namespace Lemons.Core.Data
             if (ec.ManualQualityTips == null || ec.ManualQualityTips.Count != 4) e.Add("economy.ManualQualityTips debe tener 4 valores");
             if (ec.BossTouchMaxSeconds < ec.BossTouchSecondsPerUse) e.Add("economy.BossTouchMaxSeconds < BossTouchSecondsPerUse");
             if (ec.ReputationTiers.Count == 0) e.Add("Faltan tramos de reputación");
+            foreach (var t in ec.ReputationTiers)
+            {
+                if (t.PermitCostMult <= 0 || t.PlotCostMult <= 0) e.Add($"Tramo {t.Id}: multiplicador de coste <= 0");
+                if (t.InspectionMult < 0 || t.RivalAttackMult <= 0) e.Add($"Tramo {t.Id}: InspectionMult o RivalAttackMult inválido");
+                if (t.DailyGrantFraction < 0 || t.DailyGrantFraction > 0.5) e.Add($"Tramo {t.Id}: DailyGrantFraction fuera de [0,0.5]");
+            }
 
             if (d.Businesses == null || d.Businesses.Count == 0) { e.Add("No hay negocios"); return e; }
             var ids = new HashSet<string>();
@@ -69,7 +78,7 @@ namespace Lemons.Core.Data
                 if (b.TicketBase <= 0) e.Add(p + ": TicketBase <= 0");
                 if (b.UnitCost < 0) e.Add(p + ": UnitCost < 0");
                 if (b.UnitCost >= b.TicketBase * ec.PriceMin) e.Add(p + ": UnitCost deja margen negativo al precio mínimo");
-                if (b.CostRate < 1.0 || b.CostRate > 1.5) e.Add(p + ": CostRate fuera de [1, 1.5]");
+                if (b.CostRate < 1.0 || b.CostRate > 1.5) e.Add(p + ": CostRate fuera de");
                 if (b.Elasticity <= 0) e.Add(p + ": Elasticity <= 0");
                 if (b.BaseCustomersPerSecond <= 0) e.Add(p + ": BaseCustomersPerSecond <= 0");
                 if (b.UnlockCost < 0) e.Add(p + ": UnlockCost negativo");
@@ -102,7 +111,64 @@ namespace Lemons.Core.Data
             if (d.Minigames != null) ValidateMinigames(d.Minigames, e);
             if (d.Shop != null) ValidateShop(d, e);
             if (d.Staff != null) ValidateStaff(d, e);
+            if (d.Events != null) ValidateEvents(d, e);
+            if (d.Rival != null) ValidateRival(d, e);
             return e;
+        }
+
+        private static void ValidateEvents(GameData d, List<string> e)
+        {
+            var ev = d.Events;
+            if (ev.CooldownSeconds < 60) e.Add("events.CooldownSeconds demasiado corto");
+            if (ev.FirstEventSeconds < 0) e.Add("events.FirstEventSeconds negativo");
+            if (ev.TriggerChancePerMinute <= 0 || ev.TriggerChancePerMinute > 1) e.Add("events.TriggerChancePerMinute fuera de (0,1]");
+            if (ev.MaxHeadlines < 5) e.Add("events.MaxHeadlines demasiado bajo");
+            if (ev.Events == null || ev.Events.Count == 0) { e.Add("events.Events vacío"); return; }
+            ValidateEventList(d, ev.Events, "evento", e);
+        }
+
+        private static void ValidateRival(GameData d, List<string> e)
+        {
+            var r = d.Rival;
+            if (r.FirstAppearanceSeconds < 0) e.Add("rival.FirstAppearanceSeconds negativo");
+            if (r.StartNetWorth <= 0 || r.GrowthPerHour < 1) e.Add("rival: StartNetWorth o GrowthPerHour inválidos");
+            if (r.PlotBuyBaseSeconds <= 0 || r.PlotBuyMinSeconds <= 0 || r.PlotBuyMinSeconds > r.PlotBuyBaseSeconds) e.Add("rival: cadencia de parcelas inválida");
+            if (r.BuyoutMult < 1) e.Add("rival.BuyoutMult debe ser >= 1");
+            if (r.PlotBookValue < 0 || r.PlotBookValue > 2) e.Add("rival.PlotBookValue fuera de [0,2]");
+            if (r.SabotageMinSeconds <= 0 || r.SabotageMaxSeconds < r.SabotageMinSeconds) e.Add("rival: intervalo de sabotajes inválido");
+            if (d.City != null)
+                foreach (var dist in d.City.DistrictDefs)
+                    if (!r.PlotBaseCostByDistrict.TryGetValue(dist.Id, out double cost) || cost <= 0)
+                        e.Add($"rival.PlotBaseCostByDistrict: falta o <= 0 para {dist.Id}");
+            if (r.Sabotages == null || r.Sabotages.Count == 0) e.Add("rival.Sabotages vacío");
+            else ValidateEventList(d, r.Sabotages, "sabotaje", e);
+        }
+
+        private static void ValidateEventList(GameData d, List<EventDef> list, string kind, List<string> e)
+        {
+            var ids = new HashSet<string>();
+            foreach (var it in list)
+            {
+                string p = kind + " " + (it.Id ?? "?");
+                if (string.IsNullOrEmpty(it.Id) || !ids.Add(it.Id)) e.Add(p + ": Id vacío o repetido");
+                if (it.Weight <= 0) e.Add(p + ": Weight <= 0");
+                if (it.MinReputation > it.MaxReputation) e.Add(p + ": MinReputation > MaxReputation");
+                if (!string.IsNullOrEmpty(it.RequiresBusiness) && d.Business(it.RequiresBusiness) == null) e.Add(p + ": negocio desconocido " + it.RequiresBusiness);
+                if (!string.IsNullOrEmpty(it.RequiresDistrict) && d.City != null && d.City.District(it.RequiresDistrict) == null) e.Add(p + ": barrio desconocido " + it.RequiresDistrict);
+                if (it.Options == null || it.Options.Count < 2 || it.Options.Count > 3) { e.Add(p + ": debe tener 2-3 opciones"); continue; }
+                bool hasClean = false;
+                var oids = new HashSet<string>();
+                foreach (var o in it.Options)
+                {
+                    if (string.IsNullOrEmpty(o.Id) || !oids.Add(o.Id)) e.Add(p + ": opción con Id vacío o repetido");
+                    if (!o.Shady) hasClean = true;
+                    if (o.DemandMult <= 0) e.Add(p + "." + o.Id + ": DemandMult <= 0");
+                    if (!string.IsNullOrEmpty(o.DemandBusiness) && d.Business(o.DemandBusiness) == null) e.Add(p + "." + o.Id + ": negocio desconocido " + o.DemandBusiness);
+                    if (o.GambleChance < 0 || o.GambleChance > 1) e.Add(p + "." + o.Id + ": GambleChance fuera de [0,1]");
+                    if (!string.IsNullOrEmpty(o.FineExemptTrait) && d.Staff != null && d.Staff.Trait(o.FineExemptTrait) == null) e.Add(p + "." + o.Id + ": rasgo desconocido " + o.FineExemptTrait);
+                }
+                if (!hasClean) e.Add(p + ": debe tener al menos una opción no turbia (para empresarios ejemplares)");
+            }
         }
 
         private static void ValidateStaff(GameData d, List<string> e)

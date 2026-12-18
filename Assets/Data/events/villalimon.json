@@ -1,0 +1,457 @@
+{
+  "CooldownSeconds": 240,
+  "FirstEventSeconds": 360,
+  "TriggerChancePerMinute": 0.45,
+  "MaxHeadlines": 50,
+  "Events": [
+    {
+      "Id": "health_inspector",
+      "Weight": 1.4,
+      "IsInspection": true,
+      "MinDay": 1,
+      "Options": [
+        {
+          "Id": "pay_fine",
+          "MoneyFraction": -0.08,
+          "MoneyMin": 60,
+          "MoneyMax": 4000,
+          "FineExemptTrait": "mayors_nephew",
+          "ReputationDelta": 4,
+          "HeadlineKey": "news.evt.health_fine"
+        },
+        {
+          "Id": "bribe",
+          "Shady": true,
+          "MoneyFraction": -0.03,
+          "MoneyMin": 25,
+          "MoneyMax": 1500,
+          "ReputationDelta": -14,
+          "HeadlineKey": "news.evt.health_bribe"
+        },
+        {
+          "Id": "toss_stock",
+          "DemandMult": 0.75,
+          "DemandSeconds": 180,
+          "ReputationDelta": 10,
+          "HeadlineKey": "news.evt.health_toss"
+        }
+      ]
+    },
+    {
+      "Id": "influencer_deal",
+      "Weight": 1.3,
+      "RequiresBusiness": "lemonade",
+      "Options": [
+        {
+          "Id": "accept",
+          "MoneyDelta": -30,
+          "DemandBusiness": "lemonade",
+          "DemandMult": 1.35,
+          "DemandSeconds": 300,
+          "ReputationDelta": 4,
+          "HeadlineKey": "news.evt.influencer_yes"
+        },
+        {
+          "Id": "charge_double",
+          "Shady": true,
+          "MoneyDelta": 60,
+          "DemandBusiness": "lemonade",
+          "DemandMult": 0.9,
+          "DemandSeconds": 180,
+          "ReputationDelta": -8,
+          "HeadlineKey": "news.evt.influencer_double"
+        },
+        {
+          "Id": "decline",
+          "ReputationDelta": 6
+        }
+      ]
+    },
+    {
+      "Id": "ethical_coffee",
+      "Weight": 1.4,
+      "RequiresBusiness": "cafe",
+      "Options": [
+        {
+          "Id": "buy_ethical",
+          "MoneyFraction": -0.05,
+          "MoneyMin": 300,
+          "MoneyMax": 4000,
+          "DemandBusiness": "cafe",
+          "DemandMult": 1.25,
+          "DemandSeconds": 360,
+          "ReputationDelta": 12,
+          "HeadlineKey": "news.evt.coffee_ethical"
+        },
+        {
+          "Id": "fake_label",
+          "Shady": true,
+          "DemandBusiness": "cafe",
+          "DemandMult": 1.2,
+          "DemandSeconds": 360,
+          "ReputationDelta": -16,
+          "HeadlineKey": "news.evt.coffee_fake"
+        },
+        {
+          "Id": "honest_plain",
+          "ReputationDelta": 5
+        }
+      ]
+    },
+    {
+      "Id": "grandmas_birthday",
+      "Weight": 1.3,
+      "RequiresStaff": true,
+      "Options": [
+        {
+          "Id": "grant_day",
+          "MoraleDelta": 10,
+          "DemandMult": 0.9,
+          "DemandSeconds": 180,
+          "ReputationDelta": 6
+        },
+        {
+          "Id": "deny",
+          "MoraleDelta": -10,
+          "ReputationDelta": -8,
+          "HeadlineKey": "news.evt.grandma_denied"
+        },
+        {
+          "Id": "cake",
+          "MoneyDelta": -40,
+          "MoraleDelta": 14,
+          "ReputationDelta": 9
+        }
+      ]
+    },
+    {
+      "Id": "lemon_islands",
+      "Weight": 1.2,
+      "Once": true,
+      "MinNetWorth": 3000,
+      "Options": [
+        {
+          "Id": "accept",
+          "Shady": true,
+          "SetFlag": "tax_haven",
+          "ReputationDelta": -20,
+          "HeadlineKey": "news.evt.tax_haven"
+        },
+        {
+          "Id": "refuse",
+          "ReputationDelta": 14,
+          "HeadlineKey": "news.evt.tax_honest"
+        }
+      ]
+    },
+    {
+      "Id": "bike_lane",
+      "Weight": 1.3,
+      "Once": true,
+      "RequiresBusiness": "carwash",
+      "Options": [
+        {
+          "Id": "adapt",
+          "MoneyDelta": -300,
+          "DemandBusiness": "carwash",
+          "DemandMult": 1.2,
+          "DemandSeconds": 400,
+          "ReputationDelta": 12,
+          "HeadlineKey": "news.evt.bike_adapt"
+        },
+        {
+          "Id": "lobby",
+          "Shady": true,
+          "MoneyDelta": -450,
+          "DemandBusiness": "carwash",
+          "DemandMult": 1.25,
+          "DemandSeconds": 400,
+          "ReputationDelta": -15,
+          "HeadlineKey": "news.evt.bike_lobby"
+        },
+        {
+          "Id": "protest",
+          "DemandBusiness": "carwash",
+          "DemandMult": 0.85,
+          "DemandSeconds": 240,
+          "ReputationDelta": 2
+        }
+      ]
+    },
+    {
+      "Id": "lemoncoin",
+      "Weight": 1.1,
+      "Once": true,
+      "MinMoney": 500,
+      "Options": [
+        {
+          "Id": "invest",
+          "GambleChance": 0.5,
+          "GambleStakeFraction": 0.15,
+          "GambleMaxStake": 25000,
+          "ReputationDelta": -8,
+          "HeadlineKey": "news.evt.crypto_win",
+          "FailHeadlineKey": "news.evt.crypto_lose"
+        },
+        {
+          "Id": "shill",
+          "Shady": true,
+          "MoneyFraction": 0.05,
+          "MoneyMin": 150,
+          "MoneyMax": 5000,
+          "ReputationDelta": -16,
+          "HeadlineKey": "news.evt.crypto_shill"
+        },
+        {
+          "Id": "refuse",
+          "ReputationDelta": 8
+        }
+      ]
+    },
+    {
+      "Id": "charity_sponsor",
+      "Weight": 1.2,
+      "MinMoney": 200,
+      "Options": [
+        {
+          "Id": "donate",
+          "MoneyFraction": -0.06,
+          "MoneyMin": 100,
+          "MoneyMax": 6000,
+          "DemandMult": 1.15,
+          "DemandSeconds": 300,
+          "ReputationDelta": 14,
+          "HeadlineKey": "news.evt.charity_yes"
+        },
+        {
+          "Id": "photo_only",
+          "Shady": true,
+          "DemandMult": 1.08,
+          "DemandSeconds": 200,
+          "ReputationDelta": -14,
+          "HeadlineKey": "news.evt.charity_fake"
+        },
+        {
+          "Id": "decline",
+          "ReputationDelta": -3
+        }
+      ]
+    },
+    {
+      "Id": "mom_calls",
+      "Weight": 0.9,
+      "Options": [
+        {
+          "Id": "eat_well",
+          "ReputationDelta": 2
+        },
+        {
+          "Id": "busy",
+          "ReputationDelta": 0
+        }
+      ]
+    },
+    {
+      "Id": "tourist_bus",
+      "Weight": 1.3,
+      "RequiresDistrict": "el_puerto",
+      "Options": [
+        {
+          "Id": "promo",
+          "MoneyFraction": -0.04,
+          "MoneyMin": 120,
+          "MoneyMax": 4000,
+          "DemandMult": 1.4,
+          "DemandSeconds": 300,
+          "ReputationDelta": 6,
+          "HeadlineKey": "news.evt.tourists_promo"
+        },
+        {
+          "Id": "surge_price",
+          "Shady": true,
+          "MoneyFraction": 0.08,
+          "MoneyMin": 200,
+          "MoneyMax": 8000,
+          "ReputationDelta": -12,
+          "HeadlineKey": "news.evt.tourists_surge"
+        },
+        {
+          "Id": "normal",
+          "DemandMult": 1.2,
+          "DemandSeconds": 240,
+          "ReputationDelta": 5
+        }
+      ]
+    },
+    {
+      "Id": "labor_inspection",
+      "Weight": 1.2,
+      "RequiresStaff": true,
+      "IsInspection": true,
+      "Options": [
+        {
+          "Id": "cooperate",
+          "MoneyFraction": -0.06,
+          "MoneyMin": 80,
+          "MoneyMax": 5000,
+          "FineExemptTrait": "mayors_nephew",
+          "ReputationDelta": 8,
+          "MoraleDelta": 6,
+          "HeadlineKey": "news.evt.labor_ok"
+        },
+        {
+          "Id": "hide_interns",
+          "Shady": true,
+          "ReputationDelta": -15,
+          "MoraleDelta": -8,
+          "HeadlineKey": "news.evt.labor_hide"
+        },
+        {
+          "Id": "bonus_shift",
+          "MoneyFraction": -0.08,
+          "MoneyMin": 120,
+          "MoneyMax": 6000,
+          "ReputationDelta": 12,
+          "MoraleDelta": 12,
+          "HeadlineKey": "news.evt.labor_bonus"
+        }
+      ]
+    },
+    {
+      "Id": "food_critic",
+      "Weight": 1.3,
+      "RequiresBusiness": "tacos",
+      "Options": [
+        {
+          "Id": "extra_care",
+          "MoneyFraction": -0.03,
+          "MoneyMin": 80,
+          "MoneyMax": 1500,
+          "DemandBusiness": "tacos",
+          "DemandMult": 1.35,
+          "DemandSeconds": 360,
+          "ReputationDelta": 8,
+          "HeadlineKey": "news.evt.critic_good"
+        },
+        {
+          "Id": "envelope",
+          "Shady": true,
+          "MoneyFraction": -0.04,
+          "MoneyMin": 100,
+          "MoneyMax": 2000,
+          "DemandBusiness": "tacos",
+          "DemandMult": 1.4,
+          "DemandSeconds": 360,
+          "ReputationDelta": -14,
+          "HeadlineKey": "news.evt.critic_bribe"
+        },
+        {
+          "Id": "let_judge",
+          "DemandBusiness": "tacos",
+          "DemandMult": 1.15,
+          "DemandSeconds": 240,
+          "ReputationDelta": 4
+        }
+      ]
+    },
+    {
+      "Id": "gym_cancel_viral",
+      "Weight": 1.3,
+      "RequiresBusiness": "gym",
+      "Options": [
+        {
+          "Id": "easy_cancel",
+          "DemandBusiness": "gym",
+          "DemandMult": 0.9,
+          "DemandSeconds": 240,
+          "ReputationDelta": 14,
+          "MoraleDelta": 10,
+          "HeadlineKey": "news.evt.gym_fair"
+        },
+        {
+          "Id": "lawyer_up",
+          "Shady": true,
+          "MoneyFraction": 0.04,
+          "MoneyMin": 500,
+          "MoneyMax": 10000,
+          "ReputationDelta": -16,
+          "HeadlineKey": "news.evt.gym_lawyers"
+        },
+        {
+          "Id": "meme",
+          "DemandBusiness": "gym",
+          "DemandMult": 1.2,
+          "DemandSeconds": 300,
+          "ReputationDelta": 6,
+          "HeadlineKey": "news.evt.gym_meme"
+        }
+      ]
+    },
+    {
+      "Id": "hotel_vip",
+      "Weight": 1.2,
+      "RequiresBusiness": "hotel",
+      "Options": [
+        {
+          "Id": "vip_service",
+          "MoneyFraction": -0.05,
+          "MoneyMin": 2000,
+          "MoneyMax": 25000,
+          "DemandBusiness": "hotel",
+          "DemandMult": 1.4,
+          "DemandSeconds": 400,
+          "ReputationDelta": 6,
+          "HeadlineKey": "news.evt.hotel_vip"
+        },
+        {
+          "Id": "leak_press",
+          "Shady": true,
+          "MoneyFraction": 0.05,
+          "MoneyMin": 3000,
+          "MoneyMax": 30000,
+          "ReputationDelta": -14,
+          "HeadlineKey": "news.evt.hotel_leak"
+        },
+        {
+          "Id": "standard",
+          "DemandBusiness": "hotel",
+          "DemandMult": 1.15,
+          "DemandSeconds": 300,
+          "ReputationDelta": 8
+        }
+      ]
+    },
+    {
+      "Id": "local_festival",
+      "Weight": 1.2,
+      "MinDay": 2,
+      "Options": [
+        {
+          "Id": "sponsor_stage",
+          "MoneyFraction": -0.06,
+          "MoneyMin": 150,
+          "MoneyMax": 8000,
+          "DemandMult": 1.3,
+          "DemandSeconds": 360,
+          "ReputationDelta": 12,
+          "HeadlineKey": "news.evt.fest_sponsor"
+        },
+        {
+          "Id": "sell_ice",
+          "Shady": true,
+          "MoneyFraction": 0.08,
+          "MoneyMin": 250,
+          "MoneyMax": 12000,
+          "ReputationDelta": -15,
+          "HeadlineKey": "news.evt.fest_ice"
+        },
+        {
+          "Id": "join",
+          "DemandMult": 1.15,
+          "DemandSeconds": 240,
+          "ReputationDelta": 6
+        }
+      ]
+    }
+  ]
+}

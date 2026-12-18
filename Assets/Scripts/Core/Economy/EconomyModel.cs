@@ -83,11 +83,26 @@ namespace Lemons.Core.Economy
             return min;
         }
 
-        public static double ReputationMult(EconomyConfig c, int reputation)
+        public static ReputationTier ReputationTierOf(EconomyConfig c, int reputation)
         {
-            foreach (var t in c.ReputationTiers)
-                if (reputation >= t.Min && reputation <= t.Max) return t.CustomerMult;
-            return 1.0;
+            if (c?.ReputationTiers == null) return null;
+            for (int i = 0; i < c.ReputationTiers.Count; i++)
+            {
+                var t = c.ReputationTiers[i];
+                if (reputation >= t.Min && reputation <= t.Max) return t;
+            }
+            return null;
+        }
+
+        public static double ReputationMult(EconomyConfig c, int reputation) =>
+            ReputationTierOf(c, reputation)?.CustomerMult ?? 1.0;
+
+        public static double EffectiveTaxRate(EconomyConfig c, GameState g)
+        {
+            double rate = c.TaxRate;
+            if (g?.Flags != null && g.Flags.Contains("tax_haven"))
+                rate = Math.Max(0, rate - c.TaxHavenDiscount);
+            return rate;
         }
 
         public static double HourOfDay(EconomyConfig c, double time)
@@ -115,7 +130,8 @@ namespace Lemons.Core.Economy
             double rival = Math.Min(c.MaxRivalShare, Math.Max(0, st.RivalShare));
             return def.BaseCustomersPerSecond * hourMult * weather * ReputationMult(c, g.Reputation)
                    * st.NeighbourhoodMult * Math.Pow(price, -def.Elasticity) * (1.0 - rival)
-                   * StaffModel.CustomerMult(d.Staff, st) * Shop.ShopModel.DemandMult(d, g, def.Id);
+                   * StaffModel.CustomerMult(d.Staff, st) * Shop.ShopModel.DemandMult(d, g, def.Id)
+                   * EventSystem.DemandMult(g, def.Id);
         }
 
         /// <summary>Dinero por venta, sin el Toque del Jefe.</summary>

@@ -84,34 +84,65 @@
       "Id": "shark",
       "Min": -100,
       "Max": -60,
-      "CustomerMult": 0.85
+      "CustomerMult": 0.85,
+      "PermitCostMult": 0.75,
+      "PlotCostMult": 0.75,
+      "InspectionMult": 2.5,
+      "RivalAttackMult": 0.8,
+      "DailyGrantFraction": 0.0,
+      "AllowShady": true
     },
     {
       "Id": "aggressive",
       "Min": -59,
       "Max": -20,
-      "CustomerMult": 0.93
+      "CustomerMult": 0.93,
+      "PermitCostMult": 0.9,
+      "PlotCostMult": 0.9,
+      "InspectionMult": 1.5,
+      "RivalAttackMult": 0.9,
+      "DailyGrantFraction": 0.0,
+      "AllowShady": true
     },
     {
       "Id": "neutral",
       "Min": -19,
       "Max": 19,
-      "CustomerMult": 1.0
+      "CustomerMult": 1.0,
+      "PermitCostMult": 1.0,
+      "PlotCostMult": 1.0,
+      "InspectionMult": 1.0,
+      "RivalAttackMult": 1.0,
+      "DailyGrantFraction": 0.0,
+      "AllowShady": true
     },
     {
       "Id": "respected",
       "Min": 20,
       "Max": 59,
-      "CustomerMult": 1.07
+      "CustomerMult": 1.07,
+      "PermitCostMult": 1.0,
+      "PlotCostMult": 1.0,
+      "InspectionMult": 0.6,
+      "RivalAttackMult": 1.3,
+      "DailyGrantFraction": 0.025,
+      "AllowShady": true
     },
     {
       "Id": "exemplary",
       "Min": 60,
       "Max": 100,
-      "CustomerMult": 1.15
+      "CustomerMult": 1.15,
+      "PermitCostMult": 1.0,
+      "PlotCostMult": 1.0,
+      "InspectionMult": 0.3,
+      "RivalAttackMult": 1.6,
+      "DailyGrantFraction": 0.06,
+      "AllowShady": false
     }
   ],
   "BusinessBookValue": 0.5,
   "OfflineCapHours": 8,
-  "OfflineMinSeconds": 120
+  "OfflineMinSeconds": 120,
+  "TaxHavenDiscount": 0.05
 }

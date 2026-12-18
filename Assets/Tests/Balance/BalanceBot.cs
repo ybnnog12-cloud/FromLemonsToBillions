@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Lemons.Core;
+using Lemons.Core.City;
 using Lemons.Core.Data;
 using Lemons.Core.Economy;
 using Lemons.Core.Shop;
@@ -10,48 +11,41 @@ using Lemons.Core.Tutorial;
 
 namespace Lemons.Tests.Balance
 {
+    public enum PlayStyle { Balanced = 0, Shark = 1, Honest = 2 }
+
     /// <summary>
     /// Simulador de balance (§20.4): un jugador razonable, sin prisas ni trucos, que juega con la misma simulación
-    /// que el juego. Trabaja a mano en su negocio más nuevo una parte del tiempo, compra niveles del cuello de
-    /// botella, contrata, abre negocios, compra permisos y vehículos y nombra gerentes. Anota cuándo pasa cada hito.
-    /// Las suposiciones sobre el jugador (no la economía) son constantes de esta clase.
+    /// que el juego. Soporta los estilos equilibrado, tiburón y honrado (§21 M6).
     /// </summary>
     public sealed class BalanceBot
     {
-        /// <summary>Segundos que tarda un ciclo del minijuego de cada negocio, cliente incluido.</summary>
-        /// <summary>Las herramientas de la tienda hacen la ronda más corta.</summary>
         private double RoundSeconds(string id) => BaseRoundSeconds[id] / (1 + ShopModel.Ease(Data, Sim.State, id));
 
         private static readonly Dictionary<string, double> BaseRoundSeconds = new Dictionary<string, double>
         {
             ["lemonade"] = 9, ["tacos"] = 9, ["carwash"] = 13, ["cafe"] = 11, ["gym"] = 9, ["hotel"] = 13,
         };
-        /// <summary>Parte del tiempo que el jugador pasa haciendo minijuegos (el resto anda, mira paneles...).</summary>
         private const double ManualShare = 0.5;
-        /// <summary>Con un solo negocio no hay nada más que hacer: casi todo el tiempo se vende a mano.</summary>
         private const double ManualShareFirstBusiness = 0.8;
-        /// <summary>Segundos hasta encontrar a Don Paco y escucharle.</summary>
         private const double PacoSeconds = 15;
-        /// <summary>Lo que tarda una persona en leer el aviso del tutorial, abrir el panel y decidirse.</summary>
         private const double TutorialReaction = 90;
-        /// <summary>Calidad media: "Genial".</summary>
         private const ManualQuality Quality = ManualQuality.Great;
-        /// <summary>Cada cuánto (s) mira el panel y compra.</summary>
         private const double ThinkEvery = 10;
 
         public readonly GameContext Ctx;
+        public readonly PlayStyle Style;
         private GameSimulation Sim => Ctx.Sim;
         private GameData Data => Ctx.Data;
         public readonly Dictionary<string, double> Milestones = new Dictionary<string, double>();
         private double manualClock, thinkClock, hireAskedAt = -1;
         private readonly Dictionary<string, int> headhunterDay = new Dictionary<string, int>();
         public double Time { get; private set; }
-        /// <summary>Traza opcional cada 10 minutos (para afinar a mano).</summary>
         public Action<string> Log;
         public int TraceEvery = 600;
 
-        public BalanceBot(GameData data, ulong seed = 1)
+        public BalanceBot(GameData data, ulong seed = 1, PlayStyle style = PlayStyle.Balanced)
         {
+            Style = style;
             Ctx = GameContext.NewGame(data, seed, null);
         }
 
@@ -60,7 +54,6 @@ namespace Lemons.Tests.Balance
             if (!Milestones.ContainsKey(id)) Milestones[id] = Time;
         }
 
-        /// <summary>Juega hasta <paramref name="seconds"/> de tiempo real o hasta llegar a <paramref name="netWorthGoal"/>.</summary>
         public void Run(double seconds, double netWorthGoal)
         {
             while (Time < seconds)
@@ -72,7 +65,6 @@ namespace Lemons.Tests.Balance
 
         public void Step(double dt)
         {
-            // Los primeros segundos: andar hasta Don Paco y escucharle.
             if (Time >= PacoSeconds && Ctx.Tutorial.Step == TutorialStep.MeetPaco) Ctx.Tutorial.TalkedToPaco();
             if (Ctx.Tutorial.Step != TutorialStep.MeetPaco) Manual(dt);
             thinkClock += dt;
@@ -101,7 +93,6 @@ namespace Lemons.Tests.Balance
             var st = Sim.State.Businesses[id];
             double demand = EconomyModel.Demand(Data, def, st, Sim.State);
             if (demand <= 0) return;
-            // Una venta por ronda, sin pasar de los clientes que llegan.
             double share = Sim.State.Businesses.Count == 1 ? ManualShareFirstBusiness : ManualShare;
             double rate = Math.Min(1.0 / RoundSeconds(id), demand) * share;
             manualClock += rate * dt;
@@ -121,9 +112,70 @@ namespace Lemons.Tests.Balance
             return next;
         }
 
+        private void HandlePendingEvent()
+        {
+            if (Sim.State.Pending == null) return;
+            var def = Sim.EventsSystem.ActiveDefinition();
+            if (def == null) return;
+            int pick = -1;
+            double bestScore = double.NegativeInfinity;
+            for (int i = 0; i < def.Options.Count; i++)
+            {
+                var opt = def.Options[i];
+                if (!EventSystem.CanPickOption(Data, Sim.State, opt)) continue;
+                double score = ScoreOption(opt);
+                if (score > bestScore) { bestScore = score; pick = i; }
+            }
+            if (pick >= 0) Sim.Execute(new ResolveEventCommand { Option = pick });
+        }
+
+        private double ScoreOption(EventOptionDef opt)
+        {
+            double money = EventSystem.PreviewMoneyDelta(Sim.State, opt);
+            double normMoney = Sim.State.Money > 1 ? money / Math.Max(100, Sim.State.Money) : 0;
+            if (opt.FireOneWorker) normMoney -= 1.0;
+            if (opt.GambleChance > 0) normMoney -= 0.05;
+            double dem = (opt.DemandMult - 1.0) * (opt.DemandSeconds / 300.0);
+
+            if (Style == PlayStyle.Shark)
+            {
+                double repScore = -opt.ReputationDelta * 0.12 + (opt.Shady ? 0.6 : 0);
+                if (opt.SetFlag == "tax_haven") repScore += 3.0;
+                return repScore + normMoney * 2.0 + dem;
+            }
+            if (Style == PlayStyle.Honest)
+            {
+                if (opt.Shady) return -100;
+                return opt.ReputationDelta * 0.12 + normMoney * 1.5 + dem + opt.MoraleDelta * 0.03;
+            }
+            // Balanced: prioriza economía y evita irse a extremos
+            double center = -Math.Abs(Sim.State.Reputation + opt.ReputationDelta) * 0.01;
+            return normMoney * 2.5 + dem * 1.5 + center + opt.MoraleDelta * 0.02;
+        }
+
+        private void HandleStrikes()
+        {
+            foreach (var kv in Sim.State.Businesses)
+            {
+                if (kv.Value.Strike != StrikeStatus.Striking) continue;
+                if (Style == PlayStyle.Shark)
+                {
+                    if (Sim.Execute(new ResolveStrikeCommand { BusinessId = kv.Key, Option = StrikeOption.ReplaceWithMachines }) != CommandResult.Ok)
+                        Sim.Execute(new ResolveStrikeCommand { BusinessId = kv.Key, Option = StrikeOption.RaiseWages });
+                }
+                else
+                {
+                    Sim.Execute(new ResolveStrikeCommand { BusinessId = kv.Key, Option = StrikeOption.RaiseWages });
+                }
+            }
+        }
+
         private void Think()
         {
             var state = Sim.State;
+            HandlePendingEvent();
+            HandleStrikes();
+
             // 1. El tutorial: el primo se contrata en cuanto el jugador lee el aviso y abre el panel.
             if (Ctx.Tutorial.Step == TutorialStep.FirstHire && hireAskedAt < 0) hireAskedAt = Time;
             if (Ctx.Tutorial.Step == TutorialStep.FirstHire && Time - hireAskedAt >= TutorialReaction)
@@ -133,7 +185,6 @@ namespace Lemons.Tests.Balance
                     if (i >= 0 && Sim.Execute(new HireCandidateCommand { BusinessId = kv.Key, Candidate = i, Station = 0 }) == CommandResult.Ok) Mark("first_hire");
                 }
 
-            // El tutorial pide una mejora: se compra la más barata en cuanto llega el dinero.
             if (Ctx.Tutorial.Step == TutorialStep.FirstUpgrade)
             {
                 var lem = state.Businesses["lemonade"];
@@ -152,7 +203,8 @@ namespace Lemons.Tests.Balance
                 var district = Data.City?.DistrictOfBusiness(next.Id);
                 if (district != null && !Sim.DistrictOpen(district.Id))
                 {
-                    target = district.PermitCost + next.UnlockCost;
+                    double pCost = Sim.PermitCost(district, false);
+                    target = pCost + next.UnlockCost;
                     if (Sim.Execute(new BuyPermitCommand { DistrictId = district.Id }) == CommandResult.Ok) Mark("district_" + district.Id);
                 }
                 else
@@ -161,14 +213,12 @@ namespace Lemons.Tests.Balance
                     if (Sim.Execute(new UnlockBusinessCommand { BusinessId = next.Id }) == CommandResult.Ok) { Mark("open_" + next.Id); target = 0; }
                 }
             }
-            // 3. Vehículos: en cuanto ya hay un negocio abierto en su barrio y sobra para ellos.
+            // 3. Vehículos
             foreach (var v in Data.Vehicles)
                 if (!state.Vehicles.Contains(v.Id) && Sim.DistrictOpen(v.RequiresDistrict) && state.Money >= v.Cost
                     && Data.City.District(v.RequiresDistrict).Businesses.Exists(b => state.Businesses.ContainsKey(b))
                     && Sim.Execute(new BuyVehicleCommand { VehicleId = v.Id }) == CommandResult.Ok) Mark("vehicle_" + v.Id);
 
-            // Ahorro hacia el próximo objetivo: solo valen las compras que se pagan antes de llegar a él
-            // (así lo adelantan en vez de retrasarlo), y lo que pase de lo necesario para el objetivo se gasta libre.
             double income = Math.Max(0.01, AverageProfit() + ManualIncome());
             double toTarget = target > state.Money ? (target - state.Money) / income : 0;
             maxPayback = toTarget > 0 ? Math.Min(MaxPayback, toTarget) : MaxPayback;
@@ -179,11 +229,8 @@ namespace Lemons.Tests.Balance
                 var def = Data.Business(kv.Key);
                 var st = kv.Value;
                 if (Ctx.Tutorial.Step < TutorialStep.FirstUpgrade) break;
-                // 4. Personal en las estaciones vacías, todas a la vez (el cuello de botella manda: una sola no se nota);
-                //    si el beneficio medio no sube, se despiden el mismo día.
                 if (Ctx.Tutorial.Step >= TutorialStep.SaveGoal)
                 {
-                    // Si no hay candidatos para todas las estaciones vacías, se llama al cazatalentos.
                     int empty = st.Stations.FindAll(x => x.Workers.Count == 0 && !x.HasMachine).Count;
                     if (empty > st.Candidates.Count && state.Money >= Data.Staff.Candidates.HeadhunterCost * 10)
                         Sim.Execute(new RefreshCandidatesCommand { BusinessId = def.Id });
@@ -202,8 +249,6 @@ namespace Lemons.Tests.Balance
                         else Mark("first_hire");
                     }
                 }
-                // 4b. Refuerzo en el cuello de botella (un segundo trabajador), si sale a cuenta.
-                // Como mucho una llamada al cazatalentos por negocio y día de juego (si no, contratar y despedir en bucle se come el dinero).
                 int today = EconomyModel.Day(Data.Economy, state.Time);
                 if (Ctx.Tutorial.Step >= TutorialStep.SaveGoal && st.Candidates.Count == 0 && state.Money >= Data.Staff.Candidates.HeadhunterCost * 50
                     && (!headhunterDay.TryGetValue(def.Id, out int lastCall) || lastCall != today))
@@ -225,7 +270,6 @@ namespace Lemons.Tests.Balance
                         }
                     }
                 }
-                // 4c. Sobra gente: si despedir al último de una estación con dos o más sube el beneficio, se despide.
                 if (Ctx.Tutorial.Step >= TutorialStep.SaveGoal)
                     for (int s = 0; s < st.Stations.Count; s++)
                     {
@@ -239,7 +283,6 @@ namespace Lemons.Tests.Balance
                         ws.Insert(idx, last);
                         if (without > with + 0.02 * Math.Abs(with)) Sim.Execute(new FireWorkerCommand { BusinessId = def.Id, WorkerId = last.Id });
                     }
-                // 5. Gerente cuando el negocio da para pagarlo con holgura.
                 if (st.Manager == null && Data.Staff != null && st.CountWorkers() >= 2)
                 {
                     double cost = Data.Staff.Manager.CostByBusiness[def.Id];
@@ -252,7 +295,6 @@ namespace Lemons.Tests.Balance
                     }
                 }
             }
-            // 6. Mejoras: la que antes se paga sola (niveles sueltos, hasta el próximo hito o máquinas).
             for (int guard = 0; guard < 40; guard++)
             {
                 if (Ctx.Tutorial.Step < TutorialStep.FirstUpgrade) break;
@@ -267,12 +309,11 @@ namespace Lemons.Tests.Balance
                 }
                 else if (Sim.Execute(cmd) != CommandResult.Ok) break;
                 budget -= cost;
-                Mark(cmd is BuyMachineCommand ? "first_machine" : cmd is BuyShopItemCommand ? "first_shop_item" : "first_upgrade");
+                Mark(cmd is BuyMachineCommand ? "first_machine" : cmd is BuyShopItemCommand ? "first_shop_item" : cmd is BuyPlotCommand ? "first_plot" : "first_upgrade");
                 if (cmd is BuyShopItemCommand bought) Mark("shop_" + bought.ItemId);
             }
         }
 
-        /// <summary>El candidato más rápido (a igualdad, el que pide menos).</summary>
         private static int BestCandidate(BusinessState st)
         {
             int best = 0;
@@ -284,24 +325,17 @@ namespace Lemons.Tests.Balance
             return best;
         }
 
-        /// <summary>Varias compras que el bot evalúa como una sola.</summary>
         private sealed class Batch : ICommand
         {
             public readonly List<ICommand> Commands;
             public Batch(List<ICommand> commands) { Commands = commands; }
         }
 
-        /// <summary>Segundos máximos que el bot acepta para recuperar una mejora.</summary>
         private const double MaxPayback = 1800;
-        /// <summary>
-        /// El bot no sabe valorar lo que da un gerente (funcionar sin ti y offline), así que imita a la persona:
-        /// nombra el primero cuando ya lleva tantos negocios que no llega a todos, si cuesta poco para lo que tiene.
-        /// </summary>
         private const int ManagerAfterBusinesses = 5;
         private const double ManagerShare = 0.1;
         private double maxPayback = MaxPayback;
 
-        /// <summary>Ingreso medio/s de las ventas a mano en el negocio más nuevo.</summary>
         private double ManualIncome()
         {
             string id = NewestBusiness();
@@ -310,7 +344,7 @@ namespace Lemons.Tests.Balance
             var def = Data.Business(id);
             double perSale = EconomyModel.RevenuePerSale(Data, def, Sim.State.Businesses[id], Sim.State)
                 * (1 + Data.Economy.ManualQualityTips[(int)Quality] + ShopModel.TipBonus(Data, Sim.State, id)) - def.UnitCost;
-            return share / RoundSeconds(id) * perSale * 0.67;  // cerrado de noche un tercio del día
+            return share / RoundSeconds(id) * perSale * 0.67;
         }
 
         private (ICommand cmd, double cost)? BestUpgrade(double budget)
@@ -323,7 +357,6 @@ namespace Lemons.Tests.Balance
                 var def = Data.Business(kv.Key);
                 var st = kv.Value;
                 double basePay = AverageProfit(kv.Key);
-                // Todas las estaciones juntas hasta el siguiente hito común (los multiplicadores de precio se multiplican).
                 {
                     int maxLevel = 0;
                     foreach (var x in st.Stations) maxLevel = Math.Max(maxLevel, x.Level);
@@ -370,7 +403,6 @@ namespace Lemons.Tests.Balance
                     }
                 }
             }
-            // Artículos del Bazar El Chollo: se valoran igual que una mejora (lo que suben el beneficio, también a mano).
             if (Data.Shop != null)
             {
                 double baseAll = AverageProfit() + ManualIncome();
@@ -383,6 +415,25 @@ namespace Lemons.Tests.Balance
                     Consider(new BuyShopItemCommand { ItemId = it.Id }, it.Cost, gain);
                 }
             }
+            // Parcelas del rival: comprarlas recupera cuota de mercado si se amortiza a tiempo.
+            if (Data.Rival != null && Data.City != null)
+            {
+                double baseAll = AverageProfit();
+                var plots = CityModel.Plots(Data.City);
+                for (int i = 0; i < plots.Count; i++)
+                {
+                    var p = plots[i];
+                    if (!Sim.DistrictOpen(p.DistrictId) || RivalModel.OwnerOf(state, p.Id) != PlotOwner.Rival) continue;
+                    double price = RivalModel.PlotPrice(Data, state, p.Id, out _, out _);
+                    if (price <= 0 || price > budget) continue;
+                    state.Plots[p.Id] = PlotOwner.Player;
+                    RivalModel.SyncRivalShares(Data, state);
+                    double gain = AverageProfit() - baseAll;
+                    state.Plots[p.Id] = PlotOwner.Rival;
+                    RivalModel.SyncRivalShares(Data, state);
+                    Consider(new BuyPlotCommand { PlotId = p.Id }, price, gain);
+                }
+            }
             return best == null ? null : ((ICommand, double)?)(best, bestCost);
 
             void Consider(ICommand cmd, double cost, double gain)
@@ -393,7 +444,6 @@ namespace Lemons.Tests.Balance
             }
         }
 
-        /// <summary>Beneficio/s medio de un día de todos los negocios (se evalúa a varias horas del día).</summary>
         private double AverageProfit()
         {
             double total = 0;
@@ -401,14 +451,12 @@ namespace Lemons.Tests.Balance
             return total;
         }
 
-        /// <summary>Lo mismo para un solo negocio (lo que cambia una mejora suya).</summary>
         private double AverageProfit(string businessId)
         {
             var state = Sim.State;
             var def = Data.Business(businessId);
             var st = state.Businesses[businessId];
             double saved = state.Time, total = 0;
-            // Se juzga con un día normal: contratar en plena ola de calor deja la plantilla sobrada el resto de días.
             string weather = state.WeatherId;
             state.WeatherId = "sunny";
             double day = Math.Floor(saved / Data.Economy.SecondsPerGameDay) * Data.Economy.SecondsPerGameDay;
@@ -425,13 +473,13 @@ namespace Lemons.Tests.Balance
 
         private void Trace()
         {
-            var sb = new System.Text.StringBuilder($"[{(int)Time / 60} min] {Sim.State.Money:0} $ ({Income():0.00}/s) clima {Sim.State.WeatherId}:");
+            var sb = new System.Text.StringBuilder($"[{(int)Time / 60} min] {Sim.State.Money:0} $ (rep {Sim.State.Reputation}) ({Income():0.00}/s) clima {Sim.State.WeatherId}:");
             foreach (var kv in Sim.State.Businesses)
             {
                 var def = Data.Business(kv.Key);
                 var st = kv.Value;
                 var f = EconomyModel.Flow(Data, def, st, Sim.State);
-                sb.Append($" {kv.Key}[niv {string.Join("/", st.Stations.ConvertAll(x => x.Level))} pers {st.CountWorkers()} huelga {(int)st.Strike} dem {f.Demand:0.00} cap {f.Capacity:0.00} ing {f.Revenue:0.00} gas {f.Salaries + f.Upkeep:0.00}]");
+                sb.Append($" {kv.Key}[niv {string.Join("/", st.Stations.ConvertAll(x => x.Level))} pers {st.CountWorkers()} riv {st.RivalShare:0.00} ing {f.Revenue:0.00}]");
             }
             Log(sb.ToString());
         }
@@ -444,12 +492,10 @@ namespace Lemons.Tests.Balance
             return total;
         }
 
-        /// <summary>Partidas que se juegan; cada hito se mide por la mediana (el clima y los candidatos cambian con la semilla).</summary>
         public static readonly ulong[] Seeds = { 1, 2, 3 };
         public const double MaxSeconds = 8 * 3600;
         public const double NetWorthGoal = 1_000_000;
 
-        /// <summary>Mediana del momento de un hito (NaN si en la mayoría de partidas no llega).</summary>
         public static double Median(IList<BalanceBot> runs, string id)
         {
             var t = new List<double>();
@@ -459,7 +505,6 @@ namespace Lemons.Tests.Balance
             return double.IsInfinity(m) ? double.NaN : m;
         }
 
-        /// <summary>Objetivos de §6.5 en segundos (ciudad 1), con el hito que los mide.</summary>
         public static readonly (string id, double seconds)[] Targets =
         {
             ("first_sale", 30), ("first_upgrade", 300), ("first_hire", 480), ("open_tacos", 1500),

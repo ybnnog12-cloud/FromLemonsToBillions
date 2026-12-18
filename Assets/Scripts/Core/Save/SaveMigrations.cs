@@ -28,6 +28,7 @@ namespace Lemons.Core.Save
                 switch (version)
                 {
                     case 1: V1ToV2(root); break;
+                    case 2: V2ToV3(root); break;
                     default: return null;
                 }
                 version++;
@@ -55,6 +56,22 @@ namespace Lemons.Core.Save
             if (!(state["Businesses"] is JObject)) state["Businesses"] = new JObject();
             if (root["SavedAtUnix"] == null || root["SavedAtUnix"].Type == JTokenType.Null) root["SavedAtUnix"] = 0L;
             if (root["PlaySeconds"] == null || root["PlaySeconds"].Type == JTokenType.Null) root["PlaySeconds"] = 0.0;
+        }
+
+        /// <summary>2 → 3: colecciones y estado de eventos, periódico y rival añadidos en M6.</summary>
+        private static void V2ToV3(JObject root)
+        {
+            var state = (JObject)root["State"];
+            if (!(state["Plots"] is JObject)) state["Plots"] = new JObject();
+            foreach (var list in new[] { "Flags", "ShownEvents", "Modifiers", "Headlines" })
+                if (!(state[list] is JArray)) state[list] = new JArray();
+            if (state["PhoneUnlocked"] == null) state["PhoneUnlocked"] = false;
+            if (state["RivalArrived"] == null) state["RivalArrived"] = false;
+            if (state["LastNewspaperDay"] == null) state["LastNewspaperDay"] = 0;
+            if (state["NextEventAt"] == null) state["NextEventAt"] = 0.0;
+            if (state["NextSabotageAt"] == null) state["NextSabotageAt"] = 0.0;
+            if (state["NextRivalPlotAt"] == null) state["NextRivalPlotAt"] = 0.0;
+            if (state["RivalBuyouts"] == null) state["RivalBuyouts"] = 0;
         }
     }
 }

@@ -124,4 +124,58 @@ namespace Lemons.Core.Events
         public readonly Save.OfflineReport Report;
         public OfflineAppliedEvent(Save.OfflineReport report) { Report = report; }
     }
+
+    public readonly struct DilemmaEvent
+    {
+        public readonly string EventId;
+        public readonly bool IsSabotage;
+        public DilemmaEvent(string eventId, bool isSabotage) { EventId = eventId; IsSabotage = isSabotage; }
+    }
+
+    public readonly struct DilemmaResolvedEvent
+    {
+        public readonly string EventId;
+        public readonly string OptionId;
+        public readonly bool IsSabotage;
+        public readonly double MoneyDelta;
+        public readonly int ReputationDelta;
+        public DilemmaResolvedEvent(string eventId, string optionId, bool isSabotage, double moneyDelta, int reputationDelta)
+        {
+            EventId = eventId; OptionId = optionId; IsSabotage = isSabotage; MoneyDelta = moneyDelta; ReputationDelta = reputationDelta;
+        }
+    }
+
+    public readonly struct HeadlineAddedEvent
+    {
+        public readonly Simulation.NewspaperEntry Entry;
+        public HeadlineAddedEvent(Simulation.NewspaperEntry entry) => Entry = entry;
+    }
+
+    public readonly struct NewspaperReadyEvent
+    {
+        public readonly int Day;
+        public NewspaperReadyEvent(int day) => Day = day;
+    }
+
+    public readonly struct RivalArrivedEvent { }
+
+    public readonly struct PlotChangedEvent
+    {
+        public readonly string PlotId;
+        public readonly string DistrictId;
+        public readonly Simulation.PlotOwner Owner;
+        public PlotChangedEvent(string plotId, string districtId, Simulation.PlotOwner owner)
+        {
+            PlotId = plotId; DistrictId = districtId; Owner = owner;
+        }
+    }
+
+    public readonly struct PhoneUnlockedEvent { }
+
+    public readonly struct DailyGrantEvent
+    {
+        public readonly double Amount;
+        public readonly int Day;
+        public DailyGrantEvent(double amount, int day) { Amount = amount; Day = day; }
+    }
 }

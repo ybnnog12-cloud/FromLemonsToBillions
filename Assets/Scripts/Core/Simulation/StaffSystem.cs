@@ -201,6 +201,11 @@ namespace Lemons.Core.Simulation
             station.Workers.Remove(w);
             st.Manager = w;
             sim.Events.Publish(new StaffEvent(def.Id, StaffEventKind.ManagerPromoted));
+            if (!State.PhoneUnlocked)
+            {
+                State.PhoneUnlocked = true;
+                sim.Events.Publish(new PhoneUnlockedEvent());
+            }
             return CommandResult.Ok;
         }
 
@@ -264,6 +269,7 @@ namespace Lemons.Core.Simulation
                     foreach (var s in st.Stations) { s.HasMachine = true; s.Workers.Clear(); }
                     State.Reputation = ClampRep(State.Reputation + cfg.ReplaceReputation);
                     EndStrike(st);
+                    sim.AddHeadline("news.strike_machines", def.Id);
                     sim.Events.Publish(new StaffEvent(def.Id, StaffEventKind.ReplacedByMachines));
                     return CommandResult.Ok;
                 default:
