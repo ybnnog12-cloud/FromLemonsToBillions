@@ -1,0 +1,601 @@
+using System.IO;
+using Lemons.Game;
+using Lemons.Game.Audio;
+using Lemons.Game.Customers;
+using Lemons.Game.Npc;
+using Lemons.Game.Player;
+using Lemons.Game.Rendering;
+using Lemons.Game.Stand;
+using Unity.AI.Navigation;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.UIElements;
+
+namespace Lemons.Editor.Builders
+{
+    /// <summary>
+    /// Genera la escena de Villalimón para M2 (§16.1, §21): la calle del paseo marítimo, el puesto de limonada,
+    /// Don Paco, el jugador, los clientes, el HUD y la luz. Todo sale de aquí: no se edita la escena a mano.
+    /// </summary>
+    public static class VillalimonBuilder
+    {
+        public const string ScenePath = "Assets/Scenes/Villalimon.unity";
+        private const string PalettePath = BuildKit.Generated + "/Villalimon.palette.asset";
+        private const string PostFxPath = BuildKit.Generated + "/PostFx.asset";
+        private const string SkyPath = BuildKit.Generated + "/Materials/Sky.mat";
+        private const string PanelPath = "Assets/UI/LemonsPanel.asset";
+        private const string CustomerPrefabPath = BuildKit.Generated + "/Prefabs/Customer.prefab";
+        private const string NavMeshPath = "Assets/Scenes/Villalimon/NavMesh.asset";
+
+        // Las alturas: la calzada está a 0 y las aceras a 0,15.
+        private const float Curb = 0.15f;
+
+        [MenuItem("Lemons/Build/Villalimón")]
+        public static void Build()
+        {
+            var palette = LoadOrCreate<CityPalette>(PalettePath);
+            var kit = new BuildKit(palette);
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            var world = new GameObject("World").transform;
+            Street(kit, world);
+            Buildings(kit, world);
+            Props(kit, world);
+            var bench = Bench(kit, world);
+            Bounds(world);
+            Lighting(palette);
+
+            // Objetos con lógica.
+            var game = new GameObject("Game");
+            var boot = game.AddComponent<GameBootstrap>();
+            Wire.Set(boot,
+                ("economyJson", Load<TextAsset>("Assets/Data/economy.json")),
+                ("businessesJson", Load<TextAsset>("Assets/Data/businesses.json")),
+                ("weatherJson", Load<TextAsset>("Assets/Data/weather.json")),
+                ("minigamesJson", Load<TextAsset>("Assets/Data/minigames.json")));
+            var sfx = game.AddComponent<SfxPlayer>();
+            var customers = game.AddComponent<CustomerManager>();
+            var doc = game.AddComponent<UIDocument>();
+            doc.panelSettings = Panel();
+            var hud = game.AddComponent<HudPresenter>();
+
+            var (player, cam, hands) = Player(kit, boot);
+            var interactor = player.gameObject.AddComponent<Interactor>();
+            Wire.Set(interactor, ("boot", boot), ("controller", player));
+
+            var stand = Stand(kit, world, boot, player, customers, hands, sfx, hud);
+
+            var counterLook = BuildKit.Empty("CounterLookAt", world, new Vector3(0, 1f, 8.5f)).transform;
+            var queue = new[]
+            {
+                new Vector3(0, Curb, 7.45f), new Vector3(0.35f, Curb, 6.6f), new Vector3(1.0f, Curb, 5.8f),
+                new Vector3(1.9f, Curb, 5.2f), new Vector3(2.8f, Curb, 4.9f), new Vector3(3.7f, Curb, 4.7f),
+            };
+            var slots = new Transform[queue.Length];
+            for (int i = 0; i < queue.Length; i++) slots[i] = BuildKit.Empty("QueueSlot" + i, world, queue[i]).transform;
+            var spawns = new[]
+            {
+                BuildKit.Empty("SpawnWest", world, new Vector3(-40, Curb, 6.5f)).transform,
+                BuildKit.Empty("SpawnEast", world, new Vector3(40, Curb, 6.5f)).transform,
+            };
+            Wire.Set(customers, ("boot", boot), ("prefab", CustomerPrefab(kit)), ("spawnPoints", spawns),
+                ("queueSlots", slots), ("counterLookAt", counterLook),
+                ("shirts", new[] { palette.accents[0], palette.accents[1], new Color(0.55f, 0.4f, 0.75f), new Color(0.3f, 0.6f, 0.35f), new Color(0.95f, 0.6f, 0.75f), new Color(0.25f, 0.35f, 0.6f) }),
+                ("skins", new[] { new Color(1f, 0.85f, 0.72f), new Color(0.88f, 0.67f, 0.5f), new Color(0.65f, 0.45f, 0.32f), new Color(0.45f, 0.3f, 0.2f) }),
+                ("hairs", new[] { new Color(0.15f, 0.12f, 0.1f), new Color(0.45f, 0.28f, 0.15f), new Color(0.9f, 0.78f, 0.45f), new Color(0.75f, 0.75f, 0.75f), new Color(0.7f, 0.25f, 0.12f) }));
+
+            Paco(kit, boot, sfx, hud, bench, player.transform);
+
+            Wire.Set(hud, ("boot", boot), ("document", doc), ("styleSheet", Load<StyleSheet>("Assets/UI/Lemons.uss")),
+                ("player", player), ("interactor", interactor), ("stand", stand), ("sfx", sfx));
+
+            var volume = new GameObject("PostFx").AddComponent<Volume>();
+            volume.isGlobal = true;
+            volume.sharedProfile = PostFxProfile();
+            var post = game.AddComponent<PostFxSettings>();
+            Wire.Set(post, ("boot", boot), ("volume", volume));
+
+            var es = new GameObject("EventSystem");
+            es.AddComponent<EventSystem>();
+            es.AddComponent<InputSystemUIInputModule>().AssignDefaultActions();
+
+            BakeNavMesh(world);
+
+            Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Lemons] Escena generada: " + ScenePath);
+        }
+
+        // ---------------------------------------------------------------- calle
+
+        private static void Street(BuildKit kit, Transform world)
+        {
+            var p = kit.Palette;
+            var street = BuildKit.Empty("Street", world, Vector3.zero).transform;
+            kit.Part("Road", street, kit.Box(new Vector3(120, 0.2f, 8), 0.01f), kit.Mat("Road", p.road, 0.05f, 0.05f), new Vector3(0, -0.1f, 0), collider: true);
+            // Líneas discontinuas de la calzada.
+            var lineMat = kit.Mat("RoadLine", new Color(0.97f, 0.95f, 0.85f), 0, 0);
+            var dash = kit.Box(new Vector3(1.6f, 0.02f, 0.15f), 0.005f);
+            for (int x = -58; x <= 58; x += 4) kit.Part("Line", street, dash, lineMat, new Vector3(x, 0.005f, 0));
+            var walk = kit.Mat("Sidewalk", p.sidewalk, 0.1f, 0.05f);
+            kit.Part("SidewalkNorth", street, kit.Box(new Vector3(120, Curb, 8), 0.04f), walk, new Vector3(0, Curb / 2, 8), collider: true);
+            kit.Part("SidewalkSouth", street, kit.Box(new Vector3(120, Curb, 3), 0.04f), walk, new Vector3(0, Curb / 2, -5.5f), collider: true);
+            // Bordillo amarillo limón delante del puesto: pista visual hacia el objetivo.
+            kit.Part("CurbAccent", street, kit.Box(new Vector3(10, 0.16f, 0.25f), 0.03f), kit.Mat("CurbYellow", p.accents[2]), new Vector3(0, Curb / 2 + 0.005f, 4.1f));
+            kit.Part("Beach", street, kit.Box(new Vector3(120, 0.3f, 30), 0.05f), kit.Mat("Sand", p.ground, 0.05f, 0), new Vector3(0, -0.25f, -22), collider: true);
+            var sea = kit.Part("Sea", street, kit.Box(new Vector3(400, 0.1f, 200), 0.01f), kit.Mat("Sea", p.sea, 0.5f, 0.6f), new Vector3(0, -0.35f, -137));
+            var mod = sea.AddComponent<NavMeshModifier>();
+            mod.overrideArea = true;
+            mod.area = 1; // no caminable
+            kit.Part("Hill", street, kit.Box(new Vector3(140, 1, 60), 0.2f), kit.Mat("Grass", p.grass, 0.1f, 0), new Vector3(0, -0.4f, 42));
+        }
+
+        private static void Buildings(BuildKit kit, Transform world)
+        {
+            var p = kit.Palette;
+            var root = BuildKit.Empty("Buildings", world, Vector3.zero).transform;
+            var rng = new System.Random(7); // fija: la ciudad sale igual cada vez
+            var glass = kit.Mat("Window", new Color(0.35f, 0.55f, 0.7f), 0.5f, 0.8f);
+            var frame = kit.Mat("WindowFrame", new Color(0.98f, 0.98f, 0.95f), 0.1f, 0.1f);
+            var winMesh = kit.Box(new Vector3(1.0f, 1.3f, 0.1f), 0.02f);
+            var sillMesh = kit.Box(new Vector3(1.25f, 0.1f, 0.25f), 0.02f);
+            var doorMesh = kit.Box(new Vector3(1.3f, 2.3f, 0.12f), 0.03f);
+            float x = -50;
+            int n = 0;
+            while (x < 50)
+            {
+                float w = 6 + (float)rng.NextDouble() * 3;
+                float h = 5 + (float)rng.NextDouble() * 6;
+                if (Mathf.Abs(x + w / 2) < 5) h = 6; // detrás del puesto: bajo, para no tapar el cielo
+                var facade = kit.Mat("Facade" + (n % p.facades.Length), p.facades[n % p.facades.Length], 0.15f, 0.05f);
+                var accent = kit.Mat("Accent" + (n % p.accents.Length), p.accents[n % p.accents.Length]);
+                var b = BuildKit.Empty("Building" + n, root, new Vector3(x + w / 2, Curb, 16)).transform;
+                kit.Part("Body", b, kit.Box(new Vector3(w - 0.2f, h, 8), 0.12f), facade, new Vector3(0, h / 2, 0), collider: true);
+                kit.Part("Cornice", b, kit.Box(new Vector3(w, 0.35f, 8.4f), 0.06f), accent, new Vector3(0, h, 0));
+                kit.Part("Door", b, doorMesh, accent, new Vector3(((n % 3) - 1) * 1.5f, 1.15f, -4.02f));
+                kit.Part("Awning", b, kit.Box(new Vector3(2.2f, 0.12f, 1.1f), 0.04f), accent, new Vector3(((n % 3) - 1) * 1.5f, 2.6f, -4.5f), new Vector3(-12, 0, 0));
+                int cols = Mathf.Max(2, Mathf.FloorToInt((w - 1) / 2f));
+                for (float y = 3.6f; y < h - 1.2f; y += 2.6f)
+                    for (int c = 0; c < cols; c++)
+                    {
+                        float wx = -((cols - 1) * 2f) / 2 + c * 2f;
+                        kit.Part("Window", b, winMesh, glass, new Vector3(wx, y, -4.02f));
+                        kit.Part("Sill", b, sillMesh, frame, new Vector3(wx, y - 0.7f, -4.08f));
+                    }
+                x += w;
+                n++;
+            }
+        }
+
+        private static void Props(BuildKit kit, Transform world)
+        {
+            var p = kit.Palette;
+            var root = BuildKit.Empty("Props", world, Vector3.zero).transform;
+            var trunk = kit.Mat("Trunk", new Color(0.62f, 0.45f, 0.3f), 0.1f, 0);
+            var leaf = kit.Mat("Leaf", new Color(0.35f, 0.7f, 0.35f), 0.25f, 0.05f);
+            var trunkMesh = kit.Cyl(0.16f, 4.5f, 10, 0.11f);
+            var leafMesh = kit.Ball(1.0f, new Vector3(1.6f, 0.35f, 0.6f));
+            for (int i = -5; i <= 5; i++)
+            {
+                if (i == 0) continue;
+                var palm = BuildKit.Empty("Palm", root, new Vector3(i * 9 + 2, Curb, -5.5f)).transform;
+                kit.Part("Trunk", palm, trunkMesh, trunk, new Vector3(0, 2.25f, 0), new Vector3(0, 0, i % 2 == 0 ? 4 : -4), collider: true);
+                for (int k = 0; k < 5; k++)
+                    kit.Part("Frond", palm, leafMesh, leaf, Quaternion.Euler(0, k * 72, 0) * new Vector3(0.9f, 0, 0) + new Vector3(0, 4.5f, 0), new Vector3(0, k * 72, -20));
+            }
+            var pole = kit.Mat("LampPole", new Color(0.2f, 0.35f, 0.4f), 0.2f, 0.3f);
+            var bulb = kit.Mat("LampBulb", new Color(1f, 0.95f, 0.75f), 0.6f, 0.4f);
+            for (int i = -4; i <= 4; i++)
+            {
+                if (i == 0) continue;
+                var lamp = BuildKit.Empty("Lamp", root, new Vector3(i * 11 - 4, Curb, 4.6f)).transform;
+                kit.Part("Pole", lamp, kit.Cyl(0.07f, 3.6f, 8), pole, new Vector3(0, 1.8f, 0), collider: true);
+                kit.Part("Bulb", lamp, kit.Ball(0.25f), bulb, new Vector3(0, 3.7f, 0));
+            }
+            // Barandilla del paseo.
+            var rail = kit.Mat("Rail", new Color(0.98f, 0.98f, 0.95f), 0.1f, 0.2f);
+            kit.Part("Rail", root, kit.Box(new Vector3(120, 0.08f, 0.08f), 0.02f), rail, new Vector3(0, Curb + 0.9f, -6.9f));
+            var post = kit.Box(new Vector3(0.08f, 0.9f, 0.08f), 0.02f);
+            for (int x = -58; x <= 58; x += 3) kit.Part("RailPost", root, post, rail, new Vector3(x, Curb + 0.45f, -6.9f));
+            // Macetas con flores junto al puesto.
+            var pot = kit.Mat("Pot", new Color(0.85f, 0.45f, 0.3f));
+            var flower = kit.Mat("Flower", new Color(0.98f, 0.5f, 0.6f), 0.3f, 0.1f);
+            foreach (float fx in new[] { -2.2f, 2.2f })
+            {
+                kit.Part("Pot", root, kit.Cyl(0.3f, 0.5f, 12, 0.38f), pot, new Vector3(fx, Curb + 0.25f, 9.6f), collider: true);
+                kit.Part("Flowers", root, kit.Ball(0.35f, new Vector3(1, 0.7f, 1)), flower, new Vector3(fx, Curb + 0.65f, 9.6f));
+            }
+        }
+
+        private static Transform Bench(BuildKit kit, Transform world)
+        {
+            var wood = kit.Mat("BenchWood", new Color(0.75f, 0.5f, 0.3f), 0.1f, 0.05f);
+            var iron = kit.Mat("BenchIron", new Color(0.2f, 0.3f, 0.35f), 0.2f, 0.3f);
+            var b = BuildKit.Empty("Bench", world, new Vector3(-5.5f, Curb, 9.8f), new Vector3(0, 180, 0)).transform;
+            kit.Part("Seat", b, kit.Box(new Vector3(1.8f, 0.08f, 0.5f), 0.02f), wood, new Vector3(0, 0.45f, 0), collider: true);
+            kit.Part("Back", b, kit.Box(new Vector3(1.8f, 0.45f, 0.06f), 0.02f), wood, new Vector3(0, 0.75f, -0.25f), new Vector3(-10, 0, 0));
+            foreach (float lx in new[] { -0.8f, 0.8f })
+                kit.Part("Leg", b, kit.Box(new Vector3(0.06f, 0.45f, 0.45f), 0.01f), iron, new Vector3(lx, 0.22f, 0));
+            // Punto donde Don Paco se queda de pie junto al banco.
+            return BuildKit.Empty("BenchSpot", world, new Vector3(-5.5f, Curb, 8.9f)).transform;
+        }
+
+        private static void Bounds(Transform world)
+        {
+            var root = BuildKit.Empty("Bounds", world, Vector3.zero).transform;
+            void Wall(string name, Vector3 pos, Vector3 size)
+            {
+                var go = BuildKit.Empty(name, root, pos);
+                go.AddComponent<BoxCollider>().size = size;
+                go.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
+            }
+            Wall("West", new Vector3(-44, 2, 4), new Vector3(1, 4, 30));
+            Wall("East", new Vector3(44, 2, 4), new Vector3(1, 4, 30));
+            Wall("Sea", new Vector3(0, 2, -6.95f), new Vector3(100, 4, 0.3f));
+        }
+
+        // ---------------------------------------------------------------- puesto
+
+        private static LemonadeStand Stand(BuildKit kit, Transform world, GameBootstrap boot, FirstPersonController player,
+            CustomerManager customers, FirstPersonHands hands, SfxPlayer sfx, HudPresenter hud)
+        {
+            var p = kit.Palette;
+            // El puesto mira a la calle (-z); su +z local apunta hacia los clientes.
+            var root = BuildKit.Empty("LemonadeStand", world, new Vector3(0, Curb, 8.5f), new Vector3(0, 180, 0)).transform;
+            var stand = root.gameObject.AddComponent<LemonadeStand>();
+            var wood = kit.Mat("StandWood", new Color(0.96f, 0.88f, 0.7f), 0.15f, 0.05f);
+            var yellow = kit.Mat("StandYellow", p.accents[2], 0.2f, 0.1f);
+            var white = kit.Mat("StandWhite", new Color(0.99f, 0.98f, 0.94f), 0.1f, 0.05f);
+            var teal = kit.Mat("StandTeal", p.accents[0]);
+
+            var counter = kit.Part("Counter", root, kit.Box(new Vector3(2.2f, 1.0f, 0.7f), 0.05f), wood, new Vector3(0, 0.5f, 0), collider: true);
+            kit.Part("CounterTop", counter.transform, kit.Box(new Vector3(2.35f, 0.06f, 0.8f), 0.02f), teal, new Vector3(0, 0.53f, 0));
+            kit.Part("CounterStripe", counter.transform, kit.Box(new Vector3(2.21f, 0.22f, 0.71f), 0.02f), yellow, new Vector3(0, 0.05f, 0));
+            Station(counter, 2, boot, stand, sfx, hud);
+
+            // Toldo a rayas sobre cuatro postes.
+            var postMesh = kit.Cyl(0.04f, 2.2f, 8);
+            foreach (var (px, pz) in new[] { (-1.05f, 0.3f), (1.05f, 0.3f), (-1.05f, -0.3f), (1.05f, -0.3f) })
+                kit.Part("Post", root, postMesh, white, new Vector3(px, 1.1f, pz));
+            var stripe = kit.Box(new Vector3(0.3f, 0.05f, 1.3f), 0.01f);
+            for (int i = 0; i < 8; i++)
+                kit.Part("Canopy", root, stripe, i % 2 == 0 ? yellow : white, new Vector3(-1.05f + i * 0.3f, 2.25f, 0.15f), new Vector3(-12, 0, 0));
+            var sign = kit.Part("Sign", root, kit.Box(new Vector3(1.6f, 0.4f, 0.06f), 0.03f), yellow, new Vector3(0, 2.6f, 0.4f));
+            var lemonMat = kit.Mat("Lemon", new Color(1f, 0.88f, 0.15f), 0.35f, 0.3f);
+            var leafMat = kit.Mat("LemonLeaf", new Color(0.35f, 0.7f, 0.3f), 0.2f, 0.1f);
+            kit.Part("SignLemon", sign.transform, kit.Ball(0.22f, new Vector3(1.3f, 1, 1)), lemonMat, new Vector3(0, 0.05f, 0.06f));
+            kit.Part("SignLeaf", sign.transform, kit.Ball(0.1f, new Vector3(1.6f, 0.4f, 0.6f)), leafMat, new Vector3(0.2f, 0.2f, 0.06f), new Vector3(0, 0, 30));
+
+            // Exprimidor y limón (estación 0).
+            float top = 1.06f;
+            var squeezer = BuildKit.Empty("Squeezer", root, new Vector3(-0.5f, top, -0.12f)).transform;
+            kit.Part("Base", squeezer, kit.Cyl(0.13f, 0.05f, 16), white, new Vector3(0, 0.025f, 0));
+            kit.Part("Cone", squeezer, kit.Cyl(0.06f, 0.08f, 12, 0.01f), white, new Vector3(0, 0.09f, 0));
+            var lemon = kit.Part("Lemon", squeezer, kit.Ball(0.08f, new Vector3(1.3f, 1, 1)), lemonMat, new Vector3(0, 0.19f, 0));
+            AddBox(squeezer.gameObject, new Vector3(0, 0.15f, 0), new Vector3(0.35f, 0.35f, 0.35f));
+            Station(squeezer.gameObject, 0, boot, stand, sfx, hud);
+            var splash = Splash(squeezer, new Vector3(0, 0.2f, 0));
+
+            // Bote de azúcar y cuchara (estación 1).
+            var sugar = BuildKit.Empty("SugarJar", root, new Vector3(0.5f, top, -0.12f)).transform;
+            kit.Part("Jar", sugar, kit.Cyl(0.09f, 0.18f, 14), kit.Mat("Jar", new Color(0.8f, 0.92f, 0.95f), 0.5f, 0.6f), new Vector3(0, 0.09f, 0));
+            kit.Part("Sugar", sugar, kit.Cyl(0.085f, 0.02f, 14), white, new Vector3(0, 0.19f, 0));
+            kit.Part("Lid", sugar, kit.Cyl(0.06f, 0.03f, 14), teal, new Vector3(0.14f, 0.015f, 0.1f));
+            var spoonPivot = BuildKit.Empty("SpoonPivot", root, new Vector3(0, top, -0.12f)).transform;
+            var spoonMat = kit.Mat("Spoon", new Color(0.85f, 0.87f, 0.9f), 0.5f, 0.8f);
+            kit.Part("Handle", spoonPivot, kit.Cyl(0.008f, 0.26f, 6), spoonMat, new Vector3(0.025f, 0.24f, 0), new Vector3(0, 0, -12));
+            AddBox(sugar.gameObject, new Vector3(0, 0.15f, 0), new Vector3(0.35f, 0.35f, 0.35f));
+            Station(sugar.gameObject, 1, boot, stand, sfx, hud);
+
+            // Vaso en el centro: el zumo es un pivote apoyado en el fondo que crece en altura.
+            var glassMat = kit.Mat("Glass", new Color(0.82f, 0.94f, 0.98f), 0.6f, 0.9f);
+            var glass = BuildKit.Empty("Glass", root, new Vector3(0, top, -0.12f)).transform;
+            kit.Part("GlassBase", glass, kit.Cyl(0.07f, 0.015f, 16), glassMat, new Vector3(0, 0.0075f, 0));
+            var juice = BuildKit.Empty("JuicePivot", glass, new Vector3(0, 0.015f, 0)).transform;
+            var juiceMesh = kit.Part("Juice", juice, kit.Cyl(0.065f, 0.17f, 16), kit.Mat("Juice", new Color(1f, 0.86f, 0.2f), 0.3f, 0.4f), new Vector3(0, 0.085f, 0));
+
+            var workPose = BuildKit.Empty("WorkPose", root, new Vector3(0, 1.72f, -0.72f), new Vector3(42, 0, 0)).transform;
+            // Rotación local con el puesto girado 180°: mira hacia los clientes e inclinado hacia el mostrador.
+            workPose.localRotation = Quaternion.Euler(42, 0, 0);
+
+            Wire.Set(stand, ("boot", boot), ("player", player), ("customers", customers), ("hands", hands), ("sfx", sfx),
+                ("workPose", workPose), ("juice", juice), ("juiceRenderer", juiceMesh.GetComponent<MeshRenderer>()),
+                ("lemon", lemon.transform), ("spoon", spoonPivot), ("splash", splash));
+            return stand;
+        }
+
+        private static void Station(GameObject go, int index, GameBootstrap boot, LemonadeStand stand, SfxPlayer sfx, HudPresenter hud)
+        {
+            var part = go.AddComponent<StandPart>();
+            Wire.Set(part, ("boot", boot), ("stand", stand), ("sfx", sfx), ("hud", hud), ("stationIndex", index));
+        }
+
+        private static void AddBox(GameObject go, Vector3 center, Vector3 size)
+        {
+            var bc = go.AddComponent<BoxCollider>();
+            bc.center = center;
+            bc.size = size;
+            bc.isTrigger = true;
+        }
+
+        private static ParticleSystem Splash(Transform parent, Vector3 pos)
+        {
+            var go = BuildKit.Empty("Splash", parent, pos);
+            var ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = ps.main;
+            main.playOnAwake = false;
+            main.loop = true;
+            main.startLifetime = 0.5f;
+            main.startSpeed = 1.2f;
+            main.startSize = 0.025f;
+            main.gravityModifier = 2f;
+            main.startColor = new Color(1f, 0.92f, 0.35f);
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            var emission = ps.emission;
+            emission.rateOverTime = 40;
+            var shape = ps.shape;
+            shape.shapeType = ParticleSystemShapeType.Hemisphere;
+            shape.radius = 0.05f;
+            var r = go.GetComponent<ParticleSystemRenderer>();
+            string path = BuildKit.Generated + "/Materials/Splash.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null)
+            {
+                m = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));
+                AssetDatabase.CreateAsset(m, path);
+            }
+            m.SetColor("_BaseColor", Color.white);
+            r.sharedMaterial = m;
+            r.shadowCastingMode = ShadowCastingMode.Off;
+            return ps;
+        }
+
+        // ---------------------------------------------------------------- personajes
+
+        private static (FirstPersonController, Camera, FirstPersonHands) Player(BuildKit kit, GameBootstrap boot)
+        {
+            // Empieza en la acera, a la izquierda, mirando hacia Don Paco y el puesto.
+            var root = new GameObject("Player");
+            root.transform.SetPositionAndRotation(new Vector3(-7, Curb + 0.05f, 6.2f), Quaternion.Euler(0, 75, 0));
+            var cc = root.AddComponent<CharacterController>();
+            cc.height = 1.8f;
+            cc.radius = 0.35f;
+            cc.center = new Vector3(0, 0.9f, 0);
+            cc.stepOffset = 0.35f;
+            var head = BuildKit.Empty("Head", root.transform, new Vector3(0, 1.65f, 0)).transform;
+            var camGo = new GameObject("Camera");
+            camGo.transform.SetParent(head, false);
+            camGo.tag = "MainCamera";
+            var cam = camGo.AddComponent<Camera>();
+            cam.nearClipPlane = 0.05f;
+            cam.farClipPlane = 400f;
+            cam.fieldOfView = 75;
+            camGo.AddComponent<AudioListener>();
+            var data = camGo.AddComponent<UniversalAdditionalCameraData>();
+            data.renderPostProcessing = true;
+            data.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+
+            var handsRoot = BuildKit.Empty("Hands", camGo.transform, Vector3.zero);
+            var mitten = kit.Mat("Mitten", new Color(1f, 0.85f, 0.15f), 0.3f, 0.2f);
+            var cuff = kit.Mat("Cuff", new Color(0.99f, 0.98f, 0.94f), 0.1f, 0.05f);
+            Transform Hand(string name, float x)
+            {
+                var h = BuildKit.Empty(name, handsRoot.transform, new Vector3(x, -0.32f, 0.5f)).transform;
+                var palm = kit.Part("Mitt", h, kit.Ball(0.06f, new Vector3(1, 0.8f, 1.3f)), mitten, Vector3.zero);
+                var thumb = kit.Part("Thumb", h, kit.Ball(0.025f, new Vector3(1, 1, 1.4f)), mitten, new Vector3(-Mathf.Sign(x) * 0.055f, 0.01f, 0.01f));
+                var c = kit.Part("Cuff", h, kit.Cyl(0.05f, 0.06f, 12), cuff, new Vector3(0, -0.01f, -0.08f), new Vector3(90, 0, 0));
+                foreach (var go in new[] { palm, thumb, c }) go.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
+                return h;
+            }
+            var left = Hand("LeftHand", -0.26f);
+            var right = Hand("RightHand", 0.26f);
+
+            var controller = root.AddComponent<FirstPersonController>();
+            Wire.Set(controller, ("boot", boot), ("cam", cam), ("head", head));
+            var hands = handsRoot.AddComponent<FirstPersonHands>();
+            Wire.Set(hands, ("left", left), ("right", right), ("controller", controller));
+            return (controller, cam, hands);
+        }
+
+        private static void Paco(BuildKit kit, GameBootstrap boot, SfxPlayer sfx, HudPresenter hud, Transform bench, Transform player)
+        {
+            var root = new GameObject("DonPaco");
+            root.transform.SetPositionAndRotation(new Vector3(-2.2f, Curb, 7.0f), Quaternion.Euler(0, 250, 0));
+            var agent = root.AddComponent<NavMeshAgent>();
+            agent.radius = 0.35f;
+            agent.height = 1.8f;
+            agent.speed = 1.2f;
+            agent.angularSpeed = 360;
+            var col = root.AddComponent<CapsuleCollider>();
+            col.center = new Vector3(0, 0.95f, 0);
+            col.height = 1.9f;
+            col.radius = 0.45f;
+
+            var skin = kit.Mat("PacoSkin", new Color(0.93f, 0.72f, 0.58f), 0.2f, 0.1f);
+            var shirt = kit.Mat("PacoShirt", new Color(0.98f, 0.96f, 0.9f), 0.15f, 0.05f);
+            var trousers = kit.Mat("PacoTrousers", new Color(0.55f, 0.5f, 0.42f), 0.1f, 0);
+            var white = kit.Mat("PacoHair", new Color(0.95f, 0.95f, 0.95f), 0.2f, 0.1f);
+            var cap = kit.Mat("PacoCap", new Color(0.35f, 0.32f, 0.28f), 0.1f, 0.05f);
+            var dark = kit.Mat("Eyes", new Color(0.1f, 0.1f, 0.12f), 0, 0.5f);
+            var v = BuildKit.Empty("Visual", root.transform, Vector3.zero).transform;
+            foreach (float lx in new[] { -0.13f, 0.13f })
+                kit.Part("Leg", v, kit.Cyl(0.09f, 0.75f, 10), trousers, new Vector3(lx, 0.38f, 0));
+            kit.Part("Belly", v, kit.Ball(0.38f, new Vector3(1, 1.15f, 0.95f)), shirt, new Vector3(0, 1.05f, 0.03f));
+            foreach (float sx in new[] { -0.17f, 0.17f })
+                kit.Part("Strap", v, kit.Box(new Vector3(0.06f, 0.75f, 0.84f), 0.02f), cap, new Vector3(sx, 1.12f, 0.03f));
+            foreach (float ax in new[] { -0.4f, 0.4f })
+                kit.Part("Arm", v, kit.Cyl(0.07f, 0.55f, 8), skin, new Vector3(ax, 1.05f, 0), new Vector3(0, 0, ax > 0 ? 12 : -12));
+            var head = BuildKit.Empty("Head", v, new Vector3(0, 1.62f, 0)).transform;
+            kit.Part("Face", head, kit.Ball(0.27f, new Vector3(1, 1.05f, 1)), skin, Vector3.zero);
+            kit.Part("Nose", head, kit.Ball(0.07f), skin, new Vector3(0, -0.02f, 0.27f));
+            kit.Part("Moustache", head, kit.Ball(0.13f, new Vector3(1.6f, 0.45f, 0.6f)), white, new Vector3(0, -0.1f, 0.23f));
+            foreach (float ex in new[] { -0.09f, 0.09f })
+            {
+                kit.Part("Eye", head, kit.Ball(0.03f), dark, new Vector3(ex, 0.06f, 0.24f));
+                kit.Part("Brow", head, kit.Box(new Vector3(0.1f, 0.025f, 0.03f), 0.01f), white, new Vector3(ex, 0.13f, 0.25f));
+            }
+            kit.Part("Cap", head, kit.Cyl(0.26f, 0.1f, 16, 0.23f), cap, new Vector3(0, 0.2f, 0), new Vector3(-6, 0, 0));
+            kit.Part("Peak", head, kit.Box(new Vector3(0.36f, 0.03f, 0.18f), 0.01f), cap, new Vector3(0, 0.16f, 0.26f));
+            var cane = kit.Mat("Cane", new Color(0.5f, 0.32f, 0.2f), 0.1f, 0.1f);
+            kit.Part("Cane", v, kit.Cyl(0.025f, 0.95f, 6), cane, new Vector3(0.5f, 0.48f, 0.1f), new Vector3(0, 0, 6));
+
+            var paco = root.AddComponent<DonPaco>();
+            Wire.Set(paco, ("boot", boot), ("sfx", sfx), ("hud", hud), ("bench", bench), ("head", head), ("player", player));
+        }
+
+        private static Customer CustomerPrefab(BuildKit kit)
+        {
+            var root = new GameObject("Customer");
+            var agent = root.AddComponent<NavMeshAgent>();
+            agent.radius = 0.3f;
+            agent.height = 1.8f;
+            agent.stoppingDistance = 0.1f;
+            agent.angularSpeed = 540;
+            agent.acceleration = 10;
+            agent.obstacleAvoidanceType = ObstacleAvoidanceType.LowQualityObstacleAvoidance;
+            var white = kit.Mat("CustomerBase", Color.white, 0.2f, 0.1f);
+            var trousers = kit.Mat("CustomerTrousers", new Color(0.25f, 0.27f, 0.35f), 0.1f, 0);
+            var dark = kit.Mat("Eyes", new Color(0.1f, 0.1f, 0.12f), 0, 0.5f);
+            var visual = BuildKit.Empty("Visual", root.transform, Vector3.zero).transform;
+            foreach (float lx in new[] { -0.1f, 0.1f })
+                kit.Part("Leg", visual, kit.Cyl(0.08f, 0.7f, 8), trousers, new Vector3(lx, 0.35f, 0));
+            var body = kit.Part("Body", visual, kit.Cyl(0.24f, 0.65f, 12, 0.2f), white, new Vector3(0, 1.0f, 0));
+            var armL = kit.Part("ArmL", visual, kit.Cyl(0.06f, 0.5f, 8), white, new Vector3(-0.3f, 1.0f, 0), new Vector3(0, 0, -10));
+            var armR = kit.Part("ArmR", visual, kit.Cyl(0.06f, 0.5f, 8), white, new Vector3(0.3f, 1.0f, 0), new Vector3(0, 0, 10));
+            // Cabezones (§16.3): la cabeza mide casi un tercio del cuerpo.
+            var head = kit.Part("Head", visual, kit.Ball(0.3f), white, new Vector3(0, 1.62f, 0));
+            var hair = kit.Part("Hair", visual, kit.Ball(0.31f, new Vector3(1, 0.6f, 1)), white, new Vector3(0, 1.78f, -0.03f));
+            foreach (float ex in new[] { -0.1f, 0.1f })
+                kit.Part("Eye", head.transform, kit.Ball(0.035f), dark, new Vector3(ex, 0.03f, 0.27f));
+            var cup = BuildKit.Empty("Cup", visual, new Vector3(0.36f, 0.85f, 0.15f)).transform;
+            kit.Part("CupBody", cup, kit.Cyl(0.06f, 0.16f, 10, 0.07f), kit.Mat("Lemon", new Color(1f, 0.88f, 0.15f), 0.35f, 0.3f), Vector3.zero);
+            kit.Part("Straw", cup, kit.Cyl(0.01f, 0.15f, 6), kit.Mat("Straw", new Color(0.95f, 0.45f, 0.3f)), new Vector3(0.02f, 0.12f, 0), new Vector3(0, 0, 12));
+            cup.gameObject.SetActive(false);
+            var customer = root.AddComponent<Customer>();
+            Wire.Set(customer, ("visual", visual),
+                ("shirtRenderers", new Renderer[] { body.GetComponent<MeshRenderer>(), armL.GetComponent<MeshRenderer>(), armR.GetComponent<MeshRenderer>() }),
+                ("skinRenderers", new Renderer[] { head.GetComponent<MeshRenderer>() }),
+                ("hairRenderers", new Renderer[] { hair.GetComponent<MeshRenderer>() }),
+                ("cup", cup));
+            root.SetActive(false);
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, CustomerPrefabPath);
+            Object.DestroyImmediate(root);
+            return prefab.GetComponent<Customer>();
+        }
+
+        // ---------------------------------------------------------------- luz, cielo, UI y NavMesh
+
+        private static void Lighting(CityPalette p)
+        {
+            var sun = new GameObject("Sun").AddComponent<Light>();
+            sun.type = LightType.Directional;
+            sun.transform.rotation = Quaternion.Euler(48, -35, 0);
+            sun.color = p.sun;
+            sun.intensity = 1.25f;
+            sun.shadows = LightShadows.Soft;
+            sun.shadowStrength = 0.85f;
+
+            var sky = AssetDatabase.LoadAssetAtPath<Material>(SkyPath);
+            if (sky == null)
+            {
+                sky = new Material(Shader.Find("Skybox/Procedural"));
+                AssetDatabase.CreateAsset(sky, SkyPath);
+            }
+            sky.SetColor("_SkyTint", p.skyTop);
+            sky.SetColor("_GroundColor", p.sea);
+            sky.SetFloat("_AtmosphereThickness", 0.7f);
+            sky.SetFloat("_Exposure", 1.2f);
+            sky.SetFloat("_SunSize", 0.03f);
+            EditorUtility.SetDirty(sky);
+
+            RenderSettings.skybox = sky;
+            RenderSettings.sun = sun;
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = p.ambient;
+            RenderSettings.ambientEquatorColor = p.skyHorizon * 0.85f;
+            RenderSettings.ambientGroundColor = p.ground * 0.6f;
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.Linear;
+            RenderSettings.fogColor = p.fog;
+            RenderSettings.fogStartDistance = 45;
+            RenderSettings.fogEndDistance = 220;
+            Lightmapping.bakedGI = false;
+            Lightmapping.realtimeGI = false;
+        }
+
+        private static PanelSettings Panel()
+        {
+            var panel = LoadOrCreate<PanelSettings>(PanelPath);
+            panel.themeStyleSheet = Load<ThemeStyleSheet>("Assets/UI/LemonsTheme.tss");
+            panel.scaleMode = PanelScaleMode.ScaleWithScreenSize;
+            panel.referenceResolution = new Vector2Int(1920, 1080);
+            panel.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
+            panel.match = 0.5f;
+            EditorUtility.SetDirty(panel);
+            return panel;
+        }
+
+        private static VolumeProfile PostFxProfile()
+        {
+            if (AssetDatabase.LoadAssetAtPath<VolumeProfile>(PostFxPath) != null) AssetDatabase.DeleteAsset(PostFxPath);
+            var profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            AssetDatabase.CreateAsset(profile, PostFxPath);
+            var tone = profile.Add<Tonemapping>(true);
+            tone.mode.Override(TonemappingMode.Neutral);
+            var bloom = profile.Add<Bloom>(true);
+            bloom.intensity.Override(0.6f);
+            bloom.threshold.Override(1.0f);
+            bloom.scatter.Override(0.6f);
+            var vignette = profile.Add<Vignette>(true);
+            vignette.intensity.Override(0.18f);
+            vignette.smoothness.Override(0.4f);
+            var color = profile.Add<ColorAdjustments>(true);
+            color.saturation.Override(12f);
+            color.contrast.Override(6f);
+            var blur = profile.Add<MotionBlur>(true);
+            blur.intensity.Override(0.25f);
+            blur.active = false; // opción de confort: apagado por defecto (§4)
+            foreach (var c in profile.components) AssetDatabase.AddObjectToAsset(c, profile);
+            EditorUtility.SetDirty(profile);
+            return profile;
+        }
+
+        private static void BakeNavMesh(Transform world)
+        {
+            var surface = world.gameObject.AddComponent<NavMeshSurface>();
+            surface.collectObjects = CollectObjects.Children;
+            surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
+            surface.BuildNavMesh();
+            Directory.CreateDirectory(Path.GetDirectoryName(NavMeshPath));
+            AssetDatabase.DeleteAsset(NavMeshPath);
+            AssetDatabase.CreateAsset(surface.navMeshData, NavMeshPath);
+        }
+
+        // ---------------------------------------------------------------- utilidades
+
+        private static T Load<T>(string path) where T : Object
+        {
+            var a = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (a == null) throw new FileNotFoundException("Falta el asset " + path);
+            return a;
+        }
+
+        private static T LoadOrCreate<T>(string path) where T : ScriptableObject
+        {
+            var a = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (a != null) return a;
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            a = ScriptableObject.CreateInstance<T>();
+            AssetDatabase.CreateAsset(a, path);
+            return a;
+        }
+    }
+}

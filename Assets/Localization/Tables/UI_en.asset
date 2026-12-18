@@ -1,0 +1,316 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 6923b9ed9b7f6adb88ae9995922aa5d7, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 625328128
+    m_Localized: '[{0}] Make lemonade'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 658882560
+    m_Localized: '[{0}] Talk to Old Paco'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076864
+    m_Localized: "[{0}] Upgrade {1} to level {2} \xB7 {3}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076865
+    m_Localized: "{1} \xB7 level {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076866
+    m_Localized: squeezer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076867
+    m_Localized: sugar jar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076868
+    m_Localized: counter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076869
+    m_Localized: Hold {0} to squeeze. Let go before it overflows.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076870
+    m_Localized: Turn {0} to stir until the green zone, then press {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076871
+    m_Localized: Press {0} to hand it over.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076872
+    m_Localized: '{0}: quick sale (no tip)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076873
+    m_Localized: '{0}: step away from the counter'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076874
+    m_Localized: Juice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076875
+    m_Localized: Sugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076876
+    m_Localized: Nobody's in line. Even lemonade needs a customer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076877
+    m_Localized: Closed. Customers come back at 6:00.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076878
+    m_Localized: Quick sale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076879
+    m_Localized: Good
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076880
+    m_Localized: Great!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076881
+    m_Localized: PERFECT!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076882
+    m_Localized: Sticky hands. Still counts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076883
+    m_Localized: Old Paco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076884
+    m_Localized: Kid! This stand is yours now. I ran it for fifty years and never
+      got rich.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076885
+    m_Localized: You won't either. But hey, the view is free.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076886
+    m_Localized: Go to the counter. Hold the button to squeeze, stir the sugar, serve.
+      Easy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076887
+    m_Localized: See? One dollar. That's how I started. Also how I ended.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076888
+    m_Localized: Upgrading the squeezer. Fancy. I used my thumbs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076889
+    m_Localized: Don't mind me. I'm just watching my legacy outlive my savings.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076890
+    m_Localized: Talk to Old Paco at the stand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076891
+    m_Localized: Sell your first lemonade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076892
+    m_Localized: Upgrade a part of the stand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076893
+    m_Localized: Save {0} for the food truck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076894
+    m_Localized: Look at the squeezer, sugar jar or counter and press {0} to upgrade
+      it. Faster stand, more lemonade.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076895
+    m_Localized: 'Selling by hand gives you the Boss''s Touch: +50% income for a
+      while.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076896
+    m_Localized: Keep selling. A food truck is waiting for someone with ambition.
+      Or savings.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076897
+    m_Localized: '{0}/s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076898
+    m_Localized: Net worth {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076899
+    m_Localized: "Day {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076900
+    m_Localized: Reputation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076901
+    m_Localized: Boss's Touch {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076902
+    m_Localized: Sunny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076903
+    m_Localized: Cloudy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076904
+    m_Localized: Heatwave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076905
+    m_Localized: Rain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076906
+    m_Localized: '{0} is now level {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076907
+    m_Localized: You're {0} short. Capitalism is patient. Sort of.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076908
+    m_Localized: The stand closes at 22:00. Even entrepreneurs sleep. Allegedly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076909
+    m_Localized: Goal reached! The food truck arrives in a future update.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076910
+    m_Localized: Paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076911
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076912
+    m_Localized: Quit game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076913
+    m_Localized: Comfort and controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076914
+    m_Localized: Field of view
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076915
+    m_Localized: Head bob
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076916
+    m_Localized: Mouse sensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076917
+    m_Localized: Controller sensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076918
+    m_Localized: Invert Y axis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076919
+    m_Localized: Crosshair size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076920
+    m_Localized: Crosshair shape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076921
+    m_Localized: Motion blur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076922
+    m_Localized: Reduce flashes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076923
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076924
+    m_Localized: Dot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076925
+    m_Localized: Cross
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076926
+    m_Localized: Circle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076927
+    m_Localized: None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076928
+    m_Localized: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076929
+    m_Localized: "Espa\xF1ol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076930
+    m_Localized: Left click
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076931
+    m_Localized: Right click
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076932
+    m_Localized: the mouse wheel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076933
+    m_Localized: the right stick
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

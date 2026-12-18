@@ -246,3 +246,20 @@ namespace Lemons.Tests
         }
     }
 }
+
+namespace Lemons.Tests
+{
+    public class MoneyFormatTests
+    {
+        [TestCase(1.0, "$1", "1 $")]
+        [TestCase(1.25, "$1.25", "1,25 $")]
+        [TestCase(1500.0, "$1.5K", "1,5 mil $")]
+        [TestCase(-3.5, "-$3.50", "-3,50 $")]
+        [TestCase(200.0, "$200", "200 $")]
+        public void MoneyByLanguage(double v, string en, string es)
+        {
+            Assert.AreEqual(en, Lemons.Core.Format.NumberFormatter.Money(v, Lemons.Core.Format.Language.English));
+            Assert.AreEqual(es, Lemons.Core.Format.NumberFormatter.Money(v, Lemons.Core.Format.Language.Spanish));
+        }
+    }
+}

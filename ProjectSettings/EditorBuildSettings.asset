@@ -6,8 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Boot.unity
-    guid: 572144f38a60016f19dc5d25115d419c
+    path: Assets/Scenes/Villalimon.unity
+    guid: dc7f3038b97a3fe39be567a9d3d71cbb
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 800faca4121e60d14bf36e72fed78046, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.localization.settings: {fileID: 11400000, guid: 75a593753b304f39e8273e9112613b9a, type: 2}
   m_UseUCBPForAssetBundles: 0

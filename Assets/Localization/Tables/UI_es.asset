@@ -1,0 +1,317 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_es
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: 6923b9ed9b7f6adb88ae9995922aa5d7, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 625328128
+    m_Localized: '[{0}] Hacer limonada'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 658882560
+    m_Localized: '[{0}] Hablar con Don Paco'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076864
+    m_Localized: "[{0}] Mejorar {1} a nivel {2} \xB7 {3}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076865
+    m_Localized: "{1} \xB7 nivel {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076866
+    m_Localized: el exprimidor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076867
+    m_Localized: el azucarero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076868
+    m_Localized: el mostrador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076869
+    m_Localized: "Mant\xE9n {0} para exprimir. Suelta antes de que rebose."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076870
+    m_Localized: Gira {0} para remover hasta la zona verde y pulsa {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076871
+    m_Localized: Pulsa {0} para servir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076872
+    m_Localized: "{0}: venta r\xE1pida (sin propina)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076873
+    m_Localized: '{0}: salir del mostrador'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076874
+    m_Localized: Zumo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076875
+    m_Localized: "Az\xFAcar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076876
+    m_Localized: No hay nadie en la cola. Hasta la limonada necesita clientes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076877
+    m_Localized: Cerrado. Los clientes vuelven a las 6:00.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076878
+    m_Localized: "Venta r\xE1pida"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076879
+    m_Localized: Bien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076880
+    m_Localized: "\xA1Genial!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076881
+    m_Localized: "\xA1PERFECTO!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076882
+    m_Localized: Manos pegajosas. Cuenta igual.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076883
+    m_Localized: Don Paco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076884
+    m_Localized: "\xA1Chaval! El puesto es tuyo. Lo llev\xE9 cincuenta a\xF1os y
+      nunca me hice rico."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076885
+    m_Localized: "Seguro que t\xFA tampoco. Pero oye, las vistas son gratis."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076886
+    m_Localized: "Ponte en el mostrador. Mant\xE9n pulsado para exprimir, remueve
+      el az\xFAcar y sirve. F\xE1cil."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076887
+    m_Localized: "\xBFVes? Un d\xF3lar. As\xED empec\xE9 yo. Y as\xED acab\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076888
+    m_Localized: "Mejorando el exprimidor. Qu\xE9 moderno. Yo usaba los pulgares."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076889
+    m_Localized: "T\xFA a lo tuyo. Yo miro c\xF3mo mi legado dura m\xE1s que mis
+      ahorros."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076890
+    m_Localized: Habla con Don Paco en el puesto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076891
+    m_Localized: Vende tu primera limonada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076892
+    m_Localized: Mejora una parte del puesto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076893
+    m_Localized: Ahorra {0} para el food truck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076894
+    m_Localized: "Mira el exprimidor, el azucarero o el mostrador y pulsa {0} para
+      mejorarlo. M\xE1s r\xE1pido, m\xE1s limonada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076895
+    m_Localized: 'Vender a mano te da el Toque del Jefe: +50 % de ingresos durante
+      un rato.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076896
+    m_Localized: "Sigue vendiendo. Un food truck espera a alguien con ambici\xF3n.
+      O con ahorros."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076897
+    m_Localized: '{0}/s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076898
+    m_Localized: Patrimonio {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076899
+    m_Localized: "D\xEDa {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076900
+    m_Localized: "Reputaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076901
+    m_Localized: Toque del Jefe {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076902
+    m_Localized: Soleado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076903
+    m_Localized: Nublado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076904
+    m_Localized: Ola de calor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076905
+    m_Localized: Lluvia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076906
+    m_Localized: '{0}: ahora nivel {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076907
+    m_Localized: "Te faltan {0}. El capitalismo es paciente. M\xE1s o menos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076908
+    m_Localized: El puesto cierra a las 22:00. Hasta los emprendedores duermen. Dicen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076909
+    m_Localized: "\xA1Objetivo cumplido! El food truck llega en una pr\xF3xima actualizaci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076910
+    m_Localized: Pausa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076911
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076912
+    m_Localized: Salir del juego
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076913
+    m_Localized: Confort y controles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076914
+    m_Localized: "Campo de visi\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076915
+    m_Localized: Balanceo de cabeza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076916
+    m_Localized: "Sensibilidad del rat\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076917
+    m_Localized: Sensibilidad del mando
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076918
+    m_Localized: Invertir eje vertical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076919
+    m_Localized: "Tama\xF1o del punto de mira"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076920
+    m_Localized: Forma del punto de mira
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076921
+    m_Localized: Desenfoque de movimiento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076922
+    m_Localized: Reducir destellos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076923
+    m_Localized: Idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076924
+    m_Localized: Punto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076925
+    m_Localized: Cruz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076926
+    m_Localized: "C\xEDrculo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076927
+    m_Localized: Ninguno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076928
+    m_Localized: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076929
+    m_Localized: "Espa\xF1ol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076930
+    m_Localized: Clic izquierdo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076931
+    m_Localized: Clic derecho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076932
+    m_Localized: "la rueda del rat\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076933
+    m_Localized: el stick derecho
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

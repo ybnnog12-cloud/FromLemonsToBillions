@@ -1,9 +1,20 @@
 {
     "name": "Lemons.Tests.PlayMode",
     "rootNamespace": "Lemons.Tests",
-    "references": ["Lemons.Core", "Lemons.Game", "UnityEngine.TestRunner"],
+    "references": [
+        "Lemons.Core",
+        "Lemons.Game",
+        "Lemons.UI",
+        "Unity.InputSystem",
+        "Unity.InputSystem.TestFramework",
+        "UnityEngine.TestRunner"
+    ],
     "overrideReferences": true,
-    "precompiledReferences": ["nunit.framework.dll"],
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
     "autoReferenced": false,
-    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ]
 }

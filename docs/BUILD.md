@@ -8,7 +8,9 @@
 - Tests (EditMode y PlayMode, en batchmode): `scripts/test.sh` (o `scripts/test.sh EditMode`). Resultados en `Logs/tests/`.
 - Build: `scripts/build.sh Windows` (también `Linux` o `Mac`). Sale en `Builds/<plataforma>/`.
 - Regenerar escenas y assets generados: menú `Lemons/Build/Regenerar todo`, o en batchmode
-  `-executeMethod Lemons.Editor.Builders.BuildAll.RegenerateAll`.
+  `-executeMethod Lemons.Editor.Builders.BuildAll.RegenerateAll` (textos EN/ES, escena `Boot` y escena `Villalimon`).
+- El juego arranca en `Assets/Scenes/Villalimon.unity`. Los textos viajan como contenido de Addressables: `BuildAll` los construye antes de cada build.
+- Capturas sin pantalla (para revisar el aspecto): con `Xvfb :99` en marcha, `DISPLAY=:99 Unity -batchmode -force-glcore -quit -projectPath . -executeMethod Lemons.Editor.Tools.SceneShots.Take`. Salen en `Logs/shots/`.
 
 ## Inicio de sesión en Unity en esta máquina (Linux Mint)
 Unity Hub 4.0.3 se queda en "iniciando sesión" en esta máquina. Causas encontradas el 2026-12-18:

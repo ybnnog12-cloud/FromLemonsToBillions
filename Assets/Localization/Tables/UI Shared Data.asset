@@ -1,0 +1,316 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuidString: 6923b9ed9b7f6adb88ae9995922aa5d7
+  m_Entries:
+  - m_Id: 625328128
+    m_Key: prompt.make
+    m_Metadata:
+      m_Items: []
+  - m_Id: 658882560
+    m_Key: prompt.talk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076864
+    m_Key: prompt.upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076865
+    m_Key: prompt.upgradeShort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076866
+    m_Key: station.squeeze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076867
+    m_Key: station.sweeten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076868
+    m_Key: station.serve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076869
+    m_Key: mg.squeeze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076870
+    m_Key: mg.sweeten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076871
+    m_Key: mg.serve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076872
+    m_Key: mg.skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076873
+    m_Key: mg.leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076874
+    m_Key: mg.juice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076875
+    m_Key: mg.sugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076876
+    m_Key: mg.noCustomer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076877
+    m_Key: mg.closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076878
+    m_Key: quality.skipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076879
+    m_Key: quality.good
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076880
+    m_Key: quality.great
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076881
+    m_Key: quality.perfect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076882
+    m_Key: quality.spilled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076883
+    m_Key: paco.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076884
+    m_Key: paco.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076885
+    m_Key: paco.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076886
+    m_Key: paco.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076887
+    m_Key: paco.afterSale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076888
+    m_Key: paco.afterUpgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076889
+    m_Key: paco.idle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076890
+    m_Key: obj.meetPaco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076891
+    m_Key: obj.firstLemonade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076892
+    m_Key: obj.firstUpgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076893
+    m_Key: obj.save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076894
+    m_Key: hint.upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076895
+    m_Key: hint.bossTouch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076896
+    m_Key: hint.save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076897
+    m_Key: hud.perSecond
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076898
+    m_Key: hud.netWorth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076899
+    m_Key: hud.day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076900
+    m_Key: hud.reputation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076901
+    m_Key: hud.bossTouch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076902
+    m_Key: weather.sunny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076903
+    m_Key: weather.cloudy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076904
+    m_Key: weather.heatwave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076905
+    m_Key: weather.rain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076906
+    m_Key: notif.levelUp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076907
+    m_Key: notif.notEnough
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076908
+    m_Key: notif.closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076909
+    m_Key: notif.goal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076910
+    m_Key: pause.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076911
+    m_Key: pause.resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076912
+    m_Key: pause.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076913
+    m_Key: pause.comfort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076914
+    m_Key: settings.fov
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076915
+    m_Key: settings.headBob
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076916
+    m_Key: settings.mouseSensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076917
+    m_Key: settings.padSensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076918
+    m_Key: settings.invertY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076919
+    m_Key: settings.crosshairSize
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076920
+    m_Key: settings.crosshairShape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076921
+    m_Key: settings.motionBlur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076922
+    m_Key: settings.reduceFlashes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076923
+    m_Key: settings.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076924
+    m_Key: crosshair.dot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076925
+    m_Key: crosshair.cross
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076926
+    m_Key: crosshair.circle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076927
+    m_Key: crosshair.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076928
+    m_Key: lang.en
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076929
+    m_Key: lang.es
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076930
+    m_Key: key.mouseLeft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076931
+    m_Key: key.mouseRight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076932
+    m_Key: key.wheel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663076933
+    m_Key: key.stick
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 6907809760173883416
+  references:
+    version: 2
+    RefIds:
+    - rid: 6907809760173883416
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1797581130547

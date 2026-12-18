@@ -1,7 +1,7 @@
 {
     "name": "Lemons.UI",
     "rootNamespace": "Lemons.UI",
-    "references": ["Lemons.Core"],
+    "references": ["Lemons.Core", "Unity.Localization", "Unity.ResourceManager"],
     "autoReferenced": true,
     "noEngineReferences": false
 }

@@ -1,0 +1,125 @@
+using System;
+using System.Collections.Generic;
+using Lemons.Core.Economy;
+using Lemons.Core.Events;
+using Lemons.Core.Simulation;
+using UnityEngine;
+
+namespace Lemons.Game.Customers
+{
+    /// <summary>
+    /// Convierte la demanda de la simulación en clientes visibles (§6.2): llegan a su ritmo, hacen cola delante
+    /// del mostrador y se van al ser servidos. Si la cola está llena, pasan de largo.
+    /// </summary>
+    public sealed class CustomerManager : MonoBehaviour
+    {
+        [SerializeField] private GameBootstrap boot;
+        [SerializeField] private Customer prefab;
+        [SerializeField] private Transform[] spawnPoints;
+        [SerializeField] private Transform[] queueSlots;
+        [SerializeField] private Transform counterLookAt;
+        [SerializeField] private float walkSpeed = 1.7f;
+        [SerializeField] private int maxPassersBy = 6;
+        [SerializeField] private Color[] shirts = { Color.red };
+        [SerializeField] private Color[] skins = { Color.white };
+        [SerializeField] private Color[] hairs = { Color.black };
+
+        private readonly List<Customer> queue = new List<Customer>();
+        private readonly List<Customer> pool = new List<Customer>();
+        private readonly ArrivalClock clock = new ArrivalClock();
+        private System.Random rng;
+        private int passersBy;
+
+        public int QueueLength => queue.Count;
+        public int MaxQueue => Mathf.Min(queueSlots.Length, boot.Ctx.Data.Minigames.Customers.MaxQueue);
+
+        /// <summary>Hay un cliente esperando en el mostrador.</summary>
+        public bool CustomerAtCounter => queue.Count > 0 && queue[0].Arrived;
+        public Customer Front => queue.Count > 0 ? queue[0] : null;
+
+        public event Action<Customer, Vector3> Served;
+
+        private void Start()
+        {
+            rng = new System.Random((int)(boot.Ctx.Sim.State.Seed & 0x7fffffff));
+            boot.Ctx.Sim.Events.Subscribe<SaleEvent>(OnSale);
+        }
+
+        private void OnDestroy()
+        {
+            if (boot != null && boot.Ctx != null) boot.Ctx.Sim.Events.Unsubscribe<SaleEvent>(OnSale);
+        }
+
+        private void Update()
+        {
+            if (boot.Paused) return;
+            var ctx = boot.Ctx;
+            var def = ctx.Data.Business(boot.BusinessId);
+            if (!ctx.Sim.State.Businesses.TryGetValue(boot.BusinessId, out var st)) return;
+            double demand = EconomyModel.Demand(ctx.Data, def, st, ctx.Sim.State);
+            int arrivals = clock.Advance(Time.deltaTime, demand);
+            for (int i = 0; i < arrivals; i++) Arrive();
+        }
+
+        /// <summary>Hace llegar a un cliente ya (también lo usan las pruebas).</summary>
+        public Customer Arrive()
+        {
+            if (queue.Count < MaxQueue)
+            {
+                var c = Take();
+                c.Spawn(Pick(spawnPoints).position, walkSpeed);
+                queue.Add(c);
+                Reposition();
+                return c;
+            }
+            if (passersBy >= maxPassersBy) return null;
+            // Cola llena: pasa de largo hacia el otro extremo de la calle.
+            var p = Take();
+            int from = rng.Next(spawnPoints.Length);
+            p.Spawn(spawnPoints[from].position, walkSpeed * 1.2f);
+            passersBy++;
+            p.Leave(spawnPoints[(from + 1) % spawnPoints.Length].position, false, c => { passersBy--; Release(c); });
+            return p;
+        }
+
+        private void OnSale(SaleEvent e)
+        {
+            // Las ventas automáticas (empleados, M3) también atienden a la cola; las manuales las sirve el puesto.
+            if (e.BusinessId == boot.BusinessId && !e.Manual && CustomerAtCounter) ServeFront();
+        }
+
+        /// <summary>Atiende al primero de la cola: se va con su vaso y el resto avanza.</summary>
+        public void ServeFront()
+        {
+            if (queue.Count == 0) return;
+            var c = queue[0];
+            queue.RemoveAt(0);
+            Served?.Invoke(c, c.HeadPosition);
+            c.Leave(Pick(spawnPoints).position, true, Release);
+            Reposition();
+        }
+
+        private void Reposition()
+        {
+            for (int i = 0; i < queue.Count; i++)
+                queue[i].GoTo(queueSlots[i].position, i == 0 ? counterLookAt.position : queueSlots[i - 1].position);
+        }
+
+        private Customer Take()
+        {
+            Customer c;
+            if (pool.Count > 0) { c = pool[pool.Count - 1]; pool.RemoveAt(pool.Count - 1); }
+            else c = Instantiate(prefab, transform);
+            c.Dress(Pick(shirts), Pick(skins), Pick(hairs));
+            return c;
+        }
+
+        private void Release(Customer c)
+        {
+            c.gameObject.SetActive(false);
+            pool.Add(c);
+        }
+
+        private T Pick<T>(T[] items) => items[rng.Next(items.Length)];
+    }
+}

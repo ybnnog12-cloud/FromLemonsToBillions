@@ -1,0 +1,118 @@
+/* From Lemons to Billions: estética de carpetas de oficina y post-its (§14). */
+.hud { position: absolute; left: 0; top: 0; right: 0; bottom: 0; color: rgb(43, 38, 51); font-size: 22px; }
+
+#top-bar {
+    position: absolute; top: 14px; left: 50%; translate: -50% 0;
+    flex-direction: row; align-items: center;
+    background-color: rgba(255, 251, 235, 0.94);
+    border-width: 2px; border-color: rgb(43, 38, 51); border-radius: 12px;
+    padding: 6px 16px;
+}
+#top-bar > * { margin: 0 10px; }
+#money { font-size: 32px; -unity-font-style: bold; color: rgb(30, 120, 60); }
+#per-second { color: rgb(70, 110, 80); }
+#net-worth { color: rgb(90, 80, 100); font-size: 18px; }
+#clock, #weather { font-size: 18px; }
+#rep { flex-direction: row; align-items: center; }
+#rep-shark { width: 14px; height: 14px; border-radius: 7px; background-color: rgb(110, 120, 140); }
+#rep-halo { width: 14px; height: 14px; border-radius: 7px; border-width: 3px; border-color: rgb(250, 205, 40); }
+#rep-bar { width: 90px; height: 10px; margin: 0 6px; border-radius: 5px; background-color: rgb(220, 214, 200); overflow: hidden; }
+#rep-fill { height: 100%; background-color: rgb(240, 190, 40); }
+
+#boss-touch {
+    position: absolute; top: 74px; left: 50%; translate: -50% 0;
+    background-color: rgb(255, 200, 40); color: rgb(43, 38, 51); -unity-font-style: bold;
+    padding: 2px 12px; border-radius: 8px; font-size: 18px;
+}
+
+#objective {
+    position: absolute; top: 16px; left: 16px; width: 330px;
+    background-color: rgb(255, 232, 115); padding: 10px 14px;
+    border-width: 0 0 4px 0; border-color: rgb(214, 180, 40); border-radius: 3px;
+    rotate: -1.5deg;
+}
+#objective.done { background-color: rgb(170, 230, 140); border-color: rgb(110, 170, 80); }
+#objective-text { white-space: normal; -unity-font-style: bold; font-size: 20px; }
+#objective-bar { height: 8px; margin-top: 6px; border-radius: 4px; background-color: rgba(43, 38, 51, 0.2); overflow: hidden; }
+#objective-fill { height: 100%; background-color: rgb(43, 38, 51); }
+
+#hint {
+    position: absolute; top: 120px; left: 16px; width: 330px;
+    background-color: rgba(255, 251, 235, 0.96); border-width: 2px; border-color: rgb(43, 38, 51);
+    border-radius: 10px; padding: 8px 12px;
+}
+#hint-text { white-space: normal; font-size: 18px; }
+
+#notifications { position: absolute; right: 16px; bottom: 16px; width: 380px; flex-direction: column; align-items: flex-end; }
+.note {
+    background-color: rgba(43, 38, 51, 0.9); color: rgb(255, 251, 235);
+    padding: 8px 12px; margin-top: 6px; border-radius: 8px; white-space: normal; font-size: 18px;
+}
+
+#crosshair { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; translate: -50% -50%; }
+#crosshair.ch-dot { border-radius: 5px; background-color: rgb(255, 255, 255); border-width: 2px; border-color: rgb(43, 38, 51); }
+#crosshair.ch-cross { width: 24px; height: 24px; }
+#ch-h, #ch-v { position: absolute; display: none; background-color: rgb(255, 255, 255); border-width: 1px; border-color: rgb(43, 38, 51); }
+#crosshair.ch-cross #ch-h { display: flex; left: 0; right: 0; top: 10px; height: 4px; }
+#crosshair.ch-cross #ch-v { display: flex; top: 0; bottom: 0; left: 10px; width: 4px; }
+#crosshair.ch-circle { width: 22px; height: 22px; border-radius: 11px; border-width: 3px; border-color: rgb(255, 255, 255); }
+
+#prompt {
+    position: absolute; left: 50%; top: 58%; translate: -50% 0; align-items: center;
+}
+#prompt-main, #prompt-upgrade {
+    background-color: rgba(43, 38, 51, 0.88); color: rgb(255, 251, 235);
+    padding: 6px 14px; border-radius: 8px; margin-top: 4px; -unity-font-style: bold;
+}
+#prompt-upgrade { background-color: rgba(30, 120, 60, 0.9); font-size: 18px; }
+
+#minigame {
+    position: absolute; right: 40px; top: 22%; width: 300px;
+    background-color: rgba(255, 251, 235, 0.95); border-width: 3px; border-color: rgb(43, 38, 51);
+    border-radius: 14px; padding: 12px;
+}
+#mg-bars { flex-direction: row; justify-content: space-around; height: 220px; }
+.mg-col { align-items: center; }
+.mg-bar {
+    width: 56px; flex-grow: 1; border-width: 3px; border-color: rgb(43, 38, 51); border-radius: 8px;
+    background-color: rgb(235, 240, 245); overflow: hidden;
+}
+#juice-fill { position: absolute; bottom: 0; left: 0; right: 0; background-color: rgb(255, 220, 60); }
+#juice-fill.spilled { background-color: rgb(240, 120, 60); }
+#juice-great, #juice-perfect { position: absolute; left: 0; right: 0; height: 3px; background-color: rgb(43, 38, 51); }
+#juice-perfect { background-color: rgb(30, 150, 70); height: 4px; }
+#sugar-zone { position: absolute; left: 0; right: 0; background-color: rgba(70, 190, 90, 0.45); }
+#sugar-fill { position: absolute; bottom: 0; left: 8px; right: 8px; background-color: rgb(250, 250, 250); border-width: 2px; border-color: rgb(150, 150, 160); }
+#sugar-fill.in-zone { border-color: rgb(30, 150, 70); }
+.mg-label { margin-top: 4px; font-size: 18px; -unity-font-style: bold; }
+#mg-hint { white-space: normal; margin-top: 10px; -unity-font-style: bold; }
+#mg-skip { white-space: normal; margin-top: 6px; font-size: 16px; color: rgb(100, 95, 110); }
+
+#speech {
+    position: absolute; max-width: 420px; translate: -50% -100%;
+    background-color: rgb(255, 255, 255); border-width: 3px; border-color: rgb(43, 38, 51);
+    border-radius: 16px; padding: 10px 14px;
+}
+#speech-name { font-size: 16px; color: rgb(214, 120, 40); -unity-font-style: bold; }
+#speech-text { white-space: normal; }
+
+#floaters { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.floater { position: absolute; translate: -50% -50%; font-size: 30px; -unity-font-style: bold; color: rgb(30, 140, 60); }
+.floater.q-perfect { color: rgb(230, 120, 20); font-size: 40px; }
+.floater.q-great { color: rgb(40, 130, 200); font-size: 34px; }
+.floater.q-good { color: rgb(90, 90, 100); }
+
+#pause { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(30, 26, 38, 0.55); align-items: center; justify-content: center; }
+#pause-panel {
+    width: 620px; max-height: 70%;
+    background-color: rgb(255, 251, 235); border-width: 3px; border-color: rgb(43, 38, 51);
+    border-radius: 16px; padding: 20px 26px; color: rgb(43, 38, 51);
+}
+#pause-title { font-size: 40px; -unity-font-style: bold; -unity-text-align: middle-center; margin-bottom: 10px; }
+#pause-section { font-size: 20px; -unity-font-style: bold; margin: 12px 0 4px 0; color: rgb(110, 100, 120); }
+#pause-scroll { flex-shrink: 1; }
+#pause-panel Button { font-size: 22px; padding: 8px; border-radius: 10px; background-color: rgb(255, 232, 115); border-color: rgb(43, 38, 51); border-width: 2px; color: rgb(43, 38, 51); }
+#pause-panel Button:hover, #pause-panel Button:focus { background-color: rgb(255, 210, 60); }
+#pause-panel Label { color: rgb(43, 38, 51); }
+#pause-panel .unity-base-field { margin: 6px 0; }
+#readout { min-width: 50px; -unity-text-align: middle-right; }
