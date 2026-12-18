@@ -2129,6 +2129,326 @@
       "key": "patience.5",
       "en": "Unbelievable. I'm telling my cousin.",
       "es": "Increíble. Se lo pienso contar a mi primo."
+    },
+    {
+      "key": "shop.name",
+      "en": "\"The Bargain\" Bazaar · everything you need, plus things you don't",
+      "es": "Bazar El Chollo · todo lo que necesitas y más cosas que no"
+    },
+    {
+      "key": "shop.detail",
+      "en": "The owner swears every item is \"basically an investment\". He has said the same about his moustache.",
+      "es": "El dueño jura que todo es \"prácticamente una inversión\". Lo mismo dice de su bigote."
+    },
+    {
+      "key": "shop.prompt.buy",
+      "en": "[{0}] Buy",
+      "es": "[{0}] Comprar"
+    },
+    {
+      "key": "shop.prompt.locked",
+      "en": "Locked · open your {0} first",
+      "es": "Bloqueado · primero abre tu {0}"
+    },
+    {
+      "key": "shop.prompt.owned",
+      "en": "{0} · Already yours!",
+      "es": "{0} · ¡Ya es tuyo!"
+    },
+    {
+      "key": "shop.bought.self",
+      "en": "You put on: {0}. Look at those hands.",
+      "es": "Te pones: {0}. Mira qué manos."
+    },
+    {
+      "key": "shop.bought.venue",
+      "en": "{0} is on its way to your {1}. Go and see it!",
+      "es": "{0} va de camino a tu {1}. ¡Ve a verlo!"
+    },
+    {
+      "key": "shop.fx.demand",
+      "en": "+{0} % customers",
+      "es": "+{0} % clientes"
+    },
+    {
+      "key": "shop.fx.ticket",
+      "en": "+{0} % per sale",
+      "es": "+{0} % por venta"
+    },
+    {
+      "key": "shop.fx.tip",
+      "en": "+{0} % tip when you serve",
+      "es": "+{0} % propina si atiendes tú"
+    },
+    {
+      "key": "shop.fx.ease",
+      "en": "easier minigame",
+      "es": "minijuego más fácil"
+    },
+    {
+      "key": "shop.fx.patience",
+      "en": "customers wait {0} s longer",
+      "es": "los clientes esperan {0} s más"
+    },
+    {
+      "key": "shop.fx.boss",
+      "en": "+{0} s of Boss's Touch",
+      "es": "+{0} s de Toque del Jefe"
+    },
+    {
+      "key": "shop.where.all",
+      "en": "(everywhere)",
+      "es": "(en todos tus negocios)"
+    },
+    {
+      "key": "shop.where.one",
+      "en": "({0})",
+      "es": "({0})"
+    },
+    {
+      "key": "shop.item.gloves",
+      "en": "Pro leather gloves",
+      "es": "Guantes de cuero pro"
+    },
+    {
+      "key": "shop.blurb.gloves",
+      "en": "Grip like a tycoon. Smell like a saddle.",
+      "es": "Agarre de magnate. Huelen a montura."
+    },
+    {
+      "key": "shop.item.watch",
+      "en": "Wristwatch",
+      "es": "Reloj de pulsera"
+    },
+    {
+      "key": "shop.blurb.watch",
+      "en": "Tap it and customers suddenly feel watched. They stay.",
+      "es": "Lo miras y los clientes se sienten observados. Se quedan."
+    },
+    {
+      "key": "shop.item.rings",
+      "en": "Gold rings",
+      "es": "Anillos dorados"
+    },
+    {
+      "key": "shop.blurb.rings",
+      "en": "Customers tip more to the hand that sparkles.",
+      "es": "La gente da más propina a la mano que brilla."
+    },
+    {
+      "key": "shop.item.suit_sleeve",
+      "en": "Suit sleeves",
+      "es": "Mangas de traje"
+    },
+    {
+      "key": "shop.blurb.suit_sleeve",
+      "en": "Only the sleeves. The rest of the suit is a lifestyle choice.",
+      "es": "Solo las mangas. El resto del traje es una forma de vida."
+    },
+    {
+      "key": "shop.item.lemon_parasol",
+      "en": "Striped parasol",
+      "es": "Sombrilla de rayas"
+    },
+    {
+      "key": "shop.blurb.lemon_parasol",
+      "en": "Shade attracts people. People attract money.",
+      "es": "La sombra atrae gente. La gente atrae dinero."
+    },
+    {
+      "key": "shop.item.lemon_sign",
+      "en": "Chalkboard sign",
+      "es": "Pizarra de caballete"
+    },
+    {
+      "key": "shop.blurb.lemon_sign",
+      "en": "Hand-drawn lemon. Very artisanal. Very 'locally sourced'.",
+      "es": "Limón dibujado a mano. Muy artesanal. Muy 'de proximidad'."
+    },
+    {
+      "key": "shop.item.lemon_cooler",
+      "en": "Portable cooler",
+      "es": "Nevera portátil"
+    },
+    {
+      "key": "shop.blurb.lemon_cooler",
+      "en": "Cold lemonade costs more. That's thermodynamics.",
+      "es": "La limonada fría vale más. Es termodinámica."
+    },
+    {
+      "key": "shop.item.lemon_press",
+      "en": "Lever press",
+      "es": "Exprimidor de palanca"
+    },
+    {
+      "key": "shop.blurb.lemon_press",
+      "en": "Squeeze like a professional. Lemons fear you now.",
+      "es": "Exprime como un profesional. Los limones te temen."
+    },
+    {
+      "key": "shop.item.lemon_ice",
+      "en": "Ice bucket",
+      "es": "Cubitera"
+    },
+    {
+      "key": "shop.blurb.lemon_ice",
+      "en": "Ice: free water you can charge for.",
+      "es": "Hielo: agua gratis que puedes cobrar."
+    },
+    {
+      "key": "shop.item.tacos_lights",
+      "en": "Party lights",
+      "es": "Guirnalda de luces"
+    },
+    {
+      "key": "shop.blurb.tacos_lights",
+      "en": "Nothing says 'trust me' like coloured bulbs.",
+      "es": "Nada dice 'fíate de mí' como unas bombillas de colores."
+    },
+    {
+      "key": "shop.item.tacos_salsa",
+      "en": "Salsa bar",
+      "es": "Barra de salsas"
+    },
+    {
+      "key": "shop.blurb.tacos_salsa",
+      "en": "Three sauces. One of them is a mystery. Premium price.",
+      "es": "Tres salsas. Una es un misterio. Precio premium."
+    },
+    {
+      "key": "shop.item.tacos_griddle",
+      "en": "Double griddle",
+      "es": "Plancha doble"
+    },
+    {
+      "key": "shop.blurb.tacos_griddle",
+      "en": "Twice the griddle, half the waiting.",
+      "es": "El doble de plancha, la mitad de espera."
+    },
+    {
+      "key": "shop.item.carwash_flags",
+      "en": "Promo flags",
+      "es": "Banderines"
+    },
+    {
+      "key": "shop.blurb.carwash_flags",
+      "en": "Flags flapping in the wind: the universal sign of a deal.",
+      "es": "Banderines al viento: la señal universal de oferta."
+    },
+    {
+      "key": "shop.item.carwash_wax",
+      "en": "Premium wax",
+      "es": "Cera premium"
+    },
+    {
+      "key": "shop.blurb.carwash_wax",
+      "en": "Same soap, new label. Now with 'nano' in the name.",
+      "es": "El mismo jabón con etiqueta nueva. Ahora pone 'nano'."
+    },
+    {
+      "key": "shop.item.carwash_hose",
+      "en": "Pressure hose",
+      "es": "Manguera a presión"
+    },
+    {
+      "key": "shop.blurb.carwash_hose",
+      "en": "Dirt doesn't stand a chance. Neither do your eyebrows.",
+      "es": "La suciedad no tiene nada que hacer. Tus cejas tampoco."
+    },
+    {
+      "key": "shop.item.cafe_plants",
+      "en": "Indoor jungle",
+      "es": "Selva de interior"
+    },
+    {
+      "key": "shop.blurb.cafe_plants",
+      "en": "Plants make a café look expensive. And humid.",
+      "es": "Las plantas hacen que un café parezca caro. Y húmedo."
+    },
+    {
+      "key": "shop.item.cafe_vinyl",
+      "en": "Record player",
+      "es": "Tocadiscos"
+    },
+    {
+      "key": "shop.blurb.cafe_vinyl",
+      "en": "Jazz you've never heard. Coffee costs a euro more.",
+      "es": "Jazz que nadie conoce. El café cuesta un euro más."
+    },
+    {
+      "key": "shop.item.cafe_jug",
+      "en": "Steel milk jug",
+      "es": "Jarra de acero"
+    },
+    {
+      "key": "shop.blurb.cafe_jug",
+      "en": "Your latte art goes from 'blob' to 'abstract'.",
+      "es": "Tu arte latte pasa de 'mancha' a 'abstracto'."
+    },
+    {
+      "key": "shop.item.gym_mirrors",
+      "en": "Motivational mirror",
+      "es": "Espejo motivacional"
+    },
+    {
+      "key": "shop.blurb.gym_mirrors",
+      "en": "People sign up just to look at themselves.",
+      "es": "La gente se apunta solo para mirarse."
+    },
+    {
+      "key": "shop.item.gym_neon",
+      "en": "Neon slogan",
+      "es": "Neón con lema"
+    },
+    {
+      "key": "shop.blurb.gym_neon",
+      "en": "'NO PAIN NO GAIN' in pink. Prices rise accordingly.",
+      "es": "'SIN DOLOR NO HAY GANANCIA' en rosa. Los precios suben a juego."
+    },
+    {
+      "key": "shop.item.gym_clipboard",
+      "en": "Coach clipboard",
+      "es": "Carpeta de coach"
+    },
+    {
+      "key": "shop.blurb.gym_clipboard",
+      "en": "Holding a clipboard makes any excuse sound weaker.",
+      "es": "Con una carpeta en la mano, cualquier excusa suena peor."
+    },
+    {
+      "key": "shop.item.hotel_lobby",
+      "en": "Lobby palm",
+      "es": "Palmera de recepción"
+    },
+    {
+      "key": "shop.blurb.hotel_lobby",
+      "en": "A palm tree indoors. You are officially a resort.",
+      "es": "Una palmera bajo techo. Ya eres oficialmente un resort."
+    },
+    {
+      "key": "shop.item.hotel_mints",
+      "en": "Pillow mints",
+      "es": "Bombones de almohada"
+    },
+    {
+      "key": "shop.blurb.hotel_mints",
+      "en": "Guests forgive anything for a free chocolate.",
+      "es": "Los huéspedes perdonan todo por un bombón gratis."
+    },
+    {
+      "key": "shop.item.hotel_cart",
+      "en": "Golden trolley",
+      "es": "Carrito dorado"
+    },
+    {
+      "key": "shop.blurb.hotel_cart",
+      "en": "Making beds is faster when the trolley shines.",
+      "es": "Hacer camas es más rápido si el carrito brilla."
+    },
+    {
+      "key": "shop.hint",
+      "en": "Psst: further down Main Street there's a bazaar full of things that make you money. Allegedly.",
+      "es": "Psst: un poco más allá en la Calle Mayor hay un bazar lleno de cosas que dan dinero. Supuestamente."
     }
   ]
 }

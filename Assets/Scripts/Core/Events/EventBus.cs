@@ -106,6 +106,12 @@ namespace Lemons.Core.Events
         public VehicleBoughtEvent(string vehicleId) { VehicleId = vehicleId; }
     }
 
+    public readonly struct ShopItemBoughtEvent
+    {
+        public readonly string ItemId;
+        public ShopItemBoughtEvent(string itemId) { ItemId = itemId; }
+    }
+
     public readonly struct WeatherChangedEvent
     {
         public readonly string WeatherId;

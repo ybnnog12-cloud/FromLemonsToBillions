@@ -24,6 +24,8 @@ namespace Lemons.Core.Data
 
         public DistrictDef District(string id) => DistrictDefs.Find(d => d.Id == id);
         public DistrictDef DistrictByIndex(int index) => DistrictDefs.Find(d => d.Index == index);
+        /// <summary>Bazar El Chollo (§11.3): una tesela V sin negocio. BusinessId vacío.</summary>
+        public VenueDef Shop { get; set; }
         public VenueDef Venue(string businessId) => Venues.Find(v => v.BusinessId == businessId);
         public DistrictDef DistrictOfBusiness(string businessId) => DistrictDefs.Find(d => d.Businesses.Contains(businessId));
     }

@@ -127,7 +127,7 @@ namespace Lemons.Game.Stand
             var st = ctx.Sim.State.Businesses[boot.BusinessId];
             var c = ctx.Data.Economy;
             // Las mejoras de estación también aceleran el trabajo manual (anotado en DECISIONES).
-            Round = new LemonadeMinigame(ctx.Data.Minigames.Lemonade,
+            Round = new LemonadeMinigame(Lemons.Core.Shop.ShopModel.Eased(ctx.Data.Minigames.Lemonade, Lemons.Core.Shop.ShopModel.Ease(ctx.Data, ctx.Sim.State, boot.BusinessId)),
                 EconomyModel.LevelSpeedMult(c, def.Stations[0], st.Stations[0].Level),
                 EconomyModel.LevelSpeedMult(c, def.Stations[1], st.Stations[1].Level));
             ShowGlass(0, 0);

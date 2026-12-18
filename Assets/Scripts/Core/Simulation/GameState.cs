@@ -30,6 +30,8 @@ namespace Lemons.Core.Simulation
         /// <summary>Barrios con permiso municipal (§5.1). El de inicio viene abierto.</summary>
         public List<string> Districts { get; set; } = new List<string>();
         public List<string> Vehicles { get; set; } = new List<string>();
+        /// <summary>Artículos comprados en el Bazar El Chollo (§11.3).</summary>
+        public List<string> OwnedItems { get; set; } = new List<string>();
         /// <summary>Último día al que se le sorteó el clima.</summary>
         public int WeatherDay { get; set; }
     }

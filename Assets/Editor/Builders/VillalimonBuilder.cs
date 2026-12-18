@@ -54,12 +54,14 @@ namespace Lemons.Editor.Builders
 
             var data = DataLoader.Load(Load<TextAsset>("Assets/Data/economy.json").text, Load<TextAsset>("Assets/Data/businesses.json").text,
                 Load<TextAsset>("Assets/Data/weather.json").text, Load<TextAsset>("Assets/Data/minigames.json").text,
-                Load<TextAsset>("Assets/Data/employees.json").text, Load<TextAsset>(CityJsonPath).text, Load<TextAsset>("Assets/Data/vehicles.json").text);
+                Load<TextAsset>("Assets/Data/employees.json").text, Load<TextAsset>(CityJsonPath).text, Load<TextAsset>("Assets/Data/vehicles.json").text,
+                Load<TextAsset>("Assets/Data/shop.json").text);
 
             var world = new GameObject("World").transform;
             var cityBuilder = new CityBuilder(kit, data.City, CityOffset);
             foreach (var v in data.City.Venues)
                 if (data.City.PlayableBusinesses.Contains(v.BusinessId)) cityBuilder.Reserved.Add((v.X, v.Y));
+            if (data.City.Shop != null) cityBuilder.Reserved.Add((data.City.Shop.X, data.City.Shop.Y));
             cityBuilder.Build(world);
             Props(kit, world);
             var bench = Bench(kit, world);
@@ -75,7 +77,8 @@ namespace Lemons.Editor.Builders
                 ("minigamesJson", Load<TextAsset>("Assets/Data/minigames.json")),
                 ("employeesJson", Load<TextAsset>("Assets/Data/employees.json")),
                 ("cityJson", Load<TextAsset>(CityJsonPath)),
-                ("vehiclesJson", Load<TextAsset>("Assets/Data/vehicles.json")));
+                ("vehiclesJson", Load<TextAsset>("Assets/Data/vehicles.json")),
+                ("shopJson", Load<TextAsset>("Assets/Data/shop.json")));
             var sfx = game.AddComponent<SfxPlayer>();
             var customers = BuildKit.Empty("LemonadeCustomers", world, Vector3.zero).AddComponent<CustomerManager>();
             var doc = game.AddComponent<UIDocument>();
@@ -134,6 +137,24 @@ namespace Lemons.Editor.Builders
             };
             Wire.Set(customers, ("boot", boot), ("businessId", boot.BusinessId), ("player", player.transform), ("prefab", customerPrefab), ("spawnPoints", spawns),
                 ("queueSlots", slots), ("counterLookAt", counterLook), ("shirts", shirts), ("skins", skins), ("hairs", hairs), ("hud", hud));
+
+            // Bazar El Chollo y los artículos que se compran en él (§11.3).
+            var shopBuilder = new ShopBuilder(kit, boot, hud, sfx, data.Shop);
+            shopBuilder.BuildConfetti(game.transform);
+            if (data.City.Shop != null) shopBuilder.Bazaar(venuesRoot, cityBuilder, data.City.Shop);
+            var frames = new System.Collections.Generic.Dictionary<string, (Vector3, Quaternion)>
+            {
+                [boot.BusinessId] = (stand.transform.position, stand.transform.rotation),
+            };
+            foreach (var v in data.City.Venues)
+                if (v.BusinessId != boot.BusinessId && data.City.PlayableBusinesses.Contains(v.BusinessId)) frames[v.BusinessId] = VenueBuilder.Frame(cityBuilder, v);
+            var leftHand = hands.transform.Find("LeftHand");
+            var rightHand = hands.transform.Find("RightHand");
+            var mittens = new System.Collections.Generic.List<Renderer>();
+            foreach (var h in new[] { leftHand, rightHand })
+                foreach (var r in h.GetComponentsInChildren<Renderer>())
+                    if (r.name == "Mitt" || r.name == "Thumb") mittens.Add(r);
+            shopBuilder.Placements(world, frames, leftHand, rightHand, mittens.ToArray());
 
             Paco(kit, boot, sfx, hud, bench, player.transform);
             var staff = Staff(kit, world, game, boot, hud, sfx, staffDoor, machines, workerPrefab);

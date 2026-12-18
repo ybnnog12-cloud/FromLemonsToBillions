@@ -13,7 +13,7 @@ namespace Lemons.Core.Data
         };
 
         public static GameData Load(string economyJson, string businessesJson, string weatherJson, string minigamesJson = null, string employeesJson = null,
-            string cityJson = null, string vehiclesJson = null)
+            string cityJson = null, string vehiclesJson = null, string shopJson = null)
         {
             var data = new GameData
             {
@@ -24,6 +24,7 @@ namespace Lemons.Core.Data
                 Staff = employeesJson == null ? null : JsonConvert.DeserializeObject<StaffData>(employeesJson, Settings),
                 City = cityJson == null ? null : JsonConvert.DeserializeObject<CityDef>(cityJson, Settings),
                 Vehicles = vehiclesJson == null ? new List<VehicleDef>() : JsonConvert.DeserializeObject<List<VehicleDef>>(vehiclesJson, Settings),
+                Shop = shopJson == null ? null : JsonConvert.DeserializeObject<ShopData>(shopJson, Settings),
             };
             var errors = DataValidator.Validate(data);
             if (errors.Count > 0) throw new InvalidOperationException("Datos inválidos:\n" + string.Join("\n", errors));
@@ -97,6 +98,7 @@ namespace Lemons.Core.Data
                 if (d.City != null && d.City.District(v.RequiresDistrict) == null) e.Add($"Vehículo {v.Id}: barrio desconocido {v.RequiresDistrict}");
             }
             if (d.Minigames != null) ValidateMinigames(d.Minigames, e);
+            if (d.Shop != null) ValidateShop(d, e);
             if (d.Staff != null) ValidateStaff(d, e);
             return e;
         }
@@ -133,6 +135,23 @@ namespace Lemons.Core.Data
                 if (!s.Manager.CostByBusiness.ContainsKey(b.Id)) e.Add($"employees.Manager.CostByBusiness: falta {b.Id}");
             foreach (var kv in s.Manager.CostByBusiness)
                 if (d.Business(kv.Key) == null) e.Add($"employees.Manager.CostByBusiness: negocio desconocido {kv.Key}");
+        }
+
+        private static void ValidateShop(GameData d, List<string> e)
+        {
+            var ids = new HashSet<string>();
+            foreach (var it in d.Shop.Items)
+            {
+                string p = "tienda " + (it.Id ?? "?");
+                if (string.IsNullOrEmpty(it.Id) || !ids.Add(it.Id)) e.Add(p + ": Id vacío o repetido");
+                if (it.Cost <= 0) e.Add(p + ": Cost <= 0");
+                if (!string.IsNullOrEmpty(it.BusinessId) && d.Business(it.BusinessId) == null) e.Add(p + ": negocio desconocido " + it.BusinessId);
+                if (it.Kind == ShopKind.Outfit && !string.IsNullOrEmpty(it.BusinessId)) e.Add(p + ": la ropa no va ligada a un negocio");
+                if (it.Kind != ShopKind.Outfit && string.IsNullOrEmpty(it.BusinessId)) e.Add(p + ": falta BusinessId");
+                if (it.DemandMult < 1 || it.DemandMult > 2 || it.TicketMult < 1 || it.TicketMult > 2) e.Add(p + ": multiplicadores fuera de [1, 2]");
+                if (it.TipBonus < 0 || it.TipBonus > 0.5 || it.Ease < 0 || it.Ease > 0.5) e.Add(p + ": TipBonus o Ease fuera de [0, 0.5]");
+                if (it.PatienceBonus < 0 || it.BossTouchSeconds < 0) e.Add(p + ": bonificaciones negativas");
+            }
         }
 
         private static void ValidateMinigames(MinigameData m, List<string> e)

@@ -22,7 +22,7 @@ namespace Lemons.Tests.Balance
             var runs = new List<BalanceBot>();
             foreach (var seed in BalanceBot.Seeds)
                 runs.Add(new BalanceBot(DataLoader.Load(R("economy.json"), R("businesses.json"), R("weather.json"), R("minigames.json"), R("employees.json"),
-                    R(Path.Combine("cities", "city_01.json")), R("vehicles.json")), seed));
+                    R(Path.Combine("cities", "city_01.json")), R("vehicles.json"), R("shop.json")), seed));
             var tasks = runs.ConvertAll(bot => Task.Run(() => bot.Run(BalanceBot.MaxSeconds, BalanceBot.NetWorthGoal)));
             Task.WaitAll(tasks.ToArray());
             var errors = new List<string>();

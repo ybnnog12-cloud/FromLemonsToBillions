@@ -1728,6 +1728,297 @@ MonoBehaviour:
     m_Localized: Slow down, it's not a startup!
     m_Metadata:
       m_Items: []
+  - m_Id: 127796467056640
+    m_Localized: Customer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999680
+    m_Localized: Upgrade the stand ({0}/{1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999681
+    m_Localized: I've been here for ages! Forget it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999682
+    m_Localized: Is anyone even working here?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999683
+    m_Localized: I'll take my business elsewhere!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999684
+    m_Localized: One star. Zero lemons.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999685
+    m_Localized: My lunch break is over. Thanks for nothing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999686
+    m_Localized: Unbelievable. I'm telling my cousin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999687
+    m_Localized: "\"The Bargain\" Bazaar \xB7 everything you need, plus things you
+      don't"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999688
+    m_Localized: The owner swears every item is "basically an investment". He has
+      said the same about his moustache.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999689
+    m_Localized: '[{0}] Buy'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999690
+    m_Localized: "Locked \xB7 open your {0} first"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999691
+    m_Localized: "{0} \xB7 Already yours!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999692
+    m_Localized: 'You put on: {0}. Look at those hands.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999693
+    m_Localized: '{0} is on its way to your {1}. Go and see it!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999694
+    m_Localized: +{0} % customers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999695
+    m_Localized: +{0} % per sale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999696
+    m_Localized: +{0} % tip when you serve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999697
+    m_Localized: easier minigame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999698
+    m_Localized: customers wait {0} s longer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999699
+    m_Localized: +{0} s of Boss's Touch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999700
+    m_Localized: (everywhere)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999701
+    m_Localized: ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999702
+    m_Localized: Pro leather gloves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999703
+    m_Localized: Grip like a tycoon. Smell like a saddle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999704
+    m_Localized: Wristwatch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999705
+    m_Localized: Tap it and customers suddenly feel watched. They stay.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999706
+    m_Localized: Gold rings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999707
+    m_Localized: Customers tip more to the hand that sparkles.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999708
+    m_Localized: Suit sleeves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999709
+    m_Localized: Only the sleeves. The rest of the suit is a lifestyle choice.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999710
+    m_Localized: Striped parasol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999711
+    m_Localized: Shade attracts people. People attract money.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999712
+    m_Localized: Chalkboard sign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999713
+    m_Localized: Hand-drawn lemon. Very artisanal. Very 'locally sourced'.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999714
+    m_Localized: Portable cooler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999715
+    m_Localized: Cold lemonade costs more. That's thermodynamics.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999716
+    m_Localized: Lever press
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999717
+    m_Localized: Squeeze like a professional. Lemons fear you now.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999718
+    m_Localized: Ice bucket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999719
+    m_Localized: 'Ice: free water you can charge for.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999720
+    m_Localized: Party lights
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999721
+    m_Localized: Nothing says 'trust me' like coloured bulbs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999722
+    m_Localized: Salsa bar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999723
+    m_Localized: Three sauces. One of them is a mystery. Premium price.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999724
+    m_Localized: Double griddle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999725
+    m_Localized: Twice the griddle, half the waiting.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999726
+    m_Localized: Promo flags
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999727
+    m_Localized: 'Flags flapping in the wind: the universal sign of a deal.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999728
+    m_Localized: Premium wax
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999729
+    m_Localized: Same soap, new label. Now with 'nano' in the name.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999730
+    m_Localized: Pressure hose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999731
+    m_Localized: Dirt doesn't stand a chance. Neither do your eyebrows.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999732
+    m_Localized: Indoor jungle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999733
+    m_Localized: "Plants make a caf\xE9 look expensive. And humid."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999734
+    m_Localized: Record player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999735
+    m_Localized: Jazz you've never heard. Coffee costs a euro more.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999736
+    m_Localized: Steel milk jug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999737
+    m_Localized: Your latte art goes from 'blob' to 'abstract'.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999738
+    m_Localized: Motivational mirror
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999739
+    m_Localized: People sign up just to look at themselves.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999740
+    m_Localized: Neon slogan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999741
+    m_Localized: '''NO PAIN NO GAIN'' in pink. Prices rise accordingly.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999742
+    m_Localized: Coach clipboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999743
+    m_Localized: Holding a clipboard makes any excuse sound weaker.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999744
+    m_Localized: Lobby palm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999745
+    m_Localized: A palm tree indoors. You are officially a resort.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999746
+    m_Localized: Pillow mints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999747
+    m_Localized: Guests forgive anything for a free chocolate.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999748
+    m_Localized: Golden trolley
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999749
+    m_Localized: Making beds is faster when the trolley shines.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 129044297662464
+    m_Localized: 'Psst: further down Main Street there''s a bazaar full of things
+      that make you money. Allegedly.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

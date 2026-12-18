@@ -36,7 +36,7 @@ namespace Lemons.Game
             folder = args[i + 1];
             Application.runInBackground = true; // sin gestor de ventanas no hay foco y el juego se pararía
             Directory.CreateDirectory(folder);
-            StartCoroutine(Run());
+            StartCoroutine(Array.IndexOf(args, "-lemons-shots-m45") >= 0 ? RunShop() : Run());
         }
 
         private static IEnumerator Wait(float seconds)
@@ -75,6 +75,63 @@ namespace Lemons.Game
         }
 
         private static Vector3 TileWorld(int x, int y) => new Vector3(20 * x - 260, 0.15f, 500 - 20 * y);
+
+        /// <summary>Capturas de M4.5: el bazar, su estantería y los artículos comprados en el puesto, los locales y las manos.</summary>
+        private IEnumerator RunShop()
+        {
+            yield return Wait(1.5f);
+            var sim = boot.Ctx.Sim;
+            boot.Ctx.Tutorial.TalkedToPaco();
+            sim.State.Money = 1200;
+            var bazaar = GameObject.Find("BazarElChollo").transform;
+
+            Look(bazaar.position + bazaar.forward * 10f - bazaar.right * 5f, bazaar.position + Vector3.up * 2.6f - bazaar.forward * 3f);
+            yield return Wait(1.5f);
+            yield return Shot("m45-bazaar");
+
+            Look(bazaar.position - bazaar.forward * 3.2f, bazaar.position - bazaar.forward * 7.3f + Vector3.up * 1.2f);
+            yield return Wait(1.0f);
+            yield return Shot("m45-shelf");
+
+            // Mirando un artículo concreto: aparece su ficha con el precio.
+            Lemons.Game.Shop.ShopShelfItem parasol = null;
+            foreach (var it in FindObjectsByType<Lemons.Game.Shop.ShopShelfItem>(FindObjectsSortMode.None))
+                if (it.ItemId == "lemon_parasol") parasol = it;
+            var tp = parasol.transform.position + Vector3.up * 0.25f;
+            Look(new Vector3(tp.x, bazaar.position.y + 0.05f, tp.z) + bazaar.forward * 1.4f, tp);
+            yield return Wait(0.8f);
+            yield return Shot("m45-item-prompt");
+
+            // Comprado todo lo de la limonada y la ropa: sale en el puesto y en las manos.
+            foreach (var id in new[] { "lemon_parasol", "lemon_sign", "lemon_cooler", "lemon_press", "lemon_ice", "gloves", "watch", "rings", "suit_sleeve" })
+            {
+                sim.State.Money += 1e6;
+                sim.Execute(new BuyShopItemCommand { ItemId = id });
+            }
+            Look(new Vector3(-1.5f, 0.15f, 2.2f), new Vector3(0, 1.4f, 8.5f));
+            yield return Wait(0.35f);
+            yield return Shot("m45-stand-pop");
+            yield return Wait(1.5f);
+            yield return Shot("m45-stand-items");
+            Look(new Vector3(0.5f, 0.15f, 6.2f), new Vector3(0.6f, 1.2f, 9.5f));
+            yield return Wait(0.8f);
+            yield return Shot("m45-hands");
+
+            // Los demás locales con sus artículos.
+            sim.State.Money += 50_000_000;
+            foreach (var d in sim.Data.City.DistrictDefs) sim.Execute(new BuyPermitCommand { DistrictId = d.Id });
+            foreach (var id in sim.Data.City.PlayableBusinesses) sim.Execute(new UnlockBusinessCommand { BusinessId = id });
+            foreach (var it in sim.Data.Shop.Items) { sim.State.Money += 1e7; sim.Execute(new BuyShopItemCommand { ItemId = it.Id }); }
+            yield return Wait(0.5f);
+            foreach (var id in new[] { "tacos", "carwash", "cafe", "gym" })
+            {
+                var v = city.Venue(id);
+                Look(v.transform.position + v.transform.forward * 7.5f + v.transform.right * 2f, v.transform.position + Vector3.up * 1.8f);
+                yield return Wait(1.6f);
+                yield return Shot("m45-venue-" + id);
+            }
+            Application.Quit();
+        }
 
         private IEnumerator Run()
         {

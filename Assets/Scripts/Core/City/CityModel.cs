@@ -127,6 +127,13 @@ namespace Lemons.Core.City
                 if (!InBounds(c, v.X + dx, v.Y + dy) || Tile(c, v.X + dx, v.Y + dy) != TileKind.Road)
                     e.Add($"ciudad: la puerta del local de {v.BusinessId} no da a una carretera");
             }
+            if (c.Shop != null)
+            {
+                var (sx, sy) = Step(c.Shop.Facing);
+                if (!InBounds(c, c.Shop.X, c.Shop.Y) || Tile(c, c.Shop.X, c.Shop.Y) != TileKind.Venue) e.Add("ciudad: el bazar no está en una tesela V");
+                else if (!InBounds(c, c.Shop.X + sx, c.Shop.Y + sy) || Tile(c, c.Shop.X + sx, c.Shop.Y + sy) != TileKind.Road) e.Add("ciudad: la puerta del bazar no da a una carretera");
+                foreach (var v in c.Venues) if (v.X == c.Shop.X && v.Y == c.Shop.Y) e.Add("ciudad: el bazar pisa el local de " + v.BusinessId);
+            }
             foreach (var b in c.PlayableBusinesses)
                 if (c.Venue(b) == null) e.Add($"ciudad: negocio jugable sin local {b}");
             // Los negocios se reparten por barrios en orden de distancia al inicio (§5.3).

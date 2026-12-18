@@ -23,6 +23,7 @@ namespace Lemons.Game
         [SerializeField] private TextAsset employeesJson;
         [SerializeField] private TextAsset cityJson;
         [SerializeField] private TextAsset vehiclesJson;
+        [SerializeField] private TextAsset shopJson;
         [SerializeField] private string businessId = "lemonade";
 
         public GameContext Ctx { get; private set; }
@@ -40,7 +41,8 @@ namespace Lemons.Game
         {
             Loc.EnsureReady();
             var data = DataLoader.Load(economyJson.text, businessesJson.text, weatherJson.text, minigamesJson.text, employeesJson.text,
-                cityJson != null ? cityJson.text : null, vehiclesJson != null ? vehiclesJson.text : null);
+                cityJson != null ? cityJson.text : null, vehiclesJson != null ? vehiclesJson.text : null,
+                shopJson != null ? shopJson.text : null);
             store = new SettingsStore(Application.persistentDataPath);
             var settings = store.Load();
             Loc.SetLanguage(settings.ResolveLanguage(Application.systemLanguage == SystemLanguage.Spanish ? "es" : "en"));

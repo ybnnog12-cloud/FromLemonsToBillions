@@ -307,7 +307,7 @@ namespace Lemons.Game
         {
             var input = boot.Input;
             var round = stand.Round;
-            var cfg = boot.Ctx.Data.Minigames.Lemonade;
+            var cfg = stand.Round?.Config ?? boot.Ctx.Data.Minigames.Lemonade;
             string leave = Loc.T("mg.leave", input.LeaveKey);
             string skip = Loc.T("mg.skip", input.SkipKey) + "\n" + leave;
             if (round == null)

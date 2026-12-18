@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Lemons.Core;
 using Lemons.Core.Data;
 using Lemons.Core.Economy;
+using Lemons.Core.Shop;
 using Lemons.Core.Simulation;
 using Lemons.Core.Staff;
 using Lemons.Core.Tutorial;
@@ -18,7 +19,10 @@ namespace Lemons.Tests.Balance
     public sealed class BalanceBot
     {
         /// <summary>Segundos que tarda un ciclo del minijuego de cada negocio, cliente incluido.</summary>
-        private static readonly Dictionary<string, double> RoundSeconds = new Dictionary<string, double>
+        /// <summary>Las herramientas de la tienda hacen la ronda más corta.</summary>
+        private double RoundSeconds(string id) => BaseRoundSeconds[id] / (1 + ShopModel.Ease(Data, Sim.State, id));
+
+        private static readonly Dictionary<string, double> BaseRoundSeconds = new Dictionary<string, double>
         {
             ["lemonade"] = 9, ["tacos"] = 9, ["carwash"] = 13, ["cafe"] = 11, ["gym"] = 9, ["hotel"] = 13,
         };
@@ -84,7 +88,7 @@ namespace Lemons.Tests.Balance
             foreach (var id in Sim.State.Businesses.Keys)
             {
                 var d = Data.Business(id);
-                if (RoundSeconds.ContainsKey(id) && (best == null || d.Order > best.Order)) best = d;
+                if (BaseRoundSeconds.ContainsKey(id) && (best == null || d.Order > best.Order)) best = d;
             }
             return best?.Id;
         }
@@ -99,7 +103,7 @@ namespace Lemons.Tests.Balance
             if (demand <= 0) return;
             // Una venta por ronda, sin pasar de los clientes que llegan.
             double share = Sim.State.Businesses.Count == 1 ? ManualShareFirstBusiness : ManualShare;
-            double rate = Math.Min(1.0 / RoundSeconds[id], demand) * share;
+            double rate = Math.Min(1.0 / RoundSeconds(id), demand) * share;
             manualClock += rate * dt;
             while (manualClock >= 1)
             {
@@ -263,7 +267,8 @@ namespace Lemons.Tests.Balance
                 }
                 else if (Sim.Execute(cmd) != CommandResult.Ok) break;
                 budget -= cost;
-                Mark(cmd is BuyMachineCommand ? "first_machine" : "first_upgrade");
+                Mark(cmd is BuyMachineCommand ? "first_machine" : cmd is BuyShopItemCommand ? "first_shop_item" : "first_upgrade");
+                if (cmd is BuyShopItemCommand bought) Mark("shop_" + bought.ItemId);
             }
         }
 
@@ -302,7 +307,10 @@ namespace Lemons.Tests.Balance
             string id = NewestBusiness();
             if (id == null) return 0;
             double share = Sim.State.Businesses.Count == 1 ? ManualShareFirstBusiness : ManualShare;
-            return share / RoundSeconds[id] * Data.Business(id).TicketBase * Sim.State.Businesses[id].Price * 0.67;  // cerrado de noche un tercio del día
+            var def = Data.Business(id);
+            double perSale = EconomyModel.RevenuePerSale(Data, def, Sim.State.Businesses[id], Sim.State)
+                * (1 + Data.Economy.ManualQualityTips[(int)Quality] + ShopModel.TipBonus(Data, Sim.State, id)) - def.UnitCost;
+            return share / RoundSeconds(id) * perSale * 0.67;  // cerrado de noche un tercio del día
         }
 
         private (ICommand cmd, double cost)? BestUpgrade(double budget)
@@ -360,6 +368,19 @@ namespace Lemons.Tests.Balance
                         station.HasMachine = false;
                         Consider(new BuyMachineCommand { BusinessId = def.Id, Station = s }, def.Stations[s].MachineCost, gain);
                     }
+                }
+            }
+            // Artículos del Bazar El Chollo: se valoran igual que una mejora (lo que suben el beneficio, también a mano).
+            if (Data.Shop != null)
+            {
+                double baseAll = AverageProfit() + ManualIncome();
+                foreach (var it in Data.Shop.Items)
+                {
+                    if (state.OwnedItems.Contains(it.Id) || !ShopModel.Available(state, it) || it.Cost > budget) continue;
+                    state.OwnedItems.Add(it.Id);
+                    double gain = AverageProfit() + ManualIncome() - baseAll;
+                    state.OwnedItems.RemoveAt(state.OwnedItems.Count - 1);
+                    Consider(new BuyShopItemCommand { ItemId = it.Id }, it.Cost, gain);
                 }
             }
             return best == null ? null : ((ICommand, double)?)(best, bestCost);

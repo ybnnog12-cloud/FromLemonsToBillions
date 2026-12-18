@@ -204,14 +204,16 @@ namespace Lemons.Game.Minigames
         private void StartRound()
         {
             var m = boot.Ctx.Data.Minigames;
+            // Las herramientas del bazar abren las zonas del minijuego (§11.3).
+            double ease = Lemons.Core.Shop.ShopModel.Ease(boot.Ctx.Data, boot.Ctx.Sim.State, BusinessId);
             seed = seed * 6364136223846793005UL + 1442695040888963407UL ^ (ulong)(Time.frameCount + 1);
             Round = BusinessId switch
             {
-                "tacos" => new TacosMinigame(m.Tacos, seed, tacoCombo),
-                "carwash" => new CarWashMinigame(m.CarWash, seed),
-                "cafe" => new LatteMinigame(m.Latte, seed),
-                "gym" => new GymMinigame(m.Gym, seed),
-                "hotel" => new HotelMinigame(m.Hotel),
+                "tacos" => new TacosMinigame(Lemons.Core.Shop.ShopModel.Eased(m.Tacos, ease), seed, tacoCombo),
+                "carwash" => new CarWashMinigame(Lemons.Core.Shop.ShopModel.Eased(m.CarWash, ease), seed),
+                "cafe" => new LatteMinigame(Lemons.Core.Shop.ShopModel.Eased(m.Latte, ease), seed),
+                "gym" => new GymMinigame(Lemons.Core.Shop.ShopModel.Eased(m.Gym, ease), seed),
+                "hotel" => new HotelMinigame(Lemons.Core.Shop.ShopModel.Eased(m.Hotel, ease)),
                 _ => null,
             };
             if (Round == null) return;

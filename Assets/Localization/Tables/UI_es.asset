@@ -1737,6 +1737,296 @@ MonoBehaviour:
     m_Localized: "\xA1Frena, que esto no es una startup!"
     m_Metadata:
       m_Items: []
+  - m_Id: 127796467056640
+    m_Localized: Cliente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999680
+    m_Localized: Mejora el puesto ({0}/{1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999681
+    m_Localized: "\xA1Llevo aqu\xED una eternidad! Paso."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999682
+    m_Localized: "\xBFAqu\xED no trabaja nadie o qu\xE9?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999683
+    m_Localized: "\xA1Me llevo mi dinero a otra parte!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999684
+    m_Localized: Una estrella. Cero limones.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999685
+    m_Localized: Se me ha acabado el descanso. Gracias por nada.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999686
+    m_Localized: "Incre\xEDble. Se lo pienso contar a mi primo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999687
+    m_Localized: "Bazar El Chollo \xB7 todo lo que necesitas y m\xE1s cosas que no"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999688
+    m_Localized: "El due\xF1o jura que todo es \"pr\xE1cticamente una inversi\xF3n\".
+      Lo mismo dice de su bigote."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999689
+    m_Localized: '[{0}] Comprar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999690
+    m_Localized: "Bloqueado \xB7 primero abre tu {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999691
+    m_Localized: "{0} \xB7 \xA1Ya es tuyo!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999692
+    m_Localized: "Te pones: {0}. Mira qu\xE9 manos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999693
+    m_Localized: "{0} va de camino a tu {1}. \xA1Ve a verlo!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999694
+    m_Localized: +{0} % clientes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999695
+    m_Localized: +{0} % por venta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999696
+    m_Localized: "+{0} % propina si atiendes t\xFA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999697
+    m_Localized: "minijuego m\xE1s f\xE1cil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999698
+    m_Localized: "los clientes esperan {0} s m\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999699
+    m_Localized: +{0} s de Toque del Jefe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999700
+    m_Localized: (en todos tus negocios)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999701
+    m_Localized: ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999702
+    m_Localized: Guantes de cuero pro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999703
+    m_Localized: Agarre de magnate. Huelen a montura.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999704
+    m_Localized: Reloj de pulsera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999705
+    m_Localized: Lo miras y los clientes se sienten observados. Se quedan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999706
+    m_Localized: Anillos dorados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999707
+    m_Localized: "La gente da m\xE1s propina a la mano que brilla."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999708
+    m_Localized: Mangas de traje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999709
+    m_Localized: Solo las mangas. El resto del traje es una forma de vida.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999710
+    m_Localized: Sombrilla de rayas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999711
+    m_Localized: La sombra atrae gente. La gente atrae dinero.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999712
+    m_Localized: Pizarra de caballete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999713
+    m_Localized: "Lim\xF3n dibujado a mano. Muy artesanal. Muy 'de proximidad'."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999714
+    m_Localized: "Nevera port\xE1til"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999715
+    m_Localized: "La limonada fr\xEDa vale m\xE1s. Es termodin\xE1mica."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999716
+    m_Localized: Exprimidor de palanca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999717
+    m_Localized: Exprime como un profesional. Los limones te temen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999718
+    m_Localized: Cubitera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999719
+    m_Localized: 'Hielo: agua gratis que puedes cobrar.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999720
+    m_Localized: Guirnalda de luces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999721
+    m_Localized: "Nada dice 'f\xEDate de m\xED' como unas bombillas de colores."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999722
+    m_Localized: Barra de salsas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999723
+    m_Localized: Tres salsas. Una es un misterio. Precio premium.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999724
+    m_Localized: Plancha doble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999725
+    m_Localized: El doble de plancha, la mitad de espera.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999726
+    m_Localized: Banderines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999727
+    m_Localized: "Banderines al viento: la se\xF1al universal de oferta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999728
+    m_Localized: Cera premium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999729
+    m_Localized: "El mismo jab\xF3n con etiqueta nueva. Ahora pone 'nano'."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999730
+    m_Localized: "Manguera a presi\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999731
+    m_Localized: La suciedad no tiene nada que hacer. Tus cejas tampoco.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999732
+    m_Localized: Selva de interior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999733
+    m_Localized: "Las plantas hacen que un caf\xE9 parezca caro. Y h\xFAmedo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999734
+    m_Localized: Tocadiscos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999735
+    m_Localized: "Jazz que nadie conoce. El caf\xE9 cuesta un euro m\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999736
+    m_Localized: Jarra de acero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999737
+    m_Localized: Tu arte latte pasa de 'mancha' a 'abstracto'.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999738
+    m_Localized: Espejo motivacional
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999739
+    m_Localized: La gente se apunta solo para mirarse.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999740
+    m_Localized: "Ne\xF3n con lema"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999741
+    m_Localized: '''SIN DOLOR NO HAY GANANCIA'' en rosa. Los precios suben a juego.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999742
+    m_Localized: Carpeta de coach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999743
+    m_Localized: Con una carpeta en la mano, cualquier excusa suena peor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999744
+    m_Localized: "Palmera de recepci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999745
+    m_Localized: Una palmera bajo techo. Ya eres oficialmente un resort.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999746
+    m_Localized: Bombones de almohada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999747
+    m_Localized: "Los hu\xE9spedes perdonan todo por un bomb\xF3n gratis."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999748
+    m_Localized: Carrito dorado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999749
+    m_Localized: "Hacer camas es m\xE1s r\xE1pido si el carrito brilla."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 129044297662464
+    m_Localized: "Psst: un poco m\xE1s all\xE1 en la Calle Mayor hay un bazar lleno
+      de cosas que dan dinero. Supuestamente."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

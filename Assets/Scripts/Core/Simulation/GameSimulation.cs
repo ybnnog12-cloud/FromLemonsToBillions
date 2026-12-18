@@ -167,6 +167,19 @@ namespace Lemons.Core.Simulation
             return CommandResult.Ok;
         }
 
+        private CommandResult BuyShopItem(BuyShopItemCommand cmd)
+        {
+            var it = Data.Shop?.Item(cmd.ItemId);
+            if (it == null) return CommandResult.InvalidTarget;
+            if (State.OwnedItems.Contains(it.Id)) return CommandResult.AlreadyDone;
+            if (!Shop.ShopModel.Available(State, it)) return CommandResult.Locked;
+            if (State.Money < it.Cost) return CommandResult.NotEnoughMoney;
+            State.Money -= it.Cost;
+            State.OwnedItems.Add(it.Id);
+            Events.Publish(new ShopItemBoughtEvent(it.Id));
+            return CommandResult.Ok;
+        }
+
         private CommandResult BuyVehicle(BuyVehicleCommand cmd)
         {
             var v = Data.Vehicle(cmd.VehicleId);
@@ -198,6 +211,7 @@ namespace Lemons.Core.Simulation
                 case UnlockBusinessCommand u: return Unlock(u);
                 case BuyPermitCommand bp: return BuyPermit(bp);
                 case BuyVehicleCommand bv: return BuyVehicle(bv);
+                case BuyShopItemCommand bs: return BuyShopItem(bs);
                 case BuyLevelCommand b: return BuyLevel(b);
                 case SetPriceCommand p: return SetPrice(p);
                 case BuyMachineCommand m: return BuyMachine(m);
@@ -285,7 +299,8 @@ namespace Lemons.Core.Simulation
         {
             if (!TryGetBusiness(cmd.BusinessId, out var def, out var st)) return CommandResult.InvalidTarget;
             var c = Data.Economy;
-            double tip = c.ManualQualityTips[(int)cmd.Quality];
+            // La propina de la tienda solo llega si se hace el minijuego (saltarlo es venta básica, §7).
+            double tip = c.ManualQualityTips[(int)cmd.Quality] + (cmd.Quality == ManualQuality.Skipped ? 0 : Shop.ShopModel.TipBonus(Data, State, def.Id));
             // Lo que se cobra menos los ingredientes: el número que sale en pantalla es lo que ganas de verdad.
             double amount = EconomyModel.RevenuePerSale(Data, def, st, State) * (1.0 + tip + Math.Max(0, cmd.ExtraTip)) * EconomyModel.BossTouchMult(c, st) - def.UnitCost;
             if (cmd.ReputationDelta != 0) State.Reputation = Math.Max(-100, Math.Min(100, State.Reputation + cmd.ReputationDelta));
@@ -295,7 +310,7 @@ namespace Lemons.Core.Simulation
             st.LifetimeRevenue += amount;
             st.LifetimeSales++;
             // Trabajar a mano da el Toque del Jefe, acumulable hasta el máximo (§3.1).
-            st.BossTouch = Math.Min(c.BossTouchMaxSeconds, st.BossTouch + c.BossTouchSecondsPerUse);
+            st.BossTouch = Math.Min(c.BossTouchMaxSeconds, st.BossTouch + c.BossTouchSecondsPerUse + Shop.ShopModel.BossTouchSeconds(Data, State, def.Id));
             Events.Publish(new SaleEvent(def.Id, amount, true, cmd.Quality));
             return CommandResult.Ok;
         }

@@ -82,7 +82,7 @@ namespace Lemons.Game.Customers
         /// <summary>§6.5 revisado: el primero de la cola espera un rato; si nadie le atiende, se va enfadado.</summary>
         private void CheckPatience()
         {
-            double patience = boot.Ctx.Data.Minigames.Customers.PatienceSeconds;
+            double patience = boot.Ctx.Data.Minigames.Customers.PatienceSeconds + Lemons.Core.Shop.ShopModel.PatienceBonus(boot.Ctx.Data, boot.Ctx.Sim.State, BusinessId);
             var front = CustomerAtCounter ? queue[0] : null;
             if (front != waitingFront) { waitingFront = front; waitingSince = Time.time; }
             // Mientras el jugador atiende, el reloj no corre: el cliente ve que alguien está en ello.

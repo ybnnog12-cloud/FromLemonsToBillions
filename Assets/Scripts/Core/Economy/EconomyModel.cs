@@ -115,7 +115,7 @@ namespace Lemons.Core.Economy
             double rival = Math.Min(c.MaxRivalShare, Math.Max(0, st.RivalShare));
             return def.BaseCustomersPerSecond * hourMult * weather * ReputationMult(c, g.Reputation)
                    * st.NeighbourhoodMult * Math.Pow(price, -def.Elasticity) * (1.0 - rival)
-                   * StaffModel.CustomerMult(d.Staff, st);
+                   * StaffModel.CustomerMult(d.Staff, st) * Shop.ShopModel.DemandMult(d, g, def.Id);
         }
 
         /// <summary>Dinero por venta, sin el Toque del Jefe.</summary>
@@ -123,7 +123,7 @@ namespace Lemons.Core.Economy
         {
             double ticket = def.TicketBase;
             foreach (var s in st.Stations) ticket *= LevelTicketMult(d.Economy, s.Level);
-            return ticket * ClampPrice(d.Economy, st.Price) * g.GlobalIncomeMult;
+            return ticket * ClampPrice(d.Economy, st.Price) * g.GlobalIncomeMult * Shop.ShopModel.TicketMult(d, g, def.Id);
         }
 
         public static double BossTouchMult(EconomyConfig c, BusinessState st) => st.BossTouch > 0 ? 1.0 + c.BossTouchBonus : 1.0;

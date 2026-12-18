@@ -9,6 +9,8 @@ namespace Lemons.Core.Simulation
     /// <summary>Permiso municipal de un barrio; con <see cref="Bribe"/>, "agilizado" con un sobre (§5.1).</summary>
     public sealed class BuyPermitCommand : ICommand { public string DistrictId; public bool Bribe; }
     public sealed class BuyVehicleCommand : ICommand { public string VehicleId; }
+    /// <summary>Compra en el Bazar El Chollo (§11.3).</summary>
+    public sealed class BuyShopItemCommand : ICommand { public string ItemId; }
     /// <summary>Count = -1 significa "Máx".</summary>
     public sealed class BuyLevelCommand : ICommand { public string BusinessId; public int Station; public int Count = 1; }
     public sealed class SetPriceCommand : ICommand { public string BusinessId; public double Price; }

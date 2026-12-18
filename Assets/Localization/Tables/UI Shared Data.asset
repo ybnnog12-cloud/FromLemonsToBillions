@@ -1687,6 +1687,294 @@ MonoBehaviour:
     m_Key: shout.7
     m_Metadata:
       m_Items: []
+  - m_Id: 127796467056640
+    m_Key: npc.customer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999680
+    m_Key: obj.upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999681
+    m_Key: patience.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999682
+    m_Key: patience.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999683
+    m_Key: patience.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999684
+    m_Key: patience.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999685
+    m_Key: patience.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999686
+    m_Key: patience.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999687
+    m_Key: shop.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999688
+    m_Key: shop.detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999689
+    m_Key: shop.prompt.buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999690
+    m_Key: shop.prompt.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999691
+    m_Key: shop.prompt.owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999692
+    m_Key: shop.bought.self
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999693
+    m_Key: shop.bought.venue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999694
+    m_Key: shop.fx.demand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999695
+    m_Key: shop.fx.ticket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999696
+    m_Key: shop.fx.tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999697
+    m_Key: shop.fx.ease
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999698
+    m_Key: shop.fx.patience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999699
+    m_Key: shop.fx.boss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999700
+    m_Key: shop.where.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999701
+    m_Key: shop.where.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999702
+    m_Key: shop.item.gloves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999703
+    m_Key: shop.blurb.gloves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999704
+    m_Key: shop.item.watch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999705
+    m_Key: shop.blurb.watch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999706
+    m_Key: shop.item.rings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999707
+    m_Key: shop.blurb.rings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999708
+    m_Key: shop.item.suit_sleeve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999709
+    m_Key: shop.blurb.suit_sleeve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999710
+    m_Key: shop.item.lemon_parasol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999711
+    m_Key: shop.blurb.lemon_parasol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999712
+    m_Key: shop.item.lemon_sign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999713
+    m_Key: shop.blurb.lemon_sign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999714
+    m_Key: shop.item.lemon_cooler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999715
+    m_Key: shop.blurb.lemon_cooler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999716
+    m_Key: shop.item.lemon_press
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999717
+    m_Key: shop.blurb.lemon_press
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999718
+    m_Key: shop.item.lemon_ice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999719
+    m_Key: shop.blurb.lemon_ice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999720
+    m_Key: shop.item.tacos_lights
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999721
+    m_Key: shop.blurb.tacos_lights
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999722
+    m_Key: shop.item.tacos_salsa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999723
+    m_Key: shop.blurb.tacos_salsa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999724
+    m_Key: shop.item.tacos_griddle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999725
+    m_Key: shop.blurb.tacos_griddle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999726
+    m_Key: shop.item.carwash_flags
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999727
+    m_Key: shop.blurb.carwash_flags
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999728
+    m_Key: shop.item.carwash_wax
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999729
+    m_Key: shop.blurb.carwash_wax
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999730
+    m_Key: shop.item.carwash_hose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999731
+    m_Key: shop.blurb.carwash_hose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999732
+    m_Key: shop.item.cafe_plants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999733
+    m_Key: shop.blurb.cafe_plants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999734
+    m_Key: shop.item.cafe_vinyl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999735
+    m_Key: shop.blurb.cafe_vinyl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999736
+    m_Key: shop.item.cafe_jug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999737
+    m_Key: shop.blurb.cafe_jug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999738
+    m_Key: shop.item.gym_mirrors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999739
+    m_Key: shop.blurb.gym_mirrors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999740
+    m_Key: shop.item.gym_neon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999741
+    m_Key: shop.blurb.gym_neon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999742
+    m_Key: shop.item.gym_clipboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999743
+    m_Key: shop.blurb.gym_clipboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999744
+    m_Key: shop.item.hotel_lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999745
+    m_Key: shop.blurb.hotel_lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999746
+    m_Key: shop.item.hotel_mints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999747
+    m_Key: shop.blurb.hotel_mints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999748
+    m_Key: shop.item.hotel_cart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127796508999749
+    m_Key: shop.blurb.hotel_cart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 129044297662464
+    m_Key: shop.hint
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

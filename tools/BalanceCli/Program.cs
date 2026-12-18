@@ -21,7 +21,7 @@ public static class Program
         foreach (var seed in seeds)
         {
             var data = DataLoader.Load(R("economy.json"), R("businesses.json"), R("weather.json"), R("minigames.json"), R("employees.json"),
-                R("cities/city_01.json"), R("vehicles.json"));
+                R("cities/city_01.json"), R("vehicles.json"), R("shop.json"));
             var bot = new BalanceBot(data, seed);
             if (verbose) { Console.WriteLine($"== semilla {seed}"); bot.Log = Console.WriteLine; bot.TraceEvery = int.Parse(Environment.GetEnvironmentVariable("TRACE") ?? "600"); }
             bot.Run(BalanceBot.MaxSeconds, BalanceBot.NetWorthGoal);

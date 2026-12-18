@@ -95,6 +95,8 @@ namespace Lemons.Core.Data
         /// <summary>Ciudad actual (cities/city_XX.json). Puede faltar en datos de prueba: entonces no hay barrios.</summary>
         public CityDef City { get; set; }
         public List<VehicleDef> Vehicles { get; set; } = new List<VehicleDef>();
+        /// <summary>Bazar El Chollo (shop.json, §11.3). Puede faltar en datos de prueba.</summary>
+        public ShopData Shop { get; set; }
         public VehicleDef Vehicle(string id)
         {
             for (int i = 0; i < Vehicles.Count; i++) if (Vehicles[i].Id == id) return Vehicles[i];
