@@ -1,0 +1,21 @@
+{
+  "Lemonade": {
+    "JuiceFillPerSecond": 0.45,
+    "JuiceMinToContinue": 0.15,
+    "JuiceGreat": 0.75,
+    "JuicePerfect": 0.9,
+    "JuiceSpill": 1.0,
+    "SugarPerNotch": 0.06,
+    "SugarZoneMin": 0.55,
+    "SugarZoneMax": 0.75,
+    "SugarNearMargin": 0.1,
+    "MaxPhaseSpeedMult": 3.0,
+    "MaxSeconds": 20.0
+  },
+  "Customers": {
+    "MaxQueue": 6
+  },
+  "Tutorial": {
+    "SaveGoal": 200
+  }
+}

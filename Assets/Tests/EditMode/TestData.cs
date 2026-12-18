@@ -12,11 +12,11 @@ namespace Lemons.Tests
         public static string Read(string name) => File.ReadAllText(Path.Combine("Assets", "Data", name));
 
         public static GameData Load() =>
-            cached ??= DataLoader.Load(Read("economy.json"), Read("businesses.json"), Read("weather.json"));
+            cached ??= DataLoader.Load(Read("economy.json"), Read("businesses.json"), Read("weather.json"), Read("minigames.json"));
 
         /// <summary>Copia fresca para tests que modifican los datos.</summary>
         public static GameData Fresh() =>
-            DataLoader.Load(Read("economy.json"), Read("businesses.json"), Read("weather.json"));
+            DataLoader.Load(Read("economy.json"), Read("businesses.json"), Read("weather.json"), Read("minigames.json"));
 
         public static GameSimulation NewSim(ulong seed = 1)
         {

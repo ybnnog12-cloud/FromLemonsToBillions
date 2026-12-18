@@ -19,6 +19,8 @@ namespace Lemons.Core.Simulation
         public int LastTaxedDay { get; set; }
         public double TotalEarned { get; set; }
         public double TaxesPaid { get; set; }
+        /// <summary>Paso del tutorial (Lemons.Core.Tutorial.TutorialStep).</summary>
+        public int TutorialStep { get; set; }
     }
 
     public sealed class BusinessState
@@ -33,6 +35,8 @@ namespace Lemons.Core.Simulation
         public List<StationState> Stations { get; set; } = new List<StationState>();
         public double LifetimeRevenue { get; set; }
         public long LifetimeSales { get; set; }
+        /// <summary>Fracción de venta automática acumulada (las ventas/s no son enteras).</summary>
+        public double SalesProgress { get; set; }
     }
 
     public sealed class StationState

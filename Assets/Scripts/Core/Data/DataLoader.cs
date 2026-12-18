@@ -12,13 +12,14 @@ namespace Lemons.Core.Data
             MissingMemberHandling = MissingMemberHandling.Error,
         };
 
-        public static GameData Load(string economyJson, string businessesJson, string weatherJson)
+        public static GameData Load(string economyJson, string businessesJson, string weatherJson, string minigamesJson = null)
         {
             var data = new GameData
             {
                 Economy = JsonConvert.DeserializeObject<EconomyConfig>(economyJson, Settings),
                 Businesses = JsonConvert.DeserializeObject<List<BusinessDef>>(businessesJson, Settings),
                 Weather = JsonConvert.DeserializeObject<List<WeatherDef>>(weatherJson, Settings),
+                Minigames = minigamesJson == null ? null : JsonConvert.DeserializeObject<MinigameData>(minigamesJson, Settings),
             };
             var errors = DataValidator.Validate(data);
             if (errors.Count > 0) throw new InvalidOperationException("Datos inválidos:\n" + string.Join("\n", errors));
@@ -76,7 +77,27 @@ namespace Lemons.Core.Data
             foreach (var w in d.Weather)
                 foreach (var kv in w.DemandByBusiness)
                     if (d.Business(kv.Key) == null) e.Add($"Clima {w.Id}: negocio desconocido {kv.Key}");
+            if (d.Minigames != null) ValidateMinigames(d.Minigames, e);
             return e;
+        }
+
+        private static void ValidateMinigames(MinigameData m, List<string> e)
+        {
+            var l = m.Lemonade;
+            if (l == null) e.Add("minigames.Lemonade falta");
+            else
+            {
+                if (l.JuiceFillPerSecond <= 0) e.Add("Lemonade.JuiceFillPerSecond <= 0");
+                if (!(0 < l.JuiceMinToContinue && l.JuiceMinToContinue < l.JuiceGreat && l.JuiceGreat < l.JuicePerfect && l.JuicePerfect <= l.JuiceSpill))
+                    e.Add("Lemonade: debe cumplirse 0 < JuiceMinToContinue < JuiceGreat < JuicePerfect <= JuiceSpill");
+                if (l.SugarPerNotch <= 0) e.Add("Lemonade.SugarPerNotch <= 0");
+                if (!(0 < l.SugarZoneMin && l.SugarZoneMin < l.SugarZoneMax && l.SugarZoneMax < 1)) e.Add("Lemonade: zona de azúcar inválida");
+                if (l.SugarNearMargin < 0) e.Add("Lemonade.SugarNearMargin negativo");
+                if (l.MaxPhaseSpeedMult < 1) e.Add("Lemonade.MaxPhaseSpeedMult < 1");
+                if (l.MaxSeconds < 5 || l.MaxSeconds > 20) e.Add("Lemonade.MaxSeconds fuera de 5-20 s (§7)");
+            }
+            if (m.Customers == null || m.Customers.MaxQueue < 1) e.Add("minigames.Customers.MaxQueue debe ser >= 1");
+            if (m.Tutorial == null || m.Tutorial.SaveGoal <= 0) e.Add("minigames.Tutorial.SaveGoal debe ser > 0");
         }
     }
 }

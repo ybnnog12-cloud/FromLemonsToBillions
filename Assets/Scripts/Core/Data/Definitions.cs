@@ -80,8 +80,49 @@ namespace Lemons.Core.Data
         public EconomyConfig Economy { get; set; }
         public List<BusinessDef> Businesses { get; set; } = new List<BusinessDef>();
         public List<WeatherDef> Weather { get; set; } = new List<WeatherDef>();
+        /// <summary>Ajustes de minijuegos, clientes y tutorial (minigames.json). Puede faltar en datos de prueba.</summary>
+        public MinigameData Minigames { get; set; }
 
         public BusinessDef Business(string id) => Businesses.Find(b => b.Id == id);
         public WeatherDef WeatherById(string id) => Weather.Find(w => w.Id == id);
+    }
+
+    public sealed class MinigameData
+    {
+        public LemonadeMinigameConfig Lemonade { get; set; }
+        public CustomersConfig Customers { get; set; }
+        public TutorialConfig Tutorial { get; set; }
+    }
+
+    /// <summary>Minijuego de limonada (§7.1). Las cantidades son fracciones de vaso/azúcar (0-1).</summary>
+    public sealed class LemonadeMinigameConfig
+    {
+        public double JuiceFillPerSecond { get; set; }
+        /// <summary>Jugo mínimo para pasar a endulzar al soltar.</summary>
+        public double JuiceMinToContinue { get; set; }
+        public double JuiceGreat { get; set; }
+        public double JuicePerfect { get; set; }
+        /// <summary>Por encima de esto el vaso rebosa (derrame).</summary>
+        public double JuiceSpill { get; set; }
+        public double SugarPerNotch { get; set; }
+        public double SugarZoneMin { get; set; }
+        public double SugarZoneMax { get; set; }
+        /// <summary>Margen fuera de la zona verde que aún cuenta como "Genial".</summary>
+        public double SugarNearMargin { get; set; }
+        /// <summary>Tope del acelerón que dan los niveles de estación a cada fase.</summary>
+        public double MaxPhaseSpeedMult { get; set; }
+        /// <summary>Si se agota, se sirve lo que haya.</summary>
+        public double MaxSeconds { get; set; }
+    }
+
+    public sealed class CustomersConfig
+    {
+        public int MaxQueue { get; set; }
+    }
+
+    public sealed class TutorialConfig
+    {
+        /// <summary>Meta de ahorro que aparece al terminar el tutorial (§15).</summary>
+        public double SaveGoal { get; set; }
     }
 }

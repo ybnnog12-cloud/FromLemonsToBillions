@@ -1,6 +1,7 @@
 using System;
 using Lemons.Core.Data;
 using Lemons.Core.Economy;
+using Lemons.Core.Events;
 
 namespace Lemons.Core.Simulation
 {
@@ -9,6 +10,8 @@ namespace Lemons.Core.Simulation
     {
         public GameData Data { get; }
         public GameState State { get; }
+        /// <summary>Avisos para la presentación (ventas, compras, tutorial).</summary>
+        public EventBus Events { get; } = new EventBus();
         private double accumulator;
 
         public GameSimulation(GameData data, GameState state)
@@ -60,6 +63,16 @@ namespace Lemons.Core.Simulation
                 State.DayProfit += revenue - costs;
                 State.TotalEarned += revenue;
                 st.LifetimeRevenue += revenue;
+                // Las ventas automáticas son continuas en dinero; aquí se cuentan como unidades para la presentación.
+                st.SalesProgress += flow.Sales * dt;
+                if (st.SalesProgress >= 1.0)
+                {
+                    int whole = (int)st.SalesProgress;
+                    st.SalesProgress -= whole;
+                    st.LifetimeSales += whole;
+                    double each = flow.Sales > 0 ? flow.Revenue / flow.Sales : 0;
+                    for (int i = 0; i < whole; i++) Events.Publish(new SaleEvent(def.Id, each, false, ManualQuality.Skipped));
+                }
                 if (st.BossTouch > 0)
                 {
                     // Restar 0,1 en double deja residuos de ~1e-16: por debajo de medio tick se da por agotado.
@@ -131,6 +144,7 @@ namespace Lemons.Core.Simulation
             if (cost > State.Money) return CommandResult.NotEnoughMoney;
             State.Money -= cost;
             station.Level += count;
+            Events.Publish(new LevelBoughtEvent(def.Id, cmd.Station, station.Level, cost));
             return CommandResult.Ok;
         }
 
@@ -168,6 +182,7 @@ namespace Lemons.Core.Simulation
             st.LifetimeSales++;
             // Trabajar a mano da el Toque del Jefe, acumulable hasta el máximo (§3.1).
             st.BossTouch = Math.Min(c.BossTouchMaxSeconds, st.BossTouch + c.BossTouchSecondsPerUse);
+            Events.Publish(new SaleEvent(def.Id, amount, true, cmd.Quality));
             return CommandResult.Ok;
         }
 
