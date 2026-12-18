@@ -2,9 +2,9 @@
 
 | Hito | Estado | Notas |
 |---|---|---|
-| Preparación | En curso | Carpeta, git y CLAUDE.md creados. Falta instalar Unity Hub, Unity 6.3 LTS y el plugin de Unity. |
-| M0 · Cimientos | En curso | Estructura, asmdefs, builder de escena "Hola, limón", `scripts/test.sh` y build escritos. Falta Unity para compilar y probar. |
-| M1 · Núcleo económico | En curso | Núcleo (costes, formato de números, datos JSON con validador, demanda, capacidad, impuestos, comandos) y ~110 tests escritos, **sin compilar todavía**. |
+| Preparación | Hecho | Unity 6000.3.31f1 (con Windows Mono y Linux) instalado y con licencia Personal en una máquina en la nube; el PC de la persona no se usa. |
+| M0 · Cimientos | Hecho (2026-12-18) | Compila sin errores ni avisos en Unity. Escena `Boot` generada por builder. Test PlayMode de humo en verde (1/1). Builds de Windows y Linux correctas; la de Linux arranca y escribe "[Lemons] Arranque correcto: Hola, limón". |
+| M1 · Núcleo económico | Hecho (2026-12-18) | 112/112 tests EditMode en verde dentro de Unity (`scripts/test.sh`). 10 minutos de limonada ganan 255,56 $ (rango esperado 100–400 $). |
 
 ## Plan de M0 y M1 (resumen)
 1. Crear el proyecto Unity 6.3 LTS con URP desde batchmode y añadir paquetes (Input System, Cinemachine 3, Localization, AI Navigation, Test Framework, Newtonsoft JSON, ProBuilder).
@@ -17,3 +17,9 @@
 8. M1: formato de números ES/EN y notación científica; carga de JSON de `Assets/Data` con validador.
 9. M1: ≥ 60 tests EditMode y un test que simula 10 minutos de limonada con ingresos en rango.
 10. Commit local al cerrar cada hito y lista de "qué probar" para la persona.
+
+## Qué probar a mano (M0 y M1)
+1. Descarga el zip de Windows, descomprímelo en una carpeta y abre `FromLemonsToBillions.exe`.
+2. Debe salir una ventana de fondo verde azulado con el texto amarillo grande "Hola, limón" en el centro.
+3. Cierra la ventana (Alt+F4). No debe salir ningún mensaje de error.
+4. Nada más que probar a mano en M1: es la economía por dentro, sin gráficos; la prueban los 112 tests automáticos.

@@ -22,3 +22,14 @@ DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent UNITY_NO_AUTH_BROKER=1 unity lic
 ```
 El navegador pide "Allow Login Request": hay que pulsarlo. La sesión queda en `~/.local/share/unity-keyring` (sin cifrar).
 La licencia ya activada la usa el editor en batchmode sin necesidad de Unity Hub.
+
+## En la máquina en la nube (desde 2026-12-18)
+```bash
+curl -fsSL https://unity.com/install.sh | bash
+unity install 6000.3.31f1 -m windows-mono --accept-eula --yes
+unity terms accept 6000.3.31f1 --yes
+UNITY_NO_AUTH_BROKER=1 unity auth login --insecure-storage   # la persona abre el enlace y pulsa "Allow Login Request"
+UNITY_NO_AUTH_BROKER=1 unity license activate --personal --accept-eula
+```
+Después, `scripts/test.sh`, `scripts/build.sh Windows` y `scripts/build.sh Linux` funcionan igual. Para comprobar la build de Linux sin pantalla:
+`Builds/Linux/FromLemonsToBillions.x86_64 -batchmode -nographics -logFile player.log` y buscar "Arranque correcto" en `player.log`.
