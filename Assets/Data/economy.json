@@ -1,0 +1,114 @@
+{
+  "TaxRate": 0.2,
+  "SecondsPerGameDay": 900,
+  "PriceMin": 0.5,
+  "PriceMax": 3.0,
+  "MoraleMultAtZero": 0.5,
+  "MoraleMultAtHundred": 1.2,
+  "MaxRivalShare": 0.35,
+  "BossTouchBonus": 0.5,
+  "BossTouchSecondsPerUse": 60,
+  "BossTouchMaxSeconds": 180,
+  "ManualQualityTips": [
+    0.0,
+    0.1,
+    0.25,
+    0.5
+  ],
+  "StartingMoney": 0,
+  "HourCurve": [
+    0.2,
+    0.15,
+    0.1,
+    0.1,
+    0.1,
+    0.2,
+    0.5,
+    0.7,
+    0.9,
+    1.0,
+    1.0,
+    1.1,
+    1.3,
+    1.3,
+    1.2,
+    1.1,
+    1.0,
+    1.1,
+    1.2,
+    1.1,
+    0.9,
+    0.7,
+    0.5,
+    0.3
+  ],
+  "LevelMilestones": [
+    {
+      "Level": 10,
+      "Kind": "speed",
+      "Multiplier": 2
+    },
+    {
+      "Level": 25,
+      "Kind": "ticket",
+      "Multiplier": 3
+    },
+    {
+      "Level": 50,
+      "Kind": "speed",
+      "Multiplier": 2
+    },
+    {
+      "Level": 100,
+      "Kind": "ticket",
+      "Multiplier": 3
+    },
+    {
+      "Level": 200,
+      "Kind": "speed",
+      "Multiplier": 2
+    },
+    {
+      "Level": 300,
+      "Kind": "ticket",
+      "Multiplier": 3
+    },
+    {
+      "Level": 400,
+      "Kind": "speed",
+      "Multiplier": 2
+    }
+  ],
+  "ReputationTiers": [
+    {
+      "Id": "shark",
+      "Min": -100,
+      "Max": -60,
+      "CustomerMult": 0.85
+    },
+    {
+      "Id": "aggressive",
+      "Min": -59,
+      "Max": -20,
+      "CustomerMult": 0.93
+    },
+    {
+      "Id": "neutral",
+      "Min": -19,
+      "Max": 19,
+      "CustomerMult": 1.0
+    },
+    {
+      "Id": "respected",
+      "Min": 20,
+      "Max": 59,
+      "CustomerMult": 1.07
+    },
+    {
+      "Id": "exemplary",
+      "Min": 60,
+      "Max": 100,
+      "CustomerMult": 1.15
+    }
+  ]
+}

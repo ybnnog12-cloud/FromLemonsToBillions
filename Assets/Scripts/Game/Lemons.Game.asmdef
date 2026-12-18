@@ -1,0 +1,7 @@
+{
+    "name": "Lemons.Game",
+    "rootNamespace": "Lemons.Game",
+    "references": ["Lemons.Core", "Lemons.UI", "Lemons.Platform"],
+    "autoReferenced": true,
+    "noEngineReferences": false
+}

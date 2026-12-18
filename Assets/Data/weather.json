@@ -1,0 +1,36 @@
+[
+  {
+    "Id": "sunny",
+    "DemandByBusiness": {}
+  },
+  {
+    "Id": "cloudy",
+    "DemandByBusiness": {
+      "lemonade": 0.9,
+      "carwash": 1.1
+    }
+  },
+  {
+    "Id": "heatwave",
+    "DemandByBusiness": {
+      "lemonade": 1.6,
+      "gym": 0.7,
+      "cafe": 0.9
+    }
+  },
+  {
+    "Id": "rain",
+    "DemandByBusiness": {
+      "lemonade": 0.6,
+      "carwash": 0.5,
+      "cafe": 1.2,
+      "delivery": 1.4
+    }
+  },
+  {
+    "Id": "after_rain",
+    "DemandByBusiness": {
+      "carwash": 1.8
+    }
+  }
+]

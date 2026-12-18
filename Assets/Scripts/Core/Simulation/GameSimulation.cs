@@ -1,0 +1,185 @@
+using System;
+using Lemons.Core.Data;
+using Lemons.Core.Economy;
+
+namespace Lemons.Core.Simulation
+{
+    /// <summary>Simulación determinista a tick fijo (10 Hz). Toda la lógica vive aquí.</summary>
+    public sealed class GameSimulation
+    {
+        public GameData Data { get; }
+        public GameState State { get; }
+        private double accumulator;
+
+        public GameSimulation(GameData data, GameState state)
+        {
+            Data = data ?? throw new ArgumentNullException(nameof(data));
+            State = state ?? throw new ArgumentNullException(nameof(state));
+        }
+
+        public static GameState NewGame(GameData data, ulong seed)
+        {
+            var g = new GameState { Seed = seed, Money = data.Economy.StartingMoney };
+            var first = data.Businesses.Find(b => b.UnlockCost <= 0);
+            if (first != null) g.Businesses[first.Id] = CreateBusinessState(first);
+            return g;
+        }
+
+        public static BusinessState CreateBusinessState(BusinessDef def)
+        {
+            var st = new BusinessState { Id = def.Id };
+            foreach (var s in def.Stations) st.Stations.Add(new StationState { Id = s.Id });
+            return st;
+        }
+
+        /// <summary>Avanza el reloj real; ejecuta tantos ticks fijos como quepan.</summary>
+        public int Advance(double realSeconds)
+        {
+            accumulator += realSeconds;
+            int ticks = 0;
+            while (accumulator >= GameInfo.TickSeconds - 1e-12)
+            {
+                Tick(GameInfo.TickSeconds);
+                accumulator -= GameInfo.TickSeconds;
+                ticks++;
+            }
+            return ticks;
+        }
+
+        public void Tick(double dt)
+        {
+            var c = Data.Economy;
+            foreach (var kv in State.Businesses)
+            {
+                var def = Data.Business(kv.Key);
+                var st = kv.Value;
+                var flow = EconomyModel.Flow(Data, def, st, State);
+                double revenue = flow.Revenue * dt;
+                double costs = (flow.Salaries + flow.Upkeep) * dt;
+                State.Money += revenue - costs;
+                State.DayProfit += revenue - costs;
+                State.TotalEarned += revenue;
+                st.LifetimeRevenue += revenue;
+                if (st.BossTouch > 0) st.BossTouch = Math.Max(0, st.BossTouch - dt);
+            }
+            State.Time += dt;
+            ApplyDailyTax();
+        }
+
+        private void ApplyDailyTax()
+        {
+            int day = EconomyModel.Day(Data.Economy, State.Time);
+            if (day <= State.LastTaxedDay) return;
+            double tax = Math.Max(0, State.DayProfit) * Data.Economy.TaxRate;
+            State.Money -= tax;
+            State.TaxesPaid += tax;
+            State.DayProfit = 0;
+            State.LastTaxedDay = day;
+        }
+
+        public CommandResult Execute(ICommand command)
+        {
+            switch (command)
+            {
+                case UnlockBusinessCommand u: return Unlock(u);
+                case BuyLevelCommand b: return BuyLevel(b);
+                case SetPriceCommand p: return SetPrice(p);
+                case BuyMachineCommand m: return BuyMachine(m);
+                case ManualSaleCommand s: return ManualSale(s);
+                case HireWorkerCommand h: return Hire(h);
+                default: return CommandResult.InvalidTarget;
+            }
+        }
+
+        private bool TryGet(string id, out BusinessDef def, out BusinessState st)
+        {
+            def = Data.Business(id);
+            st = null;
+            return def != null && State.Businesses.TryGetValue(id, out st);
+        }
+
+        private CommandResult Unlock(UnlockBusinessCommand cmd)
+        {
+            var def = Data.Business(cmd.BusinessId);
+            if (def == null) return CommandResult.InvalidTarget;
+            if (State.Businesses.ContainsKey(def.Id)) return CommandResult.AlreadyDone;
+            if (State.Money < def.UnlockCost) return CommandResult.NotEnoughMoney;
+            State.Money -= def.UnlockCost;
+            State.Businesses[def.Id] = CreateBusinessState(def);
+            return CommandResult.Ok;
+        }
+
+        public double LevelCost(BusinessDef def, StationState st, int count) =>
+            CostMath.BulkCost(def.Stations.Find(s => s.Id == st.Id).LevelCostBase, def.CostRate, st.Level - 1, count);
+
+        private CommandResult BuyLevel(BuyLevelCommand cmd)
+        {
+            if (!TryGet(cmd.BusinessId, out var def, out var st)) return CommandResult.InvalidTarget;
+            if (cmd.Station < 0 || cmd.Station >= st.Stations.Count) return CommandResult.InvalidTarget;
+            var station = st.Stations[cmd.Station];
+            var sdef = def.Stations[cmd.Station];
+            int count = cmd.Count < 0
+                ? CostMath.MaxAffordable(sdef.LevelCostBase, def.CostRate, station.Level - 1, State.Money)
+                : cmd.Count;
+            if (count <= 0) return cmd.Count < 0 ? CommandResult.NotEnoughMoney : CommandResult.InvalidTarget;
+            double cost = CostMath.BulkCost(sdef.LevelCostBase, def.CostRate, station.Level - 1, count);
+            if (cost > State.Money) return CommandResult.NotEnoughMoney;
+            State.Money -= cost;
+            station.Level += count;
+            return CommandResult.Ok;
+        }
+
+        private CommandResult SetPrice(SetPriceCommand cmd)
+        {
+            if (!TryGet(cmd.BusinessId, out _, out var st)) return CommandResult.InvalidTarget;
+            if (double.IsNaN(cmd.Price)) return CommandResult.InvalidTarget;
+            st.Price = EconomyModel.ClampPrice(Data.Economy, cmd.Price);
+            return CommandResult.Ok;
+        }
+
+        private CommandResult BuyMachine(BuyMachineCommand cmd)
+        {
+            if (!TryGet(cmd.BusinessId, out var def, out var st)) return CommandResult.InvalidTarget;
+            if (cmd.Station < 0 || cmd.Station >= st.Stations.Count) return CommandResult.InvalidTarget;
+            var station = st.Stations[cmd.Station];
+            if (station.HasMachine) return CommandResult.AlreadyDone;
+            double cost = def.Stations[cmd.Station].MachineCost;
+            if (cost > State.Money) return CommandResult.NotEnoughMoney;
+            State.Money -= cost;
+            station.HasMachine = true;
+            return CommandResult.Ok;
+        }
+
+        private CommandResult ManualSale(ManualSaleCommand cmd)
+        {
+            if (!TryGet(cmd.BusinessId, out var def, out var st)) return CommandResult.InvalidTarget;
+            var c = Data.Economy;
+            double tip = c.ManualQualityTips[(int)cmd.Quality];
+            double amount = EconomyModel.RevenuePerSale(Data, def, st, State) * (1.0 + tip) * EconomyModel.BossTouchMult(c, st);
+            State.Money += amount;
+            State.DayProfit += amount;
+            State.TotalEarned += amount;
+            st.LifetimeRevenue += amount;
+            st.LifetimeSales++;
+            // Trabajar a mano da el Toque del Jefe, acumulable hasta el máximo (§3.1).
+            st.BossTouch = Math.Min(c.BossTouchMaxSeconds, st.BossTouch + c.BossTouchSecondsPerUse);
+            return CommandResult.Ok;
+        }
+
+        private CommandResult Hire(HireWorkerCommand cmd)
+        {
+            if (!TryGet(cmd.BusinessId, out var def, out var st)) return CommandResult.InvalidTarget;
+            if (cmd.Station < 0 || cmd.Station >= st.Stations.Count) return CommandResult.InvalidTarget;
+            if (cmd.Speed < 1 || cmd.Speed > 5) return CommandResult.InvalidTarget;
+            var station = st.Stations[cmd.Station];
+            station.Workers.Add(new WorkerState
+            {
+                Id = $"{def.Id}.{station.Id}.{station.Workers.Count}",
+                Speed = cmd.Speed,
+                Morale = Math.Max(0, Math.Min(100, cmd.Morale)),
+                SalaryPerDay = def.Stations[cmd.Station].WorkerSalaryPerDay,
+            });
+            return CommandResult.Ok;
+        }
+    }
+}

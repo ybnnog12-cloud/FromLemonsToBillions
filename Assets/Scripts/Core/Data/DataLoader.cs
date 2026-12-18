@@ -1,0 +1,82 @@
+using System;
+using System.Collections.Generic;
+using Newtonsoft.Json;
+
+namespace Lemons.Core.Data
+{
+    /// <summary>Carga y valida los JSON de datos. El texto lo lee la capa de Unity o los tests; aquí solo se parsea.</summary>
+    public static class DataLoader
+    {
+        private static readonly JsonSerializerSettings Settings = new JsonSerializerSettings
+        {
+            MissingMemberHandling = MissingMemberHandling.Error,
+        };
+
+        public static GameData Load(string economyJson, string businessesJson, string weatherJson)
+        {
+            var data = new GameData
+            {
+                Economy = JsonConvert.DeserializeObject<EconomyConfig>(economyJson, Settings),
+                Businesses = JsonConvert.DeserializeObject<List<BusinessDef>>(businessesJson, Settings),
+                Weather = JsonConvert.DeserializeObject<List<WeatherDef>>(weatherJson, Settings),
+            };
+            var errors = DataValidator.Validate(data);
+            if (errors.Count > 0) throw new InvalidOperationException("Datos inválidos:\n" + string.Join("\n", errors));
+            return data;
+        }
+    }
+
+    public static class DataValidator
+    {
+        public static List<string> Validate(GameData d)
+        {
+            var e = new List<string>();
+            if (d.Economy == null) { e.Add("Falta economy"); return e; }
+            var ec = d.Economy;
+            if (ec.TaxRate < 0 || ec.TaxRate >= 1) e.Add("economy.TaxRate fuera de [0,1)");
+            if (ec.SecondsPerGameDay <= 0) e.Add("economy.SecondsPerGameDay debe ser > 0");
+            if (ec.PriceMin <= 0 || ec.PriceMax <= ec.PriceMin) e.Add("economy.PriceMin/PriceMax inválidos");
+            if (ec.HourCurve == null || ec.HourCurve.Count != 24) e.Add("economy.HourCurve debe tener 24 valores");
+            else for (int h = 0; h < 24; h++) if (ec.HourCurve[h] < 0) e.Add($"economy.HourCurve[{h}] negativo");
+            if (ec.MaxRivalShare < 0 || ec.MaxRivalShare > 1) e.Add("economy.MaxRivalShare fuera de [0,1]");
+            int prev = 0;
+            foreach (var m in ec.LevelMilestones)
+            {
+                if (m.Level <= prev) e.Add($"Hitos de nivel no crecientes en {m.Level}");
+                if (m.Kind != "speed" && m.Kind != "ticket") e.Add($"Hito {m.Level}: Kind '{m.Kind}' desconocido");
+                if (m.Multiplier <= 1) e.Add($"Hito {m.Level}: Multiplier debe ser > 1");
+                prev = m.Level;
+            }
+            if (ec.ManualQualityTips == null || ec.ManualQualityTips.Count != 4) e.Add("economy.ManualQualityTips debe tener 4 valores");
+            if (ec.BossTouchMaxSeconds < ec.BossTouchSecondsPerUse) e.Add("economy.BossTouchMaxSeconds < BossTouchSecondsPerUse");
+            if (ec.ReputationTiers.Count == 0) e.Add("Faltan tramos de reputación");
+
+            if (d.Businesses == null || d.Businesses.Count == 0) { e.Add("No hay negocios"); return e; }
+            var ids = new HashSet<string>();
+            foreach (var b in d.Businesses)
+            {
+                string p = "negocio " + (b.Id ?? "?");
+                if (string.IsNullOrEmpty(b.Id)) e.Add("Negocio sin Id");
+                else if (!ids.Add(b.Id)) e.Add($"Id de negocio duplicado: {b.Id}");
+                if (b.TicketBase <= 0) e.Add(p + ": TicketBase <= 0");
+                if (b.CostRate < 1.0 || b.CostRate > 1.5) e.Add(p + ": CostRate fuera de [1, 1.5]");
+                if (b.Elasticity <= 0) e.Add(p + ": Elasticity <= 0");
+                if (b.BaseCustomersPerSecond <= 0) e.Add(p + ": BaseCustomersPerSecond <= 0");
+                if (b.UnlockCost < 0) e.Add(p + ": UnlockCost negativo");
+                if (b.OpenHour < 0 || b.CloseHour > 24 || b.CloseHour <= b.OpenHour) e.Add(p + ": horario inválido");
+                if (b.Stations.Count < 1 || b.Stations.Count > 4) e.Add(p + ": debe tener 1-4 estaciones");
+                foreach (var s in b.Stations)
+                {
+                    if (s.BaseTime <= 0) e.Add($"{p}.{s.Id}: BaseTime <= 0");
+                    if (s.LevelCostBase <= 0) e.Add($"{p}.{s.Id}: LevelCostBase <= 0");
+                    if (s.MachineMult < 1) e.Add($"{p}.{s.Id}: MachineMult < 1");
+                    if (s.WorkerSalaryPerDay < 0) e.Add($"{p}.{s.Id}: sueldo negativo");
+                }
+            }
+            foreach (var w in d.Weather)
+                foreach (var kv in w.DemandByBusiness)
+                    if (d.Business(kv.Key) == null) e.Add($"Clima {w.Id}: negocio desconocido {kv.Key}");
+            return e;
+        }
+    }
+}

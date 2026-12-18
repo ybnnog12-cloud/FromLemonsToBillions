@@ -1,0 +1,7 @@
+{
+    "name": "Lemons.Platform",
+    "rootNamespace": "Lemons.Platform",
+    "references": ["Lemons.Core"],
+    "autoReferenced": true,
+    "noEngineReferences": false
+}

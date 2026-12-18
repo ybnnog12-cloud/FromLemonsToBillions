@@ -3,8 +3,8 @@
 | Hito | Estado | Notas |
 |---|---|---|
 | Preparación | En curso | Carpeta, git y CLAUDE.md creados. Falta instalar Unity Hub, Unity 6.3 LTS y el plugin de Unity. |
-| M0 · Cimientos | Pendiente | |
-| M1 · Núcleo económico | Pendiente | |
+| M0 · Cimientos | En curso | Estructura, asmdefs, builder de escena "Hola, limón", `scripts/test.sh` y build escritos. Falta Unity para compilar y probar. |
+| M1 · Núcleo económico | En curso | Núcleo (costes, formato de números, datos JSON con validador, demanda, capacidad, impuestos, comandos) y ~110 tests escritos, **sin compilar todavía**. |
 
 ## Plan de M0 y M1 (resumen)
 1. Crear el proyecto Unity 6.3 LTS con URP desde batchmode y añadir paquetes (Input System, Cinemachine 3, Localization, AI Navigation, Test Framework, Newtonsoft JSON, ProBuilder).

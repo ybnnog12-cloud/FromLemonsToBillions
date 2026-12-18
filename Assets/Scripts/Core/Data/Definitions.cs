@@ -1,0 +1,87 @@
+using System.Collections.Generic;
+
+namespace Lemons.Core.Data
+{
+    /// <summary>Datos de balance cargados desde Assets/Data/*.json. Ningún número de economía vive en el código.</summary>
+    public sealed class EconomyConfig
+    {
+        public double TaxRate { get; set; }
+        public double SecondsPerGameDay { get; set; }
+        public double PriceMin { get; set; }
+        public double PriceMax { get; set; }
+        public double MoraleMultAtZero { get; set; }
+        public double MoraleMultAtHundred { get; set; }
+        public double MaxRivalShare { get; set; }
+        public double BossTouchBonus { get; set; }
+        public double BossTouchSecondsPerUse { get; set; }
+        public double BossTouchMaxSeconds { get; set; }
+        /// <summary>Propina extra de una venta manual según la calidad: [Saltado, Bien, Genial, Perfecto].</summary>
+        public List<double> ManualQualityTips { get; set; } = new List<double>();
+        public double StartingMoney { get; set; }
+        /// <summary>Multiplicador de clientes por hora del día (24 valores, índice = hora).</summary>
+        public List<double> HourCurve { get; set; } = new List<double>();
+        public List<LevelMilestone> LevelMilestones { get; set; } = new List<LevelMilestone>();
+        public List<ReputationTier> ReputationTiers { get; set; } = new List<ReputationTier>();
+    }
+
+    public sealed class LevelMilestone
+    {
+        public int Level { get; set; }
+        /// <summary>"speed" o "ticket".</summary>
+        public string Kind { get; set; }
+        public double Multiplier { get; set; }
+    }
+
+    public sealed class ReputationTier
+    {
+        public string Id { get; set; }
+        public int Min { get; set; }
+        public int Max { get; set; }
+        public double CustomerMult { get; set; }
+    }
+
+    public sealed class BusinessDef
+    {
+        public string Id { get; set; }
+        public int Order { get; set; }
+        public double UnlockCost { get; set; }
+        public double TicketBase { get; set; }
+        public double CostRate { get; set; }
+        public double Elasticity { get; set; }
+        public double BaseCustomersPerSecond { get; set; }
+        public double OpenHour { get; set; }
+        public double CloseHour { get; set; }
+        public List<StationDef> Stations { get; set; } = new List<StationDef>();
+        /// <summary>Velocidad (ventas/s) de la persona trabajando a mano en una estación.</summary>
+        public double ManualSpeed { get; set; }
+    }
+
+    public sealed class StationDef
+    {
+        public string Id { get; set; }
+        public double BaseTime { get; set; }
+        public double LevelCostBase { get; set; }
+        /// <summary>Multiplicador de velocidad que aporta cada nivel por encima de 1 (lineal).</summary>
+        public double SpeedPerLevel { get; set; }
+        public double WorkerSalaryPerDay { get; set; }
+        public double MachineCost { get; set; }
+        public double MachineMult { get; set; }
+        public double MachineUpkeepPerDay { get; set; }
+    }
+
+    public sealed class WeatherDef
+    {
+        public string Id { get; set; }
+        public Dictionary<string, double> DemandByBusiness { get; set; } = new Dictionary<string, double>();
+    }
+
+    public sealed class GameData
+    {
+        public EconomyConfig Economy { get; set; }
+        public List<BusinessDef> Businesses { get; set; } = new List<BusinessDef>();
+        public List<WeatherDef> Weather { get; set; } = new List<WeatherDef>();
+
+        public BusinessDef Business(string id) => Businesses.Find(b => b.Id == id);
+        public WeatherDef WeatherById(string id) => Weather.Find(w => w.Id == id);
+    }
+}

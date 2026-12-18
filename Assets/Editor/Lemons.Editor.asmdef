@@ -1,0 +1,7 @@
+{
+    "name": "Lemons.Editor",
+    "rootNamespace": "Lemons.Editor",
+    "references": ["Lemons.Core", "Lemons.Game", "Lemons.UI", "Lemons.Platform"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}
