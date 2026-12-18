@@ -40,6 +40,17 @@ namespace Lemons.Core.Format
             return sign + scaled.ToString("0.#", nfi) + suffix;
         }
 
+        /// <summary>Dinero: "$1.5K" en inglés, "1,5 mil $" en español (§6.1). Con céntimos por debajo de 100.</summary>
+        public static string Money(double value, Language lang, bool scientific = false)
+        {
+            double abs = Math.Abs(value);
+            string n = abs < 100 && abs != Math.Floor(abs)
+                ? abs.ToString("0.00", lang == Language.Spanish ? Es : En.NumberFormat)
+                : Format(abs, lang, scientific);
+            string sign = value < 0 ? "-" : "";
+            return lang == Language.Spanish ? sign + n + " $" : sign + "$" + n;
+        }
+
         /// <summary>Formato con separador de miles completo: 1.000 (ES) / 1,000 (EN).</summary>
         public static string FormatFull(double value, Language lang)
         {

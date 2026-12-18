@@ -2,6 +2,8 @@
     "name": "Lemons.Platform",
     "rootNamespace": "Lemons.Platform",
     "references": ["Lemons.Core"],
+    "overrideReferences": true,
+    "precompiledReferences": ["Newtonsoft.Json.dll"],
     "autoReferenced": true,
     "noEngineReferences": false
 }

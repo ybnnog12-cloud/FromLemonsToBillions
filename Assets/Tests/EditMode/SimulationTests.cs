@@ -21,7 +21,7 @@ namespace Lemons.Tests
         {
             var sim = TestData.NewSim();
             Assert.AreEqual(CommandResult.Ok, sim.Execute(new ManualSaleCommand { BusinessId = "lemonade", Quality = ManualQuality.Perfect }));
-            Assert.AreEqual(1.0 * 1.5, sim.State.Money, 1e-9);
+            Assert.AreEqual(1.0 * (1 + sim.Data.Economy.ManualQualityTips[(int)ManualQuality.Perfect]) - sim.Data.Business("lemonade").UnitCost, sim.State.Money, 1e-9);
         }
 
         [Test]
@@ -29,7 +29,7 @@ namespace Lemons.Tests
         {
             var sim = TestData.NewSim();
             sim.Execute(new ManualSaleCommand { BusinessId = "lemonade", Quality = ManualQuality.Skipped });
-            Assert.AreEqual(1.0, sim.State.Money, 1e-9);
+            Assert.AreEqual(1.0 - sim.Data.Business("lemonade").UnitCost, sim.State.Money, 1e-9);
         }
 
         [Test]
@@ -57,9 +57,11 @@ namespace Lemons.Tests
         {
             var sim = TestData.NewSim();
             sim.State.Money = 100;
+            double cost = sim.LevelCost(sim.Data.Business("lemonade"), sim.State.Businesses["lemonade"].Stations[0], 1);
+            Assert.AreEqual(sim.Data.Business("lemonade").Stations[0].LevelCostBase, cost, 1e-9);
             Assert.AreEqual(CommandResult.Ok, sim.Execute(new BuyLevelCommand { BusinessId = "lemonade", Station = 0 }));
             Assert.AreEqual(2, sim.State.Businesses["lemonade"].Stations[0].Level);
-            Assert.AreEqual(85, sim.State.Money, 1e-9);
+            Assert.AreEqual(100 - cost, sim.State.Money, 1e-9);
         }
 
         [Test]
@@ -106,7 +108,7 @@ namespace Lemons.Tests
             var sim = TestData.NewSim();
             Assert.AreEqual(CommandResult.InvalidTarget, sim.Execute(new ManualSaleCommand { BusinessId = "tacos" }));
             Assert.AreEqual(CommandResult.NotEnoughMoney, sim.Execute(new UnlockBusinessCommand { BusinessId = "tacos" }));
-            sim.State.Money = 250;
+            sim.State.Money = sim.Data.Business("tacos").UnlockCost + 50;
             Assert.AreEqual(CommandResult.Ok, sim.Execute(new UnlockBusinessCommand { BusinessId = "tacos" }));
             Assert.AreEqual(50, sim.State.Money, 1e-9);
             Assert.AreEqual(CommandResult.AlreadyDone, sim.Execute(new UnlockBusinessCommand { BusinessId = "tacos" }));

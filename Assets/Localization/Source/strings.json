@@ -1,0 +1,2779 @@
+{
+  "entries": [
+    {
+      "key": "prompt.make",
+      "en": "[{0}] Make lemonade",
+      "es": "[{0}] Hacer limonada"
+    },
+    {
+      "key": "prompt.talk",
+      "en": "[{0}] Talk to Old Paco",
+      "es": "[{0}] Hablar con Don Paco"
+    },
+    {
+      "key": "prompt.upgrade",
+      "en": "[{0}] Upgrade {1} to level {2} · {3}",
+      "es": "[{0}] Mejorar {1} a nivel {2} · {3}"
+    },
+    {
+      "key": "prompt.upgradeShort",
+      "en": "{1} · level {0}",
+      "es": "{1} · nivel {0}"
+    },
+    {
+      "key": "station.squeeze",
+      "en": "squeezer",
+      "es": "el exprimidor"
+    },
+    {
+      "key": "station.sweeten",
+      "en": "sugar jar",
+      "es": "el azucarero"
+    },
+    {
+      "key": "station.serve",
+      "en": "counter",
+      "es": "el mostrador"
+    },
+    {
+      "key": "mg.squeeze",
+      "en": "Hold {0} to squeeze. Let go before it overflows.",
+      "es": "Mantén {0} para exprimir. Suelta antes de que rebose."
+    },
+    {
+      "key": "mg.sweeten",
+      "en": "Turn {0} to stir until the green zone, then press {1}.",
+      "es": "Gira {0} para remover hasta la zona verde y pulsa {1}."
+    },
+    {
+      "key": "mg.serve",
+      "en": "Press {0} to hand it over.",
+      "es": "Pulsa {0} para servir."
+    },
+    {
+      "key": "mg.skip",
+      "en": "{0}: quick sale (no tip)",
+      "es": "{0}: venta rápida (sin propina)"
+    },
+    {
+      "key": "mg.leave",
+      "en": "{0}: step away from the counter",
+      "es": "{0}: salir del mostrador"
+    },
+    {
+      "key": "mg.juice",
+      "en": "Juice",
+      "es": "Zumo"
+    },
+    {
+      "key": "mg.sugar",
+      "en": "Sugar",
+      "es": "Azúcar"
+    },
+    {
+      "key": "mg.noCustomer",
+      "en": "Nobody's in line. Even lemonade needs a customer.",
+      "es": "No hay nadie en la cola. Hasta la limonada necesita clientes."
+    },
+    {
+      "key": "mg.closed",
+      "en": "Closed. Customers come back at 6:00.",
+      "es": "Cerrado. Los clientes vuelven a las 6:00."
+    },
+    {
+      "key": "quality.skipped",
+      "en": "Quick sale",
+      "es": "Venta rápida"
+    },
+    {
+      "key": "quality.good",
+      "en": "Good",
+      "es": "Bien"
+    },
+    {
+      "key": "quality.great",
+      "en": "Great!",
+      "es": "¡Genial!"
+    },
+    {
+      "key": "quality.perfect",
+      "en": "PERFECT!",
+      "es": "¡PERFECTO!"
+    },
+    {
+      "key": "quality.spilled",
+      "en": "Sticky hands. Still counts.",
+      "es": "Manos pegajosas. Cuenta igual."
+    },
+    {
+      "key": "paco.name",
+      "en": "Old Paco",
+      "es": "Don Paco"
+    },
+    {
+      "key": "paco.1",
+      "en": "Kid! This stand is yours now. I ran it for fifty years and never got rich.",
+      "es": "¡Chaval! El puesto es tuyo. Lo llevé cincuenta años y nunca me hice rico."
+    },
+    {
+      "key": "paco.2",
+      "en": "You won't either. But hey, the view is free.",
+      "es": "Seguro que tú tampoco. Pero oye, las vistas son gratis."
+    },
+    {
+      "key": "paco.3",
+      "en": "Go to the counter. Hold the button to squeeze, stir the sugar, serve. Easy.",
+      "es": "Ponte en el mostrador. Mantén pulsado para exprimir, remueve el azúcar y sirve. Fácil."
+    },
+    {
+      "key": "paco.afterSale",
+      "en": "See? One dollar. That's how I started. Also how I ended.",
+      "es": "¿Ves? Un dólar. Así empecé yo. Y así acabé."
+    },
+    {
+      "key": "paco.afterUpgrade",
+      "en": "Upgrading the squeezer. Fancy. I used my thumbs.",
+      "es": "Mejorando el exprimidor. Qué moderno. Yo usaba los pulgares."
+    },
+    {
+      "key": "paco.idle",
+      "en": "Don't mind me. I'm just watching my legacy outlive my savings.",
+      "es": "Tú a lo tuyo. Yo miro cómo mi legado dura más que mis ahorros."
+    },
+    {
+      "key": "obj.meetPaco",
+      "en": "Talk to Old Paco at the stand",
+      "es": "Habla con Don Paco en el puesto"
+    },
+    {
+      "key": "obj.firstLemonade",
+      "en": "Sell your first lemonade",
+      "es": "Vende tu primera limonada"
+    },
+    {
+      "key": "obj.firstUpgrade",
+      "en": "Upgrade a part of the stand",
+      "es": "Mejora una parte del puesto"
+    },
+    {
+      "key": "obj.save",
+      "en": "Save {0} for the food truck",
+      "es": "Ahorra {0} para el food truck"
+    },
+    {
+      "key": "hint.upgrade",
+      "en": "Look at the squeezer, sugar jar or counter and press {0} to upgrade it. Faster stand, more lemonade.",
+      "es": "Mira el exprimidor, el azucarero o el mostrador y pulsa {0} para mejorarlo. Más rápido, más limonada."
+    },
+    {
+      "key": "hint.bossTouch",
+      "en": "Selling by hand gives you the Boss's Touch: +50% income for a while.",
+      "es": "Vender a mano te da el Toque del Jefe: +50 % de ingresos durante un rato."
+    },
+    {
+      "key": "hint.save",
+      "en": "Keep selling. A food truck is waiting for someone with ambition. Or savings.",
+      "es": "Sigue vendiendo. Un food truck espera a alguien con ambición. O con ahorros."
+    },
+    {
+      "key": "hud.perSecond",
+      "en": "{0}/s",
+      "es": "{0}/s"
+    },
+    {
+      "key": "hud.netWorth",
+      "en": "Net worth {0}",
+      "es": "Patrimonio {0}"
+    },
+    {
+      "key": "hud.day",
+      "en": "Day {0} · {1}",
+      "es": "Día {0} · {1}"
+    },
+    {
+      "key": "hud.reputation",
+      "en": "Reputation",
+      "es": "Reputación"
+    },
+    {
+      "key": "hud.bossTouch",
+      "en": "Boss's Touch {0}",
+      "es": "Toque del Jefe {0}"
+    },
+    {
+      "key": "weather.sunny",
+      "en": "Sunny",
+      "es": "Soleado"
+    },
+    {
+      "key": "weather.cloudy",
+      "en": "Cloudy",
+      "es": "Nublado"
+    },
+    {
+      "key": "weather.heatwave",
+      "en": "Heatwave",
+      "es": "Ola de calor"
+    },
+    {
+      "key": "weather.rain",
+      "en": "Rain",
+      "es": "Lluvia"
+    },
+    {
+      "key": "notif.levelUp",
+      "en": "{0} is now level {1}",
+      "es": "{0}: ahora nivel {1}"
+    },
+    {
+      "key": "notif.notEnough",
+      "en": "You're {0} short. Capitalism is patient. Sort of.",
+      "es": "Te faltan {0}. El capitalismo es paciente. Más o menos."
+    },
+    {
+      "key": "notif.closed",
+      "en": "The stand closes at 22:00. Even entrepreneurs sleep. Allegedly.",
+      "es": "El puesto cierra a las 22:00. Hasta los emprendedores duermen. Dicen."
+    },
+    {
+      "key": "notif.goal",
+      "en": "Goal reached! The food truck arrives in a future update.",
+      "es": "¡Objetivo cumplido! El food truck llega en una próxima actualización."
+    },
+    {
+      "key": "pause.title",
+      "en": "Paused",
+      "es": "Pausa"
+    },
+    {
+      "key": "pause.resume",
+      "en": "Resume",
+      "es": "Continuar"
+    },
+    {
+      "key": "pause.quit",
+      "en": "Quit game",
+      "es": "Salir del juego"
+    },
+    {
+      "key": "pause.comfort",
+      "en": "Comfort and controls",
+      "es": "Confort y controles"
+    },
+    {
+      "key": "settings.fov",
+      "en": "Field of view",
+      "es": "Campo de visión"
+    },
+    {
+      "key": "settings.headBob",
+      "en": "Head bob",
+      "es": "Balanceo de cabeza"
+    },
+    {
+      "key": "settings.mouseSensitivity",
+      "en": "Mouse sensitivity",
+      "es": "Sensibilidad del ratón"
+    },
+    {
+      "key": "settings.padSensitivity",
+      "en": "Controller sensitivity",
+      "es": "Sensibilidad del mando"
+    },
+    {
+      "key": "settings.invertY",
+      "en": "Invert Y axis",
+      "es": "Invertir eje vertical"
+    },
+    {
+      "key": "settings.crosshairSize",
+      "en": "Crosshair size",
+      "es": "Tamaño del punto de mira"
+    },
+    {
+      "key": "settings.crosshairShape",
+      "en": "Crosshair shape",
+      "es": "Forma del punto de mira"
+    },
+    {
+      "key": "settings.motionBlur",
+      "en": "Motion blur",
+      "es": "Desenfoque de movimiento"
+    },
+    {
+      "key": "settings.reduceFlashes",
+      "en": "Reduce flashes",
+      "es": "Reducir destellos"
+    },
+    {
+      "key": "settings.language",
+      "en": "Language",
+      "es": "Idioma"
+    },
+    {
+      "key": "crosshair.dot",
+      "en": "Dot",
+      "es": "Punto"
+    },
+    {
+      "key": "crosshair.cross",
+      "en": "Cross",
+      "es": "Cruz"
+    },
+    {
+      "key": "crosshair.circle",
+      "en": "Circle",
+      "es": "Círculo"
+    },
+    {
+      "key": "crosshair.none",
+      "en": "None",
+      "es": "Ninguno"
+    },
+    {
+      "key": "lang.en",
+      "en": "English",
+      "es": "English"
+    },
+    {
+      "key": "lang.es",
+      "en": "Español",
+      "es": "Español"
+    },
+    {
+      "key": "key.mouseLeft",
+      "en": "Left click",
+      "es": "Clic izquierdo"
+    },
+    {
+      "key": "key.mouseRight",
+      "en": "Right click",
+      "es": "Clic derecho"
+    },
+    {
+      "key": "key.wheel",
+      "en": "the mouse wheel",
+      "es": "la rueda del ratón"
+    },
+    {
+      "key": "key.stick",
+      "en": "the right stick",
+      "es": "el stick derecho"
+    },
+    {
+      "key": "panel.title",
+      "en": "Management",
+      "es": "Gestión"
+    },
+    {
+      "key": "panel.tab.business",
+      "en": "Businesses",
+      "es": "Negocios"
+    },
+    {
+      "key": "panel.tab.staff",
+      "en": "Staff",
+      "es": "Empleados"
+    },
+    {
+      "key": "panel.close",
+      "en": "Close [{0}]",
+      "es": "Cerrar [{0}]"
+    },
+    {
+      "key": "biz.lemonade",
+      "en": "Lemonade stand",
+      "es": "Puesto de limonada"
+    },
+    {
+      "key": "biz.tacos",
+      "en": "Taco truck",
+      "es": "Food truck de tacos"
+    },
+    {
+      "key": "biz.carwash",
+      "en": "Car wash",
+      "es": "Lavado de coches"
+    },
+    {
+      "key": "biz.cafe",
+      "en": "Specialty café",
+      "es": "Cafetería de especialidad"
+    },
+    {
+      "key": "biz.gym",
+      "en": "Gym",
+      "es": "Gimnasio"
+    },
+    {
+      "key": "biz.hotel",
+      "en": "Boutique hotel",
+      "es": "Hotel boutique"
+    },
+    {
+      "key": "biz.factory",
+      "en": "Soda factory",
+      "es": "Fábrica de refrescos"
+    },
+    {
+      "key": "biz.delivery",
+      "en": "Delivery app",
+      "es": "App de reparto"
+    },
+    {
+      "key": "biz.ai_startup",
+      "en": "Synergy.ai",
+      "es": "Synergy.ai"
+    },
+    {
+      "key": "biz.space",
+      "en": "Lemon Orbital",
+      "es": "Lemon Orbital"
+    },
+    {
+      "key": "biz.status.ok",
+      "en": "Running",
+      "es": "Funcionando"
+    },
+    {
+      "key": "biz.status.idle",
+      "en": "No staff: only you",
+      "es": "Sin plantilla: solo tú"
+    },
+    {
+      "key": "biz.status.losing",
+      "en": "Losing money",
+      "es": "Pierde dinero"
+    },
+    {
+      "key": "biz.status.warning",
+      "en": "Strike warning",
+      "es": "Aviso de huelga"
+    },
+    {
+      "key": "biz.status.strike",
+      "en": "On strike",
+      "es": "En huelga"
+    },
+    {
+      "key": "biz.status.closed",
+      "en": "Closed for the night",
+      "es": "Cerrado por la noche"
+    },
+    {
+      "key": "biz.sales",
+      "en": "Sales",
+      "es": "Ventas"
+    },
+    {
+      "key": "biz.demand",
+      "en": "Customers",
+      "es": "Clientes"
+    },
+    {
+      "key": "biz.capacity",
+      "en": "Capacity",
+      "es": "Capacidad"
+    },
+    {
+      "key": "biz.profit",
+      "en": "Profit",
+      "es": "Beneficio"
+    },
+    {
+      "key": "biz.perSecond",
+      "en": "{0}/s",
+      "es": "{0}/s"
+    },
+    {
+      "key": "tip.sales",
+      "en": "What you actually sell: the lower of customers and capacity.",
+      "es": "Lo que vendes de verdad: lo menor entre clientes y capacidad."
+    },
+    {
+      "key": "tip.demand",
+      "en": "Customers who want to buy right now: time of day, weather, reputation, price and your staff's quirks.",
+      "es": "Clientes que quieren comprar ahora: hora, clima, reputación, precio y las manías de tu plantilla."
+    },
+    {
+      "key": "tip.capacity",
+      "en": "What your slowest station can handle. That station is the bottleneck.",
+      "es": "Lo que da de sí tu estación más lenta. Esa estación es el cuello de botella."
+    },
+    {
+      "key": "tip.profit",
+      "en": "Income minus wages, manager, perks and machine upkeep.",
+      "es": "Ingresos menos sueldos, gerente, ventajas y mantenimiento de máquinas."
+    },
+    {
+      "key": "biz.buyAmount",
+      "en": "Buy",
+      "es": "Comprar"
+    },
+    {
+      "key": "buy.max",
+      "en": "Max",
+      "es": "Máx"
+    },
+    {
+      "key": "st.level",
+      "en": "Lv. {0}",
+      "es": "Nv. {0}"
+    },
+    {
+      "key": "st.speed",
+      "en": "{0} per second",
+      "es": "{0} por segundo"
+    },
+    {
+      "key": "st.workers",
+      "en": "Staff: {0}",
+      "es": "Personal: {0}"
+    },
+    {
+      "key": "st.covered",
+      "en": "Covered by colleagues",
+      "es": "La cubren los compañeros"
+    },
+    {
+      "key": "st.machineBuy",
+      "en": "Buy machine · {0}",
+      "es": "Comprar máquina · {0}"
+    },
+    {
+      "key": "st.machineHas",
+      "en": "Machine installed",
+      "es": "Máquina instalada"
+    },
+    {
+      "key": "tip.machine",
+      "en": "×{0} speed. Works on its own if nobody is at this station. Upkeep {1} per day.",
+      "es": "×{0} de velocidad. Trabaja sola si no hay nadie en esta estación. Mantenimiento {1} al día."
+    },
+    {
+      "key": "st.bottleneck",
+      "en": "Bottleneck",
+      "es": "Cuello de botella"
+    },
+    {
+      "key": "tip.bottleneck",
+      "en": "This station limits the whole business. Upgrade it, staff it or give it a machine.",
+      "es": "Esta estación frena todo el negocio. Mejórala, ponle gente o dale una máquina."
+    },
+    {
+      "key": "st.levelBuy",
+      "en": "+{0} levels · {1}",
+      "es": "+{0} niveles · {1}"
+    },
+    {
+      "key": "st.levelBuyOne",
+      "en": "+1 level · {0}",
+      "es": "+1 nivel · {0}"
+    },
+    {
+      "key": "biz.price",
+      "en": "Price",
+      "es": "Precio"
+    },
+    {
+      "key": "biz.priceReadout",
+      "en": "×{0} · {1} per glass",
+      "es": "×{0} · {1} por vaso"
+    },
+    {
+      "key": "tip.price",
+      "en": "Higher price: more per glass, fewer customers. There's a sweet spot somewhere.",
+      "es": "Más caro: más por vaso, menos clientes. Hay un punto dulce en algún sitio."
+    },
+    {
+      "key": "biz.manager",
+      "en": "Manager",
+      "es": "Gerente"
+    },
+    {
+      "key": "biz.managerNone",
+      "en": "No manager. Promote someone from the Staff tab ({0}).",
+      "es": "Sin gerente. Asciende a alguien desde Empleados ({0})."
+    },
+    {
+      "key": "biz.managerHas",
+      "en": "{0}, {1}. Fills empty stations and heads off strikes.",
+      "es": "{0}, {1}. Cubre huecos y frena las huelgas."
+    },
+    {
+      "key": "manager.lemonade",
+      "en": "Chief Juice Officer",
+      "es": "Director de Zumo"
+    },
+    {
+      "key": "staff.policies",
+      "en": "Policies",
+      "es": "Políticas"
+    },
+    {
+      "key": "staff.wage",
+      "en": "Wages",
+      "es": "Sueldos"
+    },
+    {
+      "key": "staff.wageReadout",
+      "en": "{0}% of market",
+      "es": "{0} % del mercado"
+    },
+    {
+      "key": "tip.wage",
+      "en": "The biggest factor in morale. Every 10% above market is +10 morale.",
+      "es": "Lo que más pesa en la moral. Cada 10 % por encima del mercado son +10 de moral."
+    },
+    {
+      "key": "staff.overtime",
+      "en": "Overtime",
+      "es": "Horas extra"
+    },
+    {
+      "key": "tip.overtime",
+      "en": "+{0}% capacity, −{1} morale. Nobody likes it. Not even you.",
+      "es": "+{0} % de capacidad, −{1} de moral. No le gusta a nadie. Ni a ti."
+    },
+    {
+      "key": "staff.culture",
+      "en": "Company culture",
+      "es": "Cultura de empresa"
+    },
+    {
+      "key": "tip.culture",
+      "en": "Ping-pong table and fruit on Mondays: +{0} morale, {1} per person per day.",
+      "es": "Mesa de pimpón y fruta los lunes: +{0} de moral, {1} por persona y día."
+    },
+    {
+      "key": "staff.team",
+      "en": "Your team ({0})",
+      "es": "Tu plantilla ({0})"
+    },
+    {
+      "key": "staff.empty",
+      "en": "Nobody works here yet. Hire someone below.",
+      "es": "Aquí no trabaja nadie todavía. Contrata abajo."
+    },
+    {
+      "key": "staff.morale",
+      "en": "Morale",
+      "es": "Moral"
+    },
+    {
+      "key": "staff.speed",
+      "en": "Speed",
+      "es": "Velocidad"
+    },
+    {
+      "key": "staff.kindness",
+      "en": "Kindness",
+      "es": "Simpatía"
+    },
+    {
+      "key": "staff.honesty",
+      "en": "Honesty",
+      "es": "Honradez"
+    },
+    {
+      "key": "tip.speed",
+      "en": "How fast they work. Morale multiplies it.",
+      "es": "Lo rápido que trabaja. La moral lo multiplica."
+    },
+    {
+      "key": "tip.kindness",
+      "en": "Kind people get tips.",
+      "es": "La gente simpática saca propinas."
+    },
+    {
+      "key": "tip.honesty",
+      "en": "Low honesty means the till is sometimes a bit... lighter.",
+      "es": "Poca honradez significa que la caja a veces pesa... menos."
+    },
+    {
+      "key": "tip.morale",
+      "en": "Below 20 for a whole day: strike warning. Another day like that: strike.",
+      "es": "Por debajo de 20 un día entero: aviso de huelga. Otro día igual: huelga."
+    },
+    {
+      "key": "staff.salary",
+      "en": "{0}/day",
+      "es": "{0}/día"
+    },
+    {
+      "key": "staff.fire",
+      "en": "Fire",
+      "es": "Despedir"
+    },
+    {
+      "key": "staff.promote",
+      "en": "Make manager · {0}",
+      "es": "Ascender a gerente · {0}"
+    },
+    {
+      "key": "staff.station",
+      "en": "Station",
+      "es": "Estación"
+    },
+    {
+      "key": "staff.candidates",
+      "en": "Candidates",
+      "es": "Candidatos"
+    },
+    {
+      "key": "staff.hire",
+      "en": "Hire",
+      "es": "Contratar"
+    },
+    {
+      "key": "staff.headhunter",
+      "en": "Headhunter: new profiles · {0}",
+      "es": "Headhunter: perfiles nuevos · {0}"
+    },
+    {
+      "key": "staff.renew",
+      "en": "New profiles every morning.",
+      "es": "Perfiles nuevos cada mañana."
+    },
+    {
+      "key": "staff.noCandidates",
+      "en": "No candidates left today.",
+      "es": "Hoy no quedan candidatos."
+    },
+    {
+      "key": "staff.asks",
+      "en": "Asks {0}/day",
+      "es": "Pide {0}/día"
+    },
+    {
+      "key": "strike.warning",
+      "en": "Morale is on the floor. If it stays like this tomorrow, they'll strike.",
+      "es": "La moral está por los suelos. Si mañana sigue así, habrá huelga."
+    },
+    {
+      "key": "strike.on",
+      "en": "Strike! The business has stopped.",
+      "es": "¡Huelga! El negocio está parado."
+    },
+    {
+      "key": "strike.raise",
+      "en": "Raise wages (+{0}%)",
+      "es": "Subir sueldos (+{0} %)"
+    },
+    {
+      "key": "strike.pizza",
+      "en": "Pizza party · {0}",
+      "es": "Fiesta de pizza · {0}"
+    },
+    {
+      "key": "strike.replace",
+      "en": "Replace them with machines · {0}",
+      "es": "Sustituirlos por máquinas · {0}"
+    },
+    {
+      "key": "strike.wait",
+      "en": "Or wait: you lose income while they calm down.",
+      "es": "O esperar: pierdes ingresos mientras se calman."
+    },
+    {
+      "key": "strike.slogan.0",
+      "en": "FAIR LEMONS NOW",
+      "es": "LIMONES JUSTOS YA"
+    },
+    {
+      "key": "strike.slogan.1",
+      "en": "WE ARE NOT SQUEEZABLE",
+      "es": "NO SOMOS EXPRIMIBLES"
+    },
+    {
+      "key": "strike.slogan.2",
+      "en": "SUGAR FOR THE WORKERS",
+      "es": "AZÚCAR PARA EL PUEBLO"
+    },
+    {
+      "key": "strike.slogan.3",
+      "en": "PIZZA IS NOT A SALARY",
+      "es": "LA PIZZA NO ES UN SUELDO"
+    },
+    {
+      "key": "strike.slogan.4",
+      "en": "ZEST IN PEACE",
+      "es": "ZUMO DIGNO"
+    },
+    {
+      "key": "strike.slogan.5",
+      "en": "LESS PULP, MORE PAY",
+      "es": "MENOS PULPA, MÁS PASTA"
+    },
+    {
+      "key": "prompt.spokesperson",
+      "en": "[{0}] Talk to the spokesperson",
+      "es": "[{0}] Hablar con el portavoz"
+    },
+    {
+      "key": "spokesperson.line",
+      "en": "We want better pay. Or pizza. Mostly better pay.",
+      "es": "Queremos mejores sueldos. O pizza. Sobre todo sueldos."
+    },
+    {
+      "key": "notif.strikeWarning",
+      "en": "{0}: strike warning",
+      "es": "{0}: aviso de huelga"
+    },
+    {
+      "key": "notif.strikeStarted",
+      "en": "Strike at {0}!",
+      "es": "¡Huelga en {0}!"
+    },
+    {
+      "key": "notif.strikeEnded",
+      "en": "The strike at {0} is over",
+      "es": "Se acabó la huelga en {0}"
+    },
+    {
+      "key": "notif.pizzaFailed",
+      "en": "The pizza convinced nobody. It was pineapple.",
+      "es": "La pizza no ha convencido a nadie. Era de piña."
+    },
+    {
+      "key": "notif.replaced",
+      "en": "Headline: \"Local boss replaces staff with machines\"",
+      "es": "Titular: \"Empresario local sustituye a su plantilla por máquinas\""
+    },
+    {
+      "key": "notif.managerRaised",
+      "en": "Your manager raised wages to avoid a strike",
+      "es": "Tu gerente ha subido los sueldos para evitar una huelga"
+    },
+    {
+      "key": "notif.hired",
+      "en": "{0} starts working",
+      "es": "{0} empieza a trabajar"
+    },
+    {
+      "key": "notif.managerHired",
+      "en": "Your manager hired {0}",
+      "es": "Tu gerente ha contratado a {0}"
+    },
+    {
+      "key": "notif.promoted",
+      "en": "{0} is the new manager",
+      "es": "{0} es el nuevo gerente"
+    },
+    {
+      "key": "notif.fired",
+      "en": "Fired. They took a pen.",
+      "es": "Despedido. Se ha llevado un boli."
+    },
+    {
+      "key": "notif.losing",
+      "en": "{0} is losing money: check wages and prices",
+      "es": "{0} pierde dinero: revisa sueldos y precios"
+    },
+    {
+      "key": "notif.cousin",
+      "en": "Your cousin is at the stand asking for a job",
+      "es": "Tu primo está en el puesto pidiendo trabajo"
+    },
+    {
+      "key": "notif.machine",
+      "en": "Machine installed",
+      "es": "Máquina instalada"
+    },
+    {
+      "key": "notif.headhunter",
+      "en": "The headhunter brought new profiles",
+      "es": "El headhunter ha traído perfiles nuevos"
+    },
+    {
+      "key": "cousin.name",
+      "en": "Your cousin Nico",
+      "es": "Tu primo Nico"
+    },
+    {
+      "key": "cousin.1",
+      "en": "Cuz! Mom says you have a business now. Can I work for you?",
+      "es": "¡Primo! Dice mi madre que ahora tienes un negocio. ¿Me das trabajo?"
+    },
+    {
+      "key": "cousin.2",
+      "en": "I'm twelve, I work cheap and I'm family. What could go wrong?",
+      "es": "Tengo doce años, cobro poco y soy de la familia. ¿Qué podría salir mal?"
+    },
+    {
+      "key": "cousin.hired",
+      "en": "Thanks, boss! I mean... cuz!",
+      "es": "¡Gracias, jefe! Digo... ¡primo!"
+    },
+    {
+      "key": "prompt.cousin",
+      "en": "[{0}] Hire your cousin",
+      "es": "[{0}] Contratar a tu primo"
+    },
+    {
+      "key": "prompt.cousinTalk",
+      "en": "[{0}] Talk to your cousin",
+      "es": "[{0}] Hablar con tu primo"
+    },
+    {
+      "key": "obj.firstHire",
+      "en": "Hire your cousin",
+      "es": "Contrata a tu primo"
+    },
+    {
+      "key": "hint.firstHire",
+      "en": "Your cousin wants a job. Staff keep selling even when you're not at the counter.",
+      "es": "Tu primo quiere trabajo. La plantilla sigue vendiendo aunque tú no estés en el mostrador."
+    },
+    {
+      "key": "hint.panel",
+      "en": "Press {0} to open management: staff, upgrades, machines and price.",
+      "es": "Pulsa {0} para abrir la gestión: plantilla, mejoras, máquinas y precio."
+    },
+    {
+      "key": "paco.afterHire",
+      "en": "Staff? At your age? I took forty years to hire my dog.",
+      "es": "¿Empleados? ¿A tu edad? Yo tardé cuarenta años en contratar a mi perro."
+    },
+    {
+      "key": "key.panel",
+      "en": "Tab",
+      "es": "Tab"
+    },
+    {
+      "key": "interview.0",
+      "en": "I'm a people person. Mostly people who buy things.",
+      "es": "Soy muy de gente. Sobre todo de gente que compra."
+    },
+    {
+      "key": "interview.1",
+      "en": "My biggest weakness? I work too hard. And lie in interviews.",
+      "es": "¿Mi mayor defecto? Trabajo demasiado. Y miento en las entrevistas."
+    },
+    {
+      "key": "interview.2",
+      "en": "I've squeezed lemons professionally. Well, at home. A lot.",
+      "es": "He exprimido limones profesionalmente. Bueno, en casa. Mucho."
+    },
+    {
+      "key": "interview.3",
+      "en": "Where do I see myself in five years? In your chair.",
+      "es": "¿Dónde me veo en cinco años? En tu silla."
+    },
+    {
+      "key": "interview.4",
+      "en": "I can start right now. Or after lunch.",
+      "es": "Puedo empezar ahora mismo. O después de comer."
+    },
+    {
+      "key": "interview.5",
+      "en": "My last job was in crypto. Don't ask.",
+      "es": "Mi último trabajo fue en cripto. No preguntes."
+    },
+    {
+      "key": "interview.6",
+      "en": "I bring good vibes and my own spoon.",
+      "es": "Traigo buen rollo y mi propia cuchara."
+    },
+    {
+      "key": "interview.7",
+      "en": "I read a book about leadership. The cover.",
+      "es": "Leí un libro de liderazgo. La portada."
+    },
+    {
+      "key": "interview.8",
+      "en": "I'm punctual, honest and humble. The best at humble.",
+      "es": "Soy puntual, honrado y humilde. El más humilde."
+    },
+    {
+      "key": "interview.9",
+      "en": "I just want to be part of something. Ideally paid.",
+      "es": "Solo quiero formar parte de algo. A ser posible, pagado."
+    },
+    {
+      "key": "trait.influencer",
+      "en": "Influencer",
+      "es": "Influencer"
+    },
+    {
+      "key": "trait.influencer.desc",
+      "en": "+15% customers, −20% speed. Busy filming stories.",
+      "es": "+15 % clientes, −20 % velocidad. Está grabando stories."
+    },
+    {
+      "key": "trait.eternal_intern",
+      "en": "Eternal intern",
+      "es": "Becario eterno"
+    },
+    {
+      "key": "trait.eternal_intern.desc",
+      "en": "Works for free. Morale can't go above 40.",
+      "es": "Trabaja gratis. Su moral no pasa de 40."
+    },
+    {
+      "key": "trait.mayors_nephew",
+      "en": "Mayor's nephew",
+      "es": "Sobrino del alcalde"
+    },
+    {
+      "key": "trait.mayors_nephew.desc",
+      "en": "Slow, but inspectors suddenly have other plans.",
+      "es": "Lento, pero a los inspectores de repente les surgen otros planes."
+    },
+    {
+      "key": "trait.motivational_coach",
+      "en": "Motivational coach",
+      "es": "Coach motivacional"
+    },
+    {
+      "key": "trait.motivational_coach.desc",
+      "en": "+10 morale for everyone else. Nobody can stand the voice.",
+      "es": "+10 de moral al resto. Nadie soporta su voz."
+    },
+    {
+      "key": "trait.reformed_shark",
+      "en": "Reformed shark",
+      "es": "Ex-tiburón arrepentido"
+    },
+    {
+      "key": "trait.reformed_shark.desc",
+      "en": "+1 reputation every day. Still eyes the competition.",
+      "es": "+1 de reputación cada día. Aún mira mal a la competencia."
+    },
+    {
+      "key": "trait.excel_ninja",
+      "en": "Excel ninja",
+      "es": "Ninja del Excel"
+    },
+    {
+      "key": "trait.excel_ninja.desc",
+      "en": "−10% on every wage in the business. Nobody knows how.",
+      "es": "−10 % en todos los sueldos del negocio. Nadie sabe cómo."
+    },
+    {
+      "key": "trait.gym_bro",
+      "en": "Gym bro",
+      "es": "Fan del gimnasio"
+    },
+    {
+      "key": "trait.gym_bro.desc",
+      "en": "+15% speed. Talks about protein. −3 morale to the team.",
+      "es": "+15 % velocidad. Habla de proteínas. −3 de moral al equipo."
+    },
+    {
+      "key": "trait.philosopher",
+      "en": "Philosopher",
+      "es": "Filósofo"
+    },
+    {
+      "key": "trait.philosopher.desc",
+      "en": "−10% speed, +5 team morale. Asks if lemonade truly exists.",
+      "es": "−10 % velocidad, +5 de moral al equipo. Pregunta si la limonada existe de verdad."
+    },
+    {
+      "key": "trait.complainer",
+      "en": "Professional complainer",
+      "es": "Quejica profesional"
+    },
+    {
+      "key": "trait.complainer.desc",
+      "en": "+10% speed, −8 team morale. Complains faster than anyone.",
+      "es": "+10 % velocidad, −8 de moral al equipo. Se queja más rápido que nadie."
+    },
+    {
+      "key": "trait.perfectionist",
+      "en": "Perfectionist",
+      "es": "Perfeccionista"
+    },
+    {
+      "key": "trait.perfectionist.desc",
+      "en": "−15% speed, +8% customers. Every glass is a work of art.",
+      "es": "−15 % velocidad, +8 % clientes. Cada vaso es una obra de arte."
+    },
+    {
+      "key": "trait.chatterbox",
+      "en": "Chatterbox",
+      "es": "Charlatán"
+    },
+    {
+      "key": "trait.chatterbox.desc",
+      "en": "+5% customers, −10% speed. Knows everyone's life story.",
+      "es": "+5 % clientes, −10 % velocidad. Se sabe la vida de todo el mundo."
+    },
+    {
+      "key": "trait.sleepy",
+      "en": "Always sleepy",
+      "es": "Dormilón"
+    },
+    {
+      "key": "trait.sleepy.desc",
+      "en": "−15% speed, −10% wage. Naps are non-negotiable.",
+      "es": "−15 % velocidad, −10 % sueldo. La siesta no se negocia."
+    },
+    {
+      "key": "trait.overqualified",
+      "en": "Overqualified",
+      "es": "Sobrecualificado"
+    },
+    {
+      "key": "trait.overqualified.desc",
+      "en": "+20% speed, +30% wage. Has two PhDs and a lemon.",
+      "es": "+20 % velocidad, +30 % sueldo. Tiene dos doctorados y un limón."
+    },
+    {
+      "key": "trait.crypto_fan",
+      "en": "Crypto fan",
+      "es": "Fan de las cripto"
+    },
+    {
+      "key": "trait.crypto_fan.desc",
+      "en": "+5% speed, one less honesty point. The till goes to the moon.",
+      "es": "+5 % velocidad, un punto menos de honradez. La caja se va a la luna."
+    },
+    {
+      "key": "trait.karaoke_star",
+      "en": "Karaoke star",
+      "es": "Estrella del karaoke"
+    },
+    {
+      "key": "trait.karaoke_star.desc",
+      "en": "+6 team morale, +3% customers. Sings the menu.",
+      "es": "+6 de moral al equipo, +3 % clientes. Canta la carta."
+    },
+    {
+      "key": "trait.minimalist",
+      "en": "Minimalist",
+      "es": "Minimalista"
+    },
+    {
+      "key": "trait.minimalist.desc",
+      "en": "−15% wage. Owns one shirt. This one.",
+      "es": "−15 % sueldo. Tiene una camiseta. Esta."
+    },
+    {
+      "key": "trait.multitasker",
+      "en": "Multitasker",
+      "es": "Multitarea"
+    },
+    {
+      "key": "trait.multitasker.desc",
+      "en": "+20% speed. Morale can't go above 80: too many tabs open.",
+      "es": "+20 % velocidad. Su moral no pasa de 80: demasiadas pestañas abiertas."
+    },
+    {
+      "key": "trait.plant_parent",
+      "en": "Plant parent",
+      "es": "Madre de plantas"
+    },
+    {
+      "key": "trait.plant_parent.desc",
+      "en": "+4 team morale. Brought a fern. The fern is thriving.",
+      "es": "+4 de moral al equipo. Ha traído un helecho. Al helecho le va genial."
+    },
+    {
+      "key": "trait.amateur_dj",
+      "en": "Amateur DJ",
+      "es": "DJ aficionado"
+    },
+    {
+      "key": "trait.amateur_dj.desc",
+      "en": "+8% customers, −5% speed. Every shift is a set.",
+      "es": "+8 % clientes, −5 % velocidad. Cada turno es una sesión."
+    },
+    {
+      "key": "trait.always_punctual",
+      "en": "Always punctual",
+      "es": "Puntualísimo"
+    },
+    {
+      "key": "trait.always_punctual.desc",
+      "en": "+5% speed. Arrives before the sun.",
+      "es": "+5 % velocidad. Llega antes que el sol."
+    },
+    {
+      "key": "trait.everyones_grandma",
+      "en": "Everyone's grandma",
+      "es": "La abuela de todos"
+    },
+    {
+      "key": "trait.everyones_grandma.desc",
+      "en": "+10% customers, −20% speed, +3 team morale. Feeds everyone.",
+      "es": "+10 % clientes, −20 % velocidad, +3 de moral al equipo. Da de comer a todos."
+    },
+    {
+      "key": "trait.hustler",
+      "en": "Hustler",
+      "es": "Buscavidas"
+    },
+    {
+      "key": "trait.hustler.desc",
+      "en": "+10% speed, slowly costs you reputation. Sells lemonade to lemon trees.",
+      "es": "+10 % velocidad, te cuesta reputación poco a poco. Vende limonada a los limoneros."
+    },
+    {
+      "key": "trait.union_delegate",
+      "en": "Union delegate",
+      "es": "Delegado sindical"
+    },
+    {
+      "key": "trait.union_delegate.desc",
+      "en": "+5 team morale, +10% wage. Has read the contract. All of it.",
+      "es": "+5 de moral al equipo, +10 % sueldo. Se ha leído el contrato. Entero."
+    },
+    {
+      "key": "trait.former_banker",
+      "en": "Former banker",
+      "es": "Exbanquero"
+    },
+    {
+      "key": "trait.former_banker.desc",
+      "en": "−5% wages for everyone, slowly costs reputation. Calls customers \"assets\".",
+      "es": "−5 % en todos los sueldos, te cuesta reputación poco a poco. Llama \"activos\" a los clientes."
+    },
+    {
+      "key": "trait.conspiracy_buff",
+      "en": "Conspiracy buff",
+      "es": "Conspiranoico"
+    },
+    {
+      "key": "trait.conspiracy_buff.desc",
+      "en": "One more honesty point, −5% speed. Thinks lemons are watching.",
+      "es": "Un punto más de honradez, −5 % velocidad. Cree que los limones le vigilan."
+    },
+    {
+      "key": "trait.family",
+      "en": "Family",
+      "es": "Familia"
+    },
+    {
+      "key": "trait.family.desc",
+      "en": "Half price and very loyal. Mostly to snacks.",
+      "es": "Cobra la mitad y es muy leal. Sobre todo a la merienda."
+    },
+    {
+      "key": "stationName.squeeze",
+      "en": "Squeezer",
+      "es": "Exprimidor"
+    },
+    {
+      "key": "stationName.sweeten",
+      "en": "Sugar",
+      "es": "Azucarero"
+    },
+    {
+      "key": "stationName.serve",
+      "en": "Counter",
+      "es": "Mostrador"
+    },
+    {
+      "key": "staff.manager",
+      "en": "Manager",
+      "es": "Gerente"
+    },
+    {
+      "key": "notif.cantAfford",
+      "en": "Not enough money for that. Yet.",
+      "es": "No te llega el dinero. Todavía."
+    },
+    {
+      "key": "weather.after_rain",
+      "en": "After the rain",
+      "es": "Después de la lluvia"
+    },
+    {
+      "key": "key.dpadUp",
+      "en": "D-pad up",
+      "es": "Cruceta arriba"
+    },
+    {
+      "key": "manager.tacos",
+      "en": "Tattooed chef with a podcast",
+      "es": "Chef con tatuajes y pódcast"
+    },
+    {
+      "key": "manager.carwash",
+      "en": "Former Olympic swimmer",
+      "es": "Exnadador olímpico"
+    },
+    {
+      "key": "manager.cafe",
+      "en": "Barista who judges your order",
+      "es": "Barista que juzga tu pedido"
+    },
+    {
+      "key": "manager.gym",
+      "en": "Shark-mindset coach",
+      "es": "Coach de mentalidad de tiburón"
+    },
+    {
+      "key": "manager.hotel",
+      "en": "Concierge who knows everything",
+      "es": "Conserje que lo sabe todo"
+    },
+    {
+      "key": "stationName.tortilla",
+      "en": "Tortillas",
+      "es": "Tortillas"
+    },
+    {
+      "key": "station.tortilla",
+      "en": "tortilla press",
+      "es": "la prensa de tortillas"
+    },
+    {
+      "key": "stationName.fill",
+      "en": "Fillings",
+      "es": "Relleno"
+    },
+    {
+      "key": "station.fill",
+      "en": "filling station",
+      "es": "el relleno"
+    },
+    {
+      "key": "stationName.soap",
+      "en": "Soap",
+      "es": "Jabón"
+    },
+    {
+      "key": "station.soap",
+      "en": "soap bay",
+      "es": "el enjabonado"
+    },
+    {
+      "key": "stationName.rinse",
+      "en": "Rinse",
+      "es": "Aclarado"
+    },
+    {
+      "key": "station.rinse",
+      "en": "rinse hose",
+      "es": "el aclarado"
+    },
+    {
+      "key": "stationName.dry",
+      "en": "Drying",
+      "es": "Secado"
+    },
+    {
+      "key": "station.dry",
+      "en": "dryers",
+      "es": "el secado"
+    },
+    {
+      "key": "stationName.grind",
+      "en": "Grinder",
+      "es": "Molinillo"
+    },
+    {
+      "key": "station.grind",
+      "en": "grinder",
+      "es": "el molinillo"
+    },
+    {
+      "key": "stationName.brew",
+      "en": "Espresso",
+      "es": "Cafetera"
+    },
+    {
+      "key": "station.brew",
+      "en": "espresso machine",
+      "es": "la cafetera"
+    },
+    {
+      "key": "stationName.latte_art",
+      "en": "Latte art",
+      "es": "Arte latte"
+    },
+    {
+      "key": "station.latte_art",
+      "en": "latte art bar",
+      "es": "el arte latte"
+    },
+    {
+      "key": "stationName.reception",
+      "en": "Reception",
+      "es": "Recepción"
+    },
+    {
+      "key": "station.reception",
+      "en": "reception",
+      "es": "la recepción"
+    },
+    {
+      "key": "stationName.sales",
+      "en": "Memberships",
+      "es": "Cuotas"
+    },
+    {
+      "key": "station.sales",
+      "en": "membership desk",
+      "es": "las cuotas"
+    },
+    {
+      "key": "stationName.cleaning",
+      "en": "Cleaning",
+      "es": "Limpieza"
+    },
+    {
+      "key": "station.cleaning",
+      "en": "cleaning crew",
+      "es": "la limpieza"
+    },
+    {
+      "key": "stationName.housekeeping",
+      "en": "Housekeeping",
+      "es": "Pisos"
+    },
+    {
+      "key": "station.housekeeping",
+      "en": "housekeeping",
+      "es": "los pisos"
+    },
+    {
+      "key": "stationName.minibar",
+      "en": "Minibar",
+      "es": "Minibar"
+    },
+    {
+      "key": "station.minibar",
+      "en": "minibar",
+      "es": "el minibar"
+    },
+    {
+      "key": "stationName.concierge",
+      "en": "Concierge",
+      "es": "Conserjería"
+    },
+    {
+      "key": "station.concierge",
+      "en": "concierge desk",
+      "es": "la conserjería"
+    },
+    {
+      "key": "district.calle_mayor",
+      "en": "Main Street",
+      "es": "Calle Mayor"
+    },
+    {
+      "key": "district.el_puerto",
+      "en": "The Harbour",
+      "es": "El Puerto"
+    },
+    {
+      "key": "district.centro",
+      "en": "Downtown",
+      "es": "Centro"
+    },
+    {
+      "key": "district.poligono",
+      "en": "Industrial Park",
+      "es": "Polígono"
+    },
+    {
+      "key": "district.distrito_tech",
+      "en": "Tech District",
+      "es": "Distrito Tech"
+    },
+    {
+      "key": "district.la_colina",
+      "en": "The Hill",
+      "es": "La Colina"
+    },
+    {
+      "key": "fence.slogan.0",
+      "en": "COMING SOON: more opportunities for you",
+      "es": "PRÓXIMAMENTE: más oportunidades para ti"
+    },
+    {
+      "key": "fence.slogan.1",
+      "en": "Works funded by your future taxes",
+      "es": "Obras financiadas con tus impuestos futuros"
+    },
+    {
+      "key": "fence.slogan.2",
+      "en": "Sorry for the inconvenience. Not really.",
+      "es": "Disculpen las molestias. Bueno, no tanto."
+    },
+    {
+      "key": "fence.slogan.3",
+      "en": "Neighbourhood under synergy",
+      "es": "Barrio en proceso de sinergia"
+    },
+    {
+      "key": "fence.slogan.4",
+      "en": "Permit required. Smiles optional.",
+      "es": "Se requiere permiso. Sonrisa opcional."
+    },
+    {
+      "key": "fence.slogan.5",
+      "en": "Here will rise something you can't afford",
+      "es": "Aquí se levantará algo que no te puedes permitir"
+    },
+    {
+      "key": "prompt.permit",
+      "en": "[{0}] Permits for {1}",
+      "es": "[{0}] Permisos para {1}"
+    },
+    {
+      "key": "prompt.serve",
+      "en": "[{0}] Serve at the {1}",
+      "es": "[{0}] Atender en {1}"
+    },
+    {
+      "key": "prompt.openBusiness",
+      "en": "[{0}] Open {1} · {2}",
+      "es": "[{0}] Abrir {1} · {2}"
+    },
+    {
+      "key": "prompt.needPermit",
+      "en": "Closed: you need the permit for {0}",
+      "es": "Cerrado: necesitas el permiso de {0}"
+    },
+    {
+      "key": "prompt.manage",
+      "en": "[{0}] Manage",
+      "es": "[{0}] Gestionar"
+    },
+    {
+      "key": "notif.opened",
+      "en": "{0} is open! Customers incoming.",
+      "es": "¡{0} abierto! Ya llegan clientes."
+    },
+    {
+      "key": "notif.needPermit",
+      "en": "First you need the permit for that district.",
+      "es": "Primero necesitas el permiso de ese barrio."
+    },
+    {
+      "key": "notif.district",
+      "en": "Permit approved: {0} is open for business.",
+      "es": "Permiso concedido: {0} abre sus puertas."
+    },
+    {
+      "key": "notif.districtBribe",
+      "en": "{0} is open. Nobody saw anything.",
+      "es": "{0} está abierto. Aquí nadie ha visto nada."
+    },
+    {
+      "key": "notif.vehicle",
+      "en": "You bought: {0}. Press {1} next to it to ride.",
+      "es": "Has comprado: {0}. Pulsa {1} a su lado para subir."
+    },
+    {
+      "key": "panel.tab.city",
+      "en": "City",
+      "es": "Ciudad"
+    },
+    {
+      "key": "city.districts",
+      "en": "Districts",
+      "es": "Barrios"
+    },
+    {
+      "key": "city.districtsHelp",
+      "en": "Each district opens with a municipal permit. With a bad enough reputation, there's also the envelope.",
+      "es": "Cada barrio se abre con un permiso municipal. Con la reputación lo bastante mala, también existe el sobre."
+    },
+    {
+      "key": "city.open",
+      "en": "Open",
+      "es": "Abierto"
+    },
+    {
+      "key": "city.locked",
+      "en": "Fenced off",
+      "es": "Vallado"
+    },
+    {
+      "key": "city.permit",
+      "en": "Permit {0}",
+      "es": "Permiso {0}"
+    },
+    {
+      "key": "tip.permit",
+      "en": "Paperwork, stamps and a three-week wait that somehow takes three seconds.",
+      "es": "Papeles, sellos y una espera de tres semanas que, curiosamente, dura tres segundos."
+    },
+    {
+      "key": "city.bribe",
+      "en": "Envelope {0}",
+      "es": "Sobre {0}"
+    },
+    {
+      "key": "tip.bribe",
+      "en": "Cheaper and faster. Costs {0} reputation, and somebody always finds out.",
+      "es": "Más barato y más rápido. Cuesta {0} de reputación, y siempre se acaba sabiendo."
+    },
+    {
+      "key": "city.bizOpen",
+      "en": "Yours",
+      "es": "Tuyo"
+    },
+    {
+      "key": "city.bizSoon",
+      "en": "Coming in a later update",
+      "es": "Llega más adelante"
+    },
+    {
+      "key": "city.bizNeedsPermit",
+      "en": "Needs the permit",
+      "es": "Necesita el permiso"
+    },
+    {
+      "key": "city.bizBuy",
+      "en": "Open it {0}",
+      "es": "Abrirlo {0}"
+    },
+    {
+      "key": "city.vehicles",
+      "en": "Vehicles",
+      "es": "Vehículos"
+    },
+    {
+      "key": "vehicle.scooter",
+      "en": "Scootr electric scooter",
+      "es": "Patinete eléctrico Scootr"
+    },
+    {
+      "key": "vehicle.car",
+      "en": "Second-hand runabout",
+      "es": "Utilitario de segunda mano"
+    },
+    {
+      "key": "city.vehicleSpeed",
+      "en": "{0} m/s",
+      "es": "{0} m/s"
+    },
+    {
+      "key": "city.vehicleOwned",
+      "en": "Parked and yours",
+      "es": "Aparcado y tuyo"
+    },
+    {
+      "key": "city.vehicleNeeds",
+      "en": "Sold once {0} opens",
+      "es": "A la venta al abrir {0}"
+    },
+    {
+      "key": "city.vehicleBuy",
+      "en": "Buy {0}",
+      "es": "Comprar {0}"
+    },
+    {
+      "key": "notif.closedNow",
+      "en": "{0} is closed at this hour. Not even you work that late.",
+      "es": "{0} está cerrado a estas horas. Ni tú trabajas tan tarde."
+    },
+    {
+      "key": "notif.arrived",
+      "en": "You've arrived. The map takes all the credit.",
+      "es": "Has llegado. El mapa se lleva todo el mérito."
+    },
+    {
+      "key": "prompt.ride",
+      "en": "{0}: ride the {1}",
+      "es": "{0}: montar en {1}"
+    },
+    {
+      "key": "prompt.getOff",
+      "en": "{0}: get off",
+      "es": "{0}: bajarse"
+    },
+    {
+      "key": "prompt.read",
+      "en": "{0}: read",
+      "es": "{0}: leer"
+    },
+    {
+      "key": "npc.pedestrian",
+      "en": "Pedestrian",
+      "es": "Peatón"
+    },
+    {
+      "key": "map.title",
+      "en": "Villalimón",
+      "es": "Villalimón"
+    },
+    {
+      "key": "map.legend",
+      "en": "Yellow: your businesses\nGrey: businesses for sale\nBlue: your parked vehicles\nArrow: you\nDark areas: districts still fenced off",
+      "es": "Amarillo: tus negocios\nGris: negocios en venta\nAzul: tus vehículos aparcados\nFlecha: tú\nZonas oscuras: barrios aún vallados"
+    },
+    {
+      "key": "map.help",
+      "en": "{1} on the map: set a destination (again to remove it).\n{0}: close the map.",
+      "es": "{1} en el mapa: marcar destino (otra vez para quitarlo).\n{0}: cerrar el mapa."
+    },
+    {
+      "key": "map.distance",
+      "en": "{0} m",
+      "es": "{0} m"
+    },
+    {
+      "key": "plot.forSale",
+      "en": "Plot for sale",
+      "es": "Parcela en venta"
+    },
+    {
+      "key": "plot.forSale.detail",
+      "en": "\"Huge potential. Call now.\" Nobody has answered that phone since 2009.",
+      "es": "\"Gran potencial. Llame ya.\" Nadie contesta ese teléfono desde 2009."
+    },
+    {
+      "key": "venue.soon",
+      "en": "Coming soon: {0}",
+      "es": "Próximamente: {0}"
+    },
+    {
+      "key": "venue.soon.detail",
+      "en": "The paperwork for this one is still being \"streamlined\". Come back in a later update.",
+      "es": "Los papeles de este todavía se están \"agilizando\". Vuelve en una actualización futura."
+    },
+    {
+      "key": "poi.fountain",
+      "en": "Fountain of Endless Opportunity",
+      "es": "Fuente de la Oportunidad Infinita"
+    },
+    {
+      "key": "poi.fountain.detail",
+      "en": "Coins thrown in: thousands. Wishes granted: one, to the man who empties it.",
+      "es": "Monedas tiradas: miles. Deseos cumplidos: uno, el del señor que la vacía."
+    },
+    {
+      "key": "poi.tourist",
+      "en": "Statue of the First Tourist",
+      "es": "Estatua del Primer Turista"
+    },
+    {
+      "key": "poi.tourist.detail",
+      "en": "He came for one weekend in 1963 and complained about the prices. The town has never forgotten.",
+      "es": "Vino un fin de semana de 1963 y se quejó de los precios. El pueblo nunca lo olvidó."
+    },
+    {
+      "key": "poi.founder",
+      "en": "The Bank Founder",
+      "es": "El Fundador del Banco"
+    },
+    {
+      "key": "poi.founder.detail",
+      "en": "\"He lent to everyone who didn't need it.\" Inscription paid for by the bank.",
+      "es": "\"Prestó a todo el que no lo necesitaba.\" Inscripción pagada por el banco."
+    },
+    {
+      "key": "poi.gear",
+      "en": "Monument to Productivity",
+      "es": "Monumento a la Productividad"
+    },
+    {
+      "key": "poi.gear.detail",
+      "en": "A giant gear that turns nothing. Very fitting for the industrial estate.",
+      "es": "Un engranaje gigante que no mueve nada. Muy apropiado para el polígono."
+    },
+    {
+      "key": "poi.hustle",
+      "en": "The Hustle Mural",
+      "es": "El mural del Hustle"
+    },
+    {
+      "key": "poi.hustle.detail",
+      "en": "\"Sleep is for the unfunded.\" Painted overnight by an intern, unpaid.",
+      "es": "\"Dormir es para los que no tienen inversores.\" Lo pintó un becario de noche, sin cobrar."
+    },
+    {
+      "key": "poi.golden",
+      "en": "Golden Self-Portrait",
+      "es": "Autorretrato dorado"
+    },
+    {
+      "key": "poi.golden.detail",
+      "en": "Commissioned by your rival. Of himself. In gold. Facing his own tower.",
+      "es": "Encargado por tu rival. De sí mismo. En oro. Mirando a su propia torre."
+    },
+    {
+      "key": "mg2.skip",
+      "en": "{0}: quick sale (no tip)",
+      "es": "{0}: venta rápida (sin propina)"
+    },
+    {
+      "key": "mg2.serveButton",
+      "en": "Serve",
+      "es": "Servir"
+    },
+    {
+      "key": "mg2.tacos",
+      "en": "{0} on the ingredients in the order on the ticket.",
+      "es": "{0} en los ingredientes en el orden de la comanda."
+    },
+    {
+      "key": "ingredient.tortilla",
+      "en": "Tortilla",
+      "es": "Tortilla"
+    },
+    {
+      "key": "ingredient.meat",
+      "en": "Meat",
+      "es": "Carne"
+    },
+    {
+      "key": "ingredient.onion",
+      "en": "Onion",
+      "es": "Cebolla"
+    },
+    {
+      "key": "ingredient.cilantro",
+      "en": "Cilantro",
+      "es": "Cilantro"
+    },
+    {
+      "key": "ingredient.salsa",
+      "en": "Salsa",
+      "es": "Salsa"
+    },
+    {
+      "key": "ingredient.cheese",
+      "en": "Cheese",
+      "es": "Queso"
+    },
+    {
+      "key": "tacos.wrong",
+      "en": "That's not what's on the ticket.",
+      "es": "Eso no pone en la comanda."
+    },
+    {
+      "key": "tacos.combo",
+      "en": "Combo ×{0}!",
+      "es": "¡Combo ×{0}!"
+    },
+    {
+      "key": "tacos.comboNow",
+      "en": "Combo ×{0}",
+      "es": "Combo ×{0}"
+    },
+    {
+      "key": "mg2.soap",
+      "en": "Hold {0} and scrub the dirt off.",
+      "es": "Mantén {0} y frota la suciedad."
+    },
+    {
+      "key": "mg2.rinse",
+      "en": "Hold {0} and rinse off the soap.",
+      "es": "Mantén {0} y aclara el jabón."
+    },
+    {
+      "key": "wash.rinseNow",
+      "en": "Spotless. Now rinse!",
+      "es": "Impecable. ¡Ahora aclara!"
+    },
+    {
+      "key": "mg2.latte",
+      "en": "Hold {0} and trace the {1} on the foam. Then serve.",
+      "es": "Mantén {0} y dibuja {1} sobre la espuma. Luego sirve."
+    },
+    {
+      "key": "latte.shape.heart",
+      "en": "a heart",
+      "es": "un corazón"
+    },
+    {
+      "key": "latte.shape.leaf",
+      "en": "a leaf",
+      "es": "una hoja"
+    },
+    {
+      "key": "latte.shape.logo",
+      "en": "the company logo",
+      "es": "el logo de la empresa"
+    },
+    {
+      "key": "latte.comment.perfect.0",
+      "en": "\"Mwah! Artisanal flow state!\"",
+      "es": "\"¡Muac! ¡Estado de flujo artesanal!\""
+    },
+    {
+      "key": "latte.comment.perfect.1",
+      "en": "\"Very synergy. Much foam.\"",
+      "es": "\"Muy sinergia. Mucha espuma.\""
+    },
+    {
+      "key": "latte.comment.perfect.2",
+      "en": "\"I'm posting this before I drink it.\"",
+      "es": "\"Esto lo subo antes de bebérmelo.\""
+    },
+    {
+      "key": "latte.comment.great.0",
+      "en": "\"Ooh, giving vibes.\"",
+      "es": "\"Uy, transmite vibras.\""
+    },
+    {
+      "key": "latte.comment.great.1",
+      "en": "\"Is that... minimalism?\"",
+      "es": "\"¿Eso es... minimalismo?\""
+    },
+    {
+      "key": "latte.comment.great.2",
+      "en": "\"Foam-forward. Bold.\"",
+      "es": "\"Espuma con personalidad. Valiente.\""
+    },
+    {
+      "key": "latte.comment.good.0",
+      "en": "\"Brrr... modern art, I guess.\"",
+      "es": "\"Brrr... arte moderno, supongo.\""
+    },
+    {
+      "key": "latte.comment.good.1",
+      "en": "\"Hm. A cloud? A potato?\"",
+      "es": "\"Mmm. ¿Una nube? ¿Una patata?\""
+    },
+    {
+      "key": "latte.comment.good.2",
+      "en": "\"It's the thought that counts. Right?\"",
+      "es": "\"Lo que cuenta es la intención. ¿No?\""
+    },
+    {
+      "key": "latte.comment.skipped.0",
+      "en": "\"Just... coffee. Okay.\"",
+      "es": "\"Café... sin más. Vale.\""
+    },
+    {
+      "key": "latte.comment.skipped.1",
+      "en": "\"No art? In this economy?\"",
+      "es": "\"¿Sin dibujo? ¿Con lo que cuesta?\""
+    },
+    {
+      "key": "latte.comment.skipped.2",
+      "en": "\"Blblbl. Fine.\"",
+      "es": "\"Blblbl. Vale.\""
+    },
+    {
+      "key": "mg2.gym",
+      "en": "The client wants to cancel. Press {0} when the needle is on green.",
+      "es": "El cliente quiere darse de baja. Pulsa {0} cuando la aguja esté en verde."
+    },
+    {
+      "key": "gym.excuse.0",
+      "en": "\"I'm moving to another city.\"",
+      "es": "\"Me mudo a otra ciudad.\""
+    },
+    {
+      "key": "gym.excuse.1",
+      "en": "\"I haven't come once in eight months.\"",
+      "es": "\"No he venido ni una vez en ocho meses.\""
+    },
+    {
+      "key": "gym.excuse.2",
+      "en": "\"My doctor says I should rest.\"",
+      "es": "\"Mi médico dice que descanse.\""
+    },
+    {
+      "key": "gym.excuse.3",
+      "en": "\"I bought a bike. A real one, outdoors.\"",
+      "es": "\"Me he comprado una bici. De las de verdad, al aire libre.\""
+    },
+    {
+      "key": "gym.excuse.4",
+      "en": "\"I can't afford it anymore.\"",
+      "es": "\"Ya no me lo puedo permitir.\""
+    },
+    {
+      "key": "gym.excuse.5",
+      "en": "\"The showers are cold.\"",
+      "es": "\"Las duchas están frías.\""
+    },
+    {
+      "key": "gym.excuse.6",
+      "en": "\"I only signed up for the free towel.\"",
+      "es": "\"Solo me apunté por la toalla gratis.\""
+    },
+    {
+      "key": "gym.excuse.7",
+      "en": "\"My cat doesn't like the smell.\"",
+      "es": "\"A mi gato no le gusta el olor.\""
+    },
+    {
+      "key": "gym.hit.0",
+      "en": "\"Cancelling now would ruin your streak!\"",
+      "es": "\"¡Si te das de baja ahora pierdes la racha!\""
+    },
+    {
+      "key": "gym.hit.1",
+      "en": "\"There's a 12-page form. In person. Tuesdays.\"",
+      "es": "\"Hay un formulario de 12 páginas. En persona. Los martes.\""
+    },
+    {
+      "key": "gym.hit.2",
+      "en": "\"Your future self will thank you. Monthly.\"",
+      "es": "\"Tu yo del futuro te lo agradecerá. Cada mes.\""
+    },
+    {
+      "key": "gym.hit.3",
+      "en": "\"Downgrading to Premium Gold is free!\"",
+      "es": "\"¡Bajar a Premium Oro es gratis!\""
+    },
+    {
+      "key": "gym.miss.0",
+      "en": "\"...Okay, er, have you tried yoga?\"",
+      "es": "\"...Vale, eh, ¿has probado el yoga?\""
+    },
+    {
+      "key": "gym.miss.1",
+      "en": "\"Wait, wait, there's a smoothie bar now!\"",
+      "es": "\"¡Espera, espera, ahora hay barra de batidos!\""
+    },
+    {
+      "key": "gym.miss.2",
+      "en": "\"We'll miss you. Your card won't.\"",
+      "es": "\"Te echaremos de menos. A tu tarjeta, no.\""
+    },
+    {
+      "key": "gym.retained",
+      "en": "Membership retained! (They're not happy.)",
+      "es": "¡Cuota retenida! (No está contento.)"
+    },
+    {
+      "key": "gym.halfRetained",
+      "en": "They'll \"think about it\" for another month.",
+      "es": "Se lo va a \"pensar\" otro mes más."
+    },
+    {
+      "key": "gym.escaped",
+      "en": "They got away. Freedom!",
+      "es": "Se ha escapado. ¡Libertad!"
+    },
+    {
+      "key": "mg2.corners",
+      "en": "Hold {0} on each corner and pull it outward to make the bed.",
+      "es": "Mantén {0} en cada esquina y tira hacia fuera para hacer la cama."
+    },
+    {
+      "key": "mg2.chocolate",
+      "en": "Press {0} when the chocolate is above the pillow.",
+      "es": "Pulsa {0} cuando la chocolatina esté sobre la almohada."
+    },
+    {
+      "key": "shout.0",
+      "en": "Hey! Sidewalk's for people!",
+      "es": "¡Eh! ¡Que la acera es para la gente!"
+    },
+    {
+      "key": "shout.1",
+      "en": "Whoa! Watch it, tycoon!",
+      "es": "¡Uy! ¡Cuidado, magnate!"
+    },
+    {
+      "key": "shout.2",
+      "en": "I'm walking here!",
+      "es": "¡Que voy andando!"
+    },
+    {
+      "key": "shout.3",
+      "en": "My new shoes!",
+      "es": "¡Mis zapatos nuevos!"
+    },
+    {
+      "key": "shout.4",
+      "en": "Do you even have a licence?",
+      "es": "¿Tú tienes carné?"
+    },
+    {
+      "key": "shout.5",
+      "en": "I'll write a bad review!",
+      "es": "¡Te pongo una reseña mala!"
+    },
+    {
+      "key": "shout.6",
+      "en": "Aaah! Not the lemonade!",
+      "es": "¡Aaah! ¡La limonada no!"
+    },
+    {
+      "key": "shout.7",
+      "en": "Slow down, it's not a startup!",
+      "es": "¡Frena, que esto no es una startup!"
+    },
+    {
+      "key": "npc.customer",
+      "en": "Customer",
+      "es": "Cliente"
+    },
+    {
+      "key": "obj.upgrades",
+      "en": "Upgrade the stand ({0}/{1})",
+      "es": "Mejora el puesto ({0}/{1})"
+    },
+    {
+      "key": "patience.0",
+      "en": "I've been here for ages! Forget it.",
+      "es": "¡Llevo aquí una eternidad! Paso."
+    },
+    {
+      "key": "patience.1",
+      "en": "Is anyone even working here?",
+      "es": "¿Aquí no trabaja nadie o qué?"
+    },
+    {
+      "key": "patience.2",
+      "en": "I'll take my business elsewhere!",
+      "es": "¡Me llevo mi dinero a otra parte!"
+    },
+    {
+      "key": "patience.3",
+      "en": "One star. Zero lemons.",
+      "es": "Una estrella. Cero limones."
+    },
+    {
+      "key": "patience.4",
+      "en": "My lunch break is over. Thanks for nothing.",
+      "es": "Se me ha acabado el descanso. Gracias por nada."
+    },
+    {
+      "key": "patience.5",
+      "en": "Unbelievable. I'm telling my cousin.",
+      "es": "Increíble. Se lo pienso contar a mi primo."
+    },
+    {
+      "key": "shop.name",
+      "en": "\"The Bargain\" Bazaar · everything you need, plus things you don't",
+      "es": "Bazar El Chollo · todo lo que necesitas y más cosas que no"
+    },
+    {
+      "key": "shop.detail",
+      "en": "The owner swears every item is \"basically an investment\". He has said the same about his moustache.",
+      "es": "El dueño jura que todo es \"prácticamente una inversión\". Lo mismo dice de su bigote."
+    },
+    {
+      "key": "shop.prompt.buy",
+      "en": "[{0}] Buy",
+      "es": "[{0}] Comprar"
+    },
+    {
+      "key": "shop.prompt.locked",
+      "en": "Locked · open your {0} first",
+      "es": "Bloqueado · primero abre tu {0}"
+    },
+    {
+      "key": "shop.prompt.owned",
+      "en": "{0} · Already yours!",
+      "es": "{0} · ¡Ya es tuyo!"
+    },
+    {
+      "key": "shop.bought.self",
+      "en": "You put on: {0}. Look at those hands.",
+      "es": "Te pones: {0}. Mira qué manos."
+    },
+    {
+      "key": "shop.bought.venue",
+      "en": "{0} is on its way to your {1}. Go and see it!",
+      "es": "{0} va de camino a tu {1}. ¡Ve a verlo!"
+    },
+    {
+      "key": "shop.fx.demand",
+      "en": "+{0} % customers",
+      "es": "+{0} % clientes"
+    },
+    {
+      "key": "shop.fx.ticket",
+      "en": "+{0} % per sale",
+      "es": "+{0} % por venta"
+    },
+    {
+      "key": "shop.fx.tip",
+      "en": "+{0} % tip when you serve",
+      "es": "+{0} % propina si atiendes tú"
+    },
+    {
+      "key": "shop.fx.ease",
+      "en": "easier minigame",
+      "es": "minijuego más fácil"
+    },
+    {
+      "key": "shop.fx.patience",
+      "en": "customers wait {0} s longer",
+      "es": "los clientes esperan {0} s más"
+    },
+    {
+      "key": "shop.fx.boss",
+      "en": "+{0} s of Boss's Touch",
+      "es": "+{0} s de Toque del Jefe"
+    },
+    {
+      "key": "shop.where.all",
+      "en": "(everywhere)",
+      "es": "(en todos tus negocios)"
+    },
+    {
+      "key": "shop.where.one",
+      "en": "({0})",
+      "es": "({0})"
+    },
+    {
+      "key": "shop.item.gloves",
+      "en": "Pro leather gloves",
+      "es": "Guantes de cuero pro"
+    },
+    {
+      "key": "shop.blurb.gloves",
+      "en": "Grip like a tycoon. Smell like a saddle.",
+      "es": "Agarre de magnate. Huelen a montura."
+    },
+    {
+      "key": "shop.item.watch",
+      "en": "Wristwatch",
+      "es": "Reloj de pulsera"
+    },
+    {
+      "key": "shop.blurb.watch",
+      "en": "Tap it and customers suddenly feel watched. They stay.",
+      "es": "Lo miras y los clientes se sienten observados. Se quedan."
+    },
+    {
+      "key": "shop.item.rings",
+      "en": "Gold rings",
+      "es": "Anillos dorados"
+    },
+    {
+      "key": "shop.blurb.rings",
+      "en": "Customers tip more to the hand that sparkles.",
+      "es": "La gente da más propina a la mano que brilla."
+    },
+    {
+      "key": "shop.item.suit_sleeve",
+      "en": "Suit sleeves",
+      "es": "Mangas de traje"
+    },
+    {
+      "key": "shop.blurb.suit_sleeve",
+      "en": "Only the sleeves. The rest of the suit is a lifestyle choice.",
+      "es": "Solo las mangas. El resto del traje es una forma de vida."
+    },
+    {
+      "key": "shop.item.lemon_parasol",
+      "en": "Striped parasol",
+      "es": "Sombrilla de rayas"
+    },
+    {
+      "key": "shop.blurb.lemon_parasol",
+      "en": "Shade attracts people. People attract money.",
+      "es": "La sombra atrae gente. La gente atrae dinero."
+    },
+    {
+      "key": "shop.item.lemon_sign",
+      "en": "Chalkboard sign",
+      "es": "Pizarra de caballete"
+    },
+    {
+      "key": "shop.blurb.lemon_sign",
+      "en": "Hand-drawn lemon. Very artisanal. Very 'locally sourced'.",
+      "es": "Limón dibujado a mano. Muy artesanal. Muy 'de proximidad'."
+    },
+    {
+      "key": "shop.item.lemon_cooler",
+      "en": "Portable cooler",
+      "es": "Nevera portátil"
+    },
+    {
+      "key": "shop.blurb.lemon_cooler",
+      "en": "Cold lemonade costs more. That's thermodynamics.",
+      "es": "La limonada fría vale más. Es termodinámica."
+    },
+    {
+      "key": "shop.item.lemon_press",
+      "en": "Lever press",
+      "es": "Exprimidor de palanca"
+    },
+    {
+      "key": "shop.blurb.lemon_press",
+      "en": "Squeeze like a professional. Lemons fear you now.",
+      "es": "Exprime como un profesional. Los limones te temen."
+    },
+    {
+      "key": "shop.item.lemon_ice",
+      "en": "Ice bucket",
+      "es": "Cubitera"
+    },
+    {
+      "key": "shop.blurb.lemon_ice",
+      "en": "Ice: free water you can charge for.",
+      "es": "Hielo: agua gratis que puedes cobrar."
+    },
+    {
+      "key": "shop.item.tacos_lights",
+      "en": "Party lights",
+      "es": "Guirnalda de luces"
+    },
+    {
+      "key": "shop.blurb.tacos_lights",
+      "en": "Nothing says 'trust me' like coloured bulbs.",
+      "es": "Nada dice 'fíate de mí' como unas bombillas de colores."
+    },
+    {
+      "key": "shop.item.tacos_salsa",
+      "en": "Salsa bar",
+      "es": "Barra de salsas"
+    },
+    {
+      "key": "shop.blurb.tacos_salsa",
+      "en": "Three sauces. One of them is a mystery. Premium price.",
+      "es": "Tres salsas. Una es un misterio. Precio premium."
+    },
+    {
+      "key": "shop.item.tacos_griddle",
+      "en": "Double griddle",
+      "es": "Plancha doble"
+    },
+    {
+      "key": "shop.blurb.tacos_griddle",
+      "en": "Twice the griddle, half the waiting.",
+      "es": "El doble de plancha, la mitad de espera."
+    },
+    {
+      "key": "shop.item.carwash_flags",
+      "en": "Promo flags",
+      "es": "Banderines"
+    },
+    {
+      "key": "shop.blurb.carwash_flags",
+      "en": "Flags flapping in the wind: the universal sign of a deal.",
+      "es": "Banderines al viento: la señal universal de oferta."
+    },
+    {
+      "key": "shop.item.carwash_wax",
+      "en": "Premium wax",
+      "es": "Cera premium"
+    },
+    {
+      "key": "shop.blurb.carwash_wax",
+      "en": "Same soap, new label. Now with 'nano' in the name.",
+      "es": "El mismo jabón con etiqueta nueva. Ahora pone 'nano'."
+    },
+    {
+      "key": "shop.item.carwash_hose",
+      "en": "Pressure hose",
+      "es": "Manguera a presión"
+    },
+    {
+      "key": "shop.blurb.carwash_hose",
+      "en": "Dirt doesn't stand a chance. Neither do your eyebrows.",
+      "es": "La suciedad no tiene nada que hacer. Tus cejas tampoco."
+    },
+    {
+      "key": "shop.item.cafe_plants",
+      "en": "Indoor jungle",
+      "es": "Selva de interior"
+    },
+    {
+      "key": "shop.blurb.cafe_plants",
+      "en": "Plants make a café look expensive. And humid.",
+      "es": "Las plantas hacen que un café parezca caro. Y húmedo."
+    },
+    {
+      "key": "shop.item.cafe_vinyl",
+      "en": "Record player",
+      "es": "Tocadiscos"
+    },
+    {
+      "key": "shop.blurb.cafe_vinyl",
+      "en": "Jazz you've never heard. Coffee costs a euro more.",
+      "es": "Jazz que nadie conoce. El café cuesta un euro más."
+    },
+    {
+      "key": "shop.item.cafe_jug",
+      "en": "Steel milk jug",
+      "es": "Jarra de acero"
+    },
+    {
+      "key": "shop.blurb.cafe_jug",
+      "en": "Your latte art goes from 'blob' to 'abstract'.",
+      "es": "Tu arte latte pasa de 'mancha' a 'abstracto'."
+    },
+    {
+      "key": "shop.item.gym_mirrors",
+      "en": "Motivational mirror",
+      "es": "Espejo motivacional"
+    },
+    {
+      "key": "shop.blurb.gym_mirrors",
+      "en": "People sign up just to look at themselves.",
+      "es": "La gente se apunta solo para mirarse."
+    },
+    {
+      "key": "shop.item.gym_neon",
+      "en": "Neon slogan",
+      "es": "Neón con lema"
+    },
+    {
+      "key": "shop.blurb.gym_neon",
+      "en": "'NO PAIN NO GAIN' in pink. Prices rise accordingly.",
+      "es": "'SIN DOLOR NO HAY GANANCIA' en rosa. Los precios suben a juego."
+    },
+    {
+      "key": "shop.item.gym_clipboard",
+      "en": "Coach clipboard",
+      "es": "Carpeta de coach"
+    },
+    {
+      "key": "shop.blurb.gym_clipboard",
+      "en": "Holding a clipboard makes any excuse sound weaker.",
+      "es": "Con una carpeta en la mano, cualquier excusa suena peor."
+    },
+    {
+      "key": "shop.item.hotel_lobby",
+      "en": "Lobby palm",
+      "es": "Palmera de recepción"
+    },
+    {
+      "key": "shop.blurb.hotel_lobby",
+      "en": "A palm tree indoors. You are officially a resort.",
+      "es": "Una palmera bajo techo. Ya eres oficialmente un resort."
+    },
+    {
+      "key": "shop.item.hotel_mints",
+      "en": "Pillow mints",
+      "es": "Bombones de almohada"
+    },
+    {
+      "key": "shop.blurb.hotel_mints",
+      "en": "Guests forgive anything for a free chocolate.",
+      "es": "Los huéspedes perdonan todo por un bombón gratis."
+    },
+    {
+      "key": "shop.item.hotel_cart",
+      "en": "Golden trolley",
+      "es": "Carrito dorado"
+    },
+    {
+      "key": "shop.blurb.hotel_cart",
+      "en": "Making beds is faster when the trolley shines.",
+      "es": "Hacer camas es más rápido si el carrito brilla."
+    },
+    {
+      "key": "shop.hint",
+      "en": "Psst: further down Main Street there's a bazaar full of things that make you money. Allegedly.",
+      "es": "Psst: un poco más allá en la Calle Mayor hay un bazar lleno de cosas que dan dinero. Supuestamente."
+    },
+    {
+      "key": "milestone.title",
+      "en": "MILESTONE!",
+      "es": "¡HITO!"
+    },
+    {
+      "key": "milestone.speed",
+      "en": "{0} level {1}: ×{2} speed!",
+      "es": "{0} nivel {1}: ¡×{2} de velocidad!"
+    },
+    {
+      "key": "milestone.ticket",
+      "en": "{0} level {1}: ×{2} per sale!",
+      "es": "{0} nivel {1}: ¡×{2} por venta!"
+    },
+    {
+      "key": "settings.graphics",
+      "en": "Graphics quality",
+      "es": "Calidad gráfica"
+    },
+    {
+      "key": "graphics.auto",
+      "en": "Automatic",
+      "es": "Automática"
+    },
+    {
+      "key": "graphics.low",
+      "en": "Low (fastest)",
+      "es": "Baja (más fluida)"
+    },
+    {
+      "key": "graphics.medium",
+      "en": "Medium",
+      "es": "Media"
+    },
+    {
+      "key": "graphics.high",
+      "en": "High (prettiest)",
+      "es": "Alta (más bonita)"
+    },
+    {
+      "key": "settings.title",
+      "en": "Settings",
+      "es": "Ajustes"
+    },
+    {
+      "key": "settings.section.comfort",
+      "en": "Comfort",
+      "es": "Comodidad"
+    },
+    {
+      "key": "settings.section.controls",
+      "en": "Controls",
+      "es": "Controles"
+    },
+    {
+      "key": "settings.section.display",
+      "en": "Display",
+      "es": "Imagen"
+    },
+    {
+      "key": "settings.section.sound",
+      "en": "Sound",
+      "es": "Sonido"
+    },
+    {
+      "key": "settings.section.language",
+      "en": "Language",
+      "es": "Idioma"
+    },
+    {
+      "key": "settings.fullscreen",
+      "en": "Full screen",
+      "es": "Pantalla completa"
+    },
+    {
+      "key": "settings.vsync",
+      "en": "Vertical sync (no tearing)",
+      "es": "Sincronía vertical (sin cortes en la imagen)"
+    },
+    {
+      "key": "settings.uiScale",
+      "en": "Interface size",
+      "es": "Tamaño de la interfaz"
+    },
+    {
+      "key": "settings.masterVolume",
+      "en": "Master volume",
+      "es": "Volumen general"
+    },
+    {
+      "key": "settings.sfxVolume",
+      "en": "Sound effects",
+      "es": "Efectos de sonido"
+    },
+    {
+      "key": "settings.voiceVolume",
+      "en": "Voices",
+      "es": "Voces"
+    },
+    {
+      "key": "settings.back",
+      "en": "Back",
+      "es": "Volver"
+    },
+    {
+      "key": "settings.reset",
+      "en": "Restore defaults",
+      "es": "Valores por defecto"
+    },
+    {
+      "key": "settings.percent",
+      "en": "{0}%",
+      "es": "{0} %"
+    },
+    {
+      "key": "pause.settings",
+      "en": "Settings",
+      "es": "Ajustes"
+    },
+    {
+      "key": "pause.saveTitle",
+      "en": "Save and return to title",
+      "es": "Guardar y volver al título"
+    },
+    {
+      "key": "key.select",
+      "en": "View",
+      "es": "Vista"
+    },
+    {
+      "key": "title.logo",
+      "en": "From Lemons to Billions",
+      "es": "From Lemons to Billions"
+    },
+    {
+      "key": "title.tagline",
+      "en": "Every empire starts with a sour lemon.",
+      "es": "Todo imperio empieza con un limón agrio."
+    },
+    {
+      "key": "title.loading",
+      "en": "Loading…",
+      "es": "Cargando…"
+    },
+    {
+      "key": "title.slot",
+      "en": "Save {0}",
+      "es": "Partida {0}"
+    },
+    {
+      "key": "title.empty",
+      "en": "Empty. A whole life of entrepreneurship ahead.",
+      "es": "Vacía. Toda una vida de emprendimiento por delante."
+    },
+    {
+      "key": "title.slotMain",
+      "en": "{0} · Day {1}",
+      "es": "{0} · Día {1}"
+    },
+    {
+      "key": "title.slotDetail",
+      "en": "Played {0} · Saved {1}",
+      "es": "Jugado {0} · Guardada {1}"
+    },
+    {
+      "key": "title.damaged",
+      "en": "The last save was damaged; a backup copy will be used.",
+      "es": "La última partida estaba dañada; se usará una copia anterior."
+    },
+    {
+      "key": "title.continue",
+      "en": "Continue",
+      "es": "Continuar"
+    },
+    {
+      "key": "title.new",
+      "en": "New game",
+      "es": "Nueva partida"
+    },
+    {
+      "key": "title.start",
+      "en": "Start",
+      "es": "Empezar"
+    },
+    {
+      "key": "title.delete",
+      "en": "Delete",
+      "es": "Borrar"
+    },
+    {
+      "key": "title.confirmDelete",
+      "en": "Delete this save forever? Your lemons won't forgive you.",
+      "es": "¿Borrar esta partida para siempre? Tus limones no te lo perdonarán."
+    },
+    {
+      "key": "title.confirmNew",
+      "en": "Start over here? The current save will be lost.",
+      "es": "¿Empezar de cero aquí? Se perderá la partida que hay."
+    },
+    {
+      "key": "title.yes",
+      "en": "Yes, do it",
+      "es": "Sí, adelante"
+    },
+    {
+      "key": "title.no",
+      "en": "No, keep it",
+      "es": "No, mejor no"
+    },
+    {
+      "key": "title.quit",
+      "en": "Quit game",
+      "es": "Salir del juego"
+    },
+    {
+      "key": "save.recovered",
+      "en": "Your last save was damaged. We loaded the previous copy; you may have lost a minute or two.",
+      "es": "Tu última partida estaba dañada. Hemos cargado la copia anterior; quizá hayas perdido un minuto o dos."
+    },
+    {
+      "key": "accountant.title",
+      "en": "Accountant's report",
+      "es": "Informe del contable"
+    },
+    {
+      "key": "accountant.away",
+      "en": "You were away for {0}.",
+      "es": "Has estado fuera {0}."
+    },
+    {
+      "key": "accountant.capped",
+      "en": "Only {0} counted: even your managers have a limit.",
+      "es": "Solo cuentan {0}: hasta tus gerentes tienen un límite."
+    },
+    {
+      "key": "accountant.from",
+      "en": "Income · {0}",
+      "es": "Ingresos · {0}"
+    },
+    {
+      "key": "accountant.noManagers",
+      "en": "Income (no business has a manager)",
+      "es": "Ingresos (ningún negocio tiene gerente)"
+    },
+    {
+      "key": "accountant.supplies",
+      "en": "Supplies and upkeep",
+      "es": "Ingredientes y mantenimiento"
+    },
+    {
+      "key": "accountant.wages",
+      "en": "Wages",
+      "es": "Sueldos"
+    },
+    {
+      "key": "accountant.taxes",
+      "en": "Taxes",
+      "es": "Impuestos"
+    },
+    {
+      "key": "accountant.net",
+      "en": "Net result",
+      "es": "Resultado neto"
+    },
+    {
+      "key": "accountant.signature",
+      "en": "— Your accountant, who did not take a holiday",
+      "es": "— Tu contable, que no se ha ido de vacaciones"
+    },
+    {
+      "key": "accountant.close",
+      "en": "Got it",
+      "es": "Entendido"
+    },
+    {
+      "key": "time.lessMinute",
+      "en": "less than a minute",
+      "es": "menos de un minuto"
+    },
+    {
+      "key": "time.m",
+      "en": "{0} min",
+      "es": "{0} min"
+    },
+    {
+      "key": "time.hm",
+      "en": "{0} h {1} min",
+      "es": "{0} h {1} min"
+    },
+    {
+      "key": "time.dh",
+      "en": "{0} d {1} h",
+      "es": "{0} d {1} h"
+    },
+    {
+      "key": "accountant.comment.0",
+      "en": "We lost money while you were gone. I've labelled it 'strategic investment in nothing'.",
+      "es": "Hemos perdido dinero mientras no estabas. Lo he apuntado como «inversión estratégica en nada»."
+    },
+    {
+      "key": "accountant.comment.1",
+      "en": "The numbers are red. I'd call it festive, but the bank wouldn't.",
+      "es": "Los números están en rojo. Yo lo llamaría festivo; el banco no."
+    },
+    {
+      "key": "accountant.comment.2",
+      "en": "Modest profits. Nobody will write a book about it, but I might write a memo.",
+      "es": "Beneficios modestos. Nadie escribirá un libro, pero yo quizá un memorándum."
+    },
+    {
+      "key": "accountant.comment.3",
+      "en": "A solid shift. Your managers worked hard, and so did your absence.",
+      "es": "Buen turno. Tus gerentes trabajaron duro, y tu ausencia también."
+    },
+    {
+      "key": "accountant.comment.4",
+      "en": "Excellent results. Have you considered never coming back?",
+      "es": "Resultados excelentes. ¿Te has planteado no volver nunca?"
+    },
+    {
+      "key": "accountant.comment.5",
+      "en": "Record numbers. I've taken the liberty of ordering a slightly bigger calculator.",
+      "es": "Cifras récord. Me he tomado la libertad de pedir una calculadora un poco más grande."
+    }
+  ]
+}

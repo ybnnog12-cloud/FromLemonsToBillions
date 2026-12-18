@@ -1,0 +1,175 @@
+{
+  "Items": [
+    {
+      "Id": "gloves",
+      "Kind": "Outfit",
+      "Cost": 35,
+      "Ease": 0.1
+    },
+    {
+      "Id": "watch",
+      "Kind": "Outfit",
+      "Cost": 450,
+      "PatienceBonus": 10
+    },
+    {
+      "Id": "rings",
+      "Kind": "Outfit",
+      "Cost": 15000,
+      "TipBonus": 0.1
+    },
+    {
+      "Id": "suit_sleeve",
+      "Kind": "Outfit",
+      "Cost": 400000,
+      "TipBonus": 0.15,
+      "BossTouchSeconds": 5
+    },
+    {
+      "Id": "lemon_parasol",
+      "Kind": "Decor",
+      "BusinessId": "lemonade",
+      "Cost": 80,
+      "DemandMult": 1.15
+    },
+    {
+      "Id": "lemon_sign",
+      "Kind": "Decor",
+      "BusinessId": "lemonade",
+      "Cost": 220,
+      "DemandMult": 1.2
+    },
+    {
+      "Id": "lemon_cooler",
+      "Kind": "Decor",
+      "BusinessId": "lemonade",
+      "Cost": 500,
+      "TicketMult": 1.2
+    },
+    {
+      "Id": "lemon_press",
+      "Kind": "Tool",
+      "BusinessId": "lemonade",
+      "Cost": 150,
+      "Ease": 0.2,
+      "TipBonus": 0.05
+    },
+    {
+      "Id": "lemon_ice",
+      "Kind": "Tool",
+      "BusinessId": "lemonade",
+      "Cost": 350,
+      "TipBonus": 0.15
+    },
+    {
+      "Id": "tacos_lights",
+      "Kind": "Decor",
+      "BusinessId": "tacos",
+      "Cost": 1200,
+      "DemandMult": 1.2
+    },
+    {
+      "Id": "tacos_salsa",
+      "Kind": "Decor",
+      "BusinessId": "tacos",
+      "Cost": 2500,
+      "TicketMult": 1.15
+    },
+    {
+      "Id": "tacos_griddle",
+      "Kind": "Tool",
+      "BusinessId": "tacos",
+      "Cost": 1800,
+      "Ease": 0.2,
+      "TipBonus": 0.05
+    },
+    {
+      "Id": "carwash_flags",
+      "Kind": "Decor",
+      "BusinessId": "carwash",
+      "Cost": 9000,
+      "DemandMult": 1.2
+    },
+    {
+      "Id": "carwash_wax",
+      "Kind": "Decor",
+      "BusinessId": "carwash",
+      "Cost": 20000,
+      "TicketMult": 1.15
+    },
+    {
+      "Id": "carwash_hose",
+      "Kind": "Tool",
+      "BusinessId": "carwash",
+      "Cost": 14000,
+      "Ease": 0.2,
+      "TipBonus": 0.05
+    },
+    {
+      "Id": "cafe_plants",
+      "Kind": "Decor",
+      "BusinessId": "cafe",
+      "Cost": 90000,
+      "DemandMult": 1.2
+    },
+    {
+      "Id": "cafe_vinyl",
+      "Kind": "Decor",
+      "BusinessId": "cafe",
+      "Cost": 180000,
+      "TicketMult": 1.15
+    },
+    {
+      "Id": "cafe_jug",
+      "Kind": "Tool",
+      "BusinessId": "cafe",
+      "Cost": 130000,
+      "Ease": 0.2,
+      "TipBonus": 0.05
+    },
+    {
+      "Id": "gym_mirrors",
+      "Kind": "Decor",
+      "BusinessId": "gym",
+      "Cost": 700000,
+      "DemandMult": 1.2
+    },
+    {
+      "Id": "gym_neon",
+      "Kind": "Decor",
+      "BusinessId": "gym",
+      "Cost": 1500000,
+      "TicketMult": 1.15
+    },
+    {
+      "Id": "gym_clipboard",
+      "Kind": "Tool",
+      "BusinessId": "gym",
+      "Cost": 1000000,
+      "Ease": 0.2,
+      "TipBonus": 0.05
+    },
+    {
+      "Id": "hotel_lobby",
+      "Kind": "Decor",
+      "BusinessId": "hotel",
+      "Cost": 6000000,
+      "DemandMult": 1.2
+    },
+    {
+      "Id": "hotel_mints",
+      "Kind": "Decor",
+      "BusinessId": "hotel",
+      "Cost": 12000000,
+      "TicketMult": 1.15
+    },
+    {
+      "Id": "hotel_cart",
+      "Kind": "Tool",
+      "BusinessId": "hotel",
+      "Cost": 9000000,
+      "Ease": 0.2,
+      "TipBonus": 0.05
+    }
+  ]
+}

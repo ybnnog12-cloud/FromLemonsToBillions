@@ -108,7 +108,7 @@ namespace Lemons.Tests
         public void ClosedBusinessHasNoDemand()
         {
             var sim = TestData.NewSim();
-            sim.State.Time = 900 * 17.0 / 24.0; // 23:00
+            sim.State.Time = 900 * 21.0 / 24.0; // 03:00
             Assert.AreEqual(0, EconomyModel.Demand(sim.Data, sim.Data.Business("lemonade"), sim.State.Businesses["lemonade"], sim.State));
         }
 
@@ -149,7 +149,7 @@ namespace Lemons.Tests
         public void LosingMoneyIsFlagged()
         {
             var sim = SimWithWorkers();
-            sim.State.Time = 900 * 17.0 / 24.0; // cerrado: hay sueldos pero no ventas
+            sim.State.Time = 900 * 21.0 / 24.0; // 03:00, cerrado: hay sueldos pero no ventas
             var f = EconomyModel.Flow(sim.Data, sim.Data.Business("lemonade"), sim.State.Businesses["lemonade"], sim.State);
             Assert.IsTrue(f.IsLosingMoney);
             Assert.AreEqual(0, f.Revenue);

@@ -1,10 +1,10 @@
 {
     "name": "Lemons.Tests.EditMode",
     "rootNamespace": "Lemons.Tests",
-    "references": ["Lemons.Core", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "references": ["Lemons.Core", "Lemons.Platform", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
     "includePlatforms": ["Editor"],
     "overrideReferences": true,
-    "precompiledReferences": ["nunit.framework.dll"],
+    "precompiledReferences": ["nunit.framework.dll", "Newtonsoft.Json.dll"],
     "autoReferenced": false,
     "defineConstraints": ["UNITY_INCLUDE_TESTS"]
 }

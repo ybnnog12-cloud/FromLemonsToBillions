@@ -1,0 +1,77 @@
+{
+  "Lemonade": {
+    "JuiceFillPerSecond": 0.45,
+    "JuiceMinToContinue": 0.15,
+    "JuiceGreat": 0.75,
+    "JuicePerfect": 0.93,
+    "JuiceSpill": 1.0,
+    "SugarPerNotch": 0.06,
+    "SugarZoneMin": 0.58,
+    "SugarZoneMax": 0.72,
+    "SugarNearMargin": 0.1,
+    "MaxPhaseSpeedMult": 3.0,
+    "MaxSeconds": 20.0
+  },
+  "Customers": {
+    "MaxQueue": 6,
+    "PatienceSeconds": 25
+  },
+  "Tutorial": {
+    "SaveGoal": 300,
+    "UpgradesBeforeCousin": 1
+  },
+  "Tacos": {
+    "Ingredients": [
+      "tortilla",
+      "meat",
+      "onion",
+      "cilantro",
+      "salsa",
+      "cheese"
+    ],
+    "OrderMin": 3,
+    "OrderMax": 5,
+    "PerfectSeconds": 4,
+    "GreatSeconds": 7,
+    "GreatMaxMistakes": 1,
+    "MaxSeconds": 20,
+    "ComboMax": 5,
+    "ComboTipPerStep": 0.05
+  },
+  "CarWash": {
+    "GridSize": 16,
+    "Blobs": 6,
+    "BlobRadius": 0.14,
+    "BrushRadius": 0.09,
+    "DoneThreshold": 0.9,
+    "PerfectSeconds": 7,
+    "GreatSeconds": 11,
+    "MaxSeconds": 20
+  },
+  "Latte": {
+    "Tolerance": 0.06,
+    "MinPointSpacing": 0.01,
+    "PerfectScore": 0.75,
+    "GreatScore": 0.55,
+    "GoodScore": 0.25,
+    "MaxSeconds": 15
+  },
+  "Gym": {
+    "Attempts": 3,
+    "SpinsPerSecond": 0.6,
+    "SpeedUpPerAttempt": 0.25,
+    "SegmentWidth": 0.13,
+    "Excuses": 8,
+    "ReputationPerPerfect": -1,
+    "ReputationFloor": -20,
+    "MaxSeconds": 15
+  },
+  "Hotel": {
+    "PerfectCornerSeconds": 3.5,
+    "GreatCornerSeconds": 6,
+    "ChocolateSwingSpeed": 3.2,
+    "PerfectAccuracy": 0.88,
+    "GreatAccuracy": 0.6,
+    "MaxSeconds": 20
+  }
+}

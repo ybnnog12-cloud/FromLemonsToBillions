@@ -1,7 +1,21 @@
 {
     "name": "Lemons.Editor",
     "rootNamespace": "Lemons.Editor",
-    "references": ["Lemons.Core", "Lemons.Game", "Lemons.UI", "Lemons.Platform"],
+    "references": [
+        "Lemons.Core",
+        "Lemons.Game",
+        "Lemons.UI",
+        "Lemons.Platform",
+        "Unity.InputSystem",
+        "Unity.AI.Navigation",
+        "Unity.AI.Navigation.Editor",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.Localization",
+        "Unity.Localization.Editor",
+        "Unity.Addressables",
+        "Unity.Addressables.Editor"
+    ],
     "includePlatforms": ["Editor"],
     "autoReferenced": true
 }

@@ -1,0 +1,207 @@
+{
+  "Id": "villalimon",
+  "TileSize": 20,
+  "Width": 30,
+  "Height": 30,
+  "Start": {
+    "X": 13,
+    "Y": 25
+  },
+  "Tiles": [
+    "BBRBBBBRBBBBRBBBBRBBBBRBBBBRBB",
+    "BBRBBPBRBBBBRPBBBRBBMBRPBTBRPB",
+    "BBRBBBBRBBBBRBBBBRBBBBRBBBBRBB",
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "BBRBBBBRVBBBRBBBBRBBBBRBBBBRBB",
+    "PPRBBBBRBPPPRBOBBRBBBBRBKKBRBB",
+    "BBRBBBBRBBBBRBBBVRBBPPRBBBBRMM",
+    "BBRBBVBRBBBBRBBBBRBBBBRBBBBRBB",
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "BBRBBBBRBBBBRVBBBRBBBBRBBMBRBB",
+    "BBRBOBBRBBBBRBBBBRBBMMRMBBBRBP",
+    "BBRBBBBRBKBBRBKPBRBBBBRBOBBRBB",
+    "BBRBPBBRBBBBRBBBBRBPBBRBBBPRMB",
+    "BBRBBBBRBBBBRBBBBRBBBBRBMBBRBB",
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "BBRBBPBRPBBBRBBBPRBBBBRBBBBRPB",
+    "PPRBKBBRBBPPRBBOBRBBPPRBKBBRBB",
+    "BBRBBBBRBBBBRPBBBRBBBBRBBBBRBB",
+    "BBRBBBBRBBBBRBBBBRBBBBRBVBBRBB",
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "BBRBBBBRVBBBRBBBBRBBBBRBBBBRBB",
+    "BBRBBOBRBBPBRBKKBRBBBBRBBBBRBP",
+    "BBRBBBBRBPBBRBKKBRBBBBRBBOBRBB",
+    "BBRBBBBRBBBBRBBBBRBBBBRBBBBRBB",
+    "BBRBBVBRBBBBRVBVVRBBBBRVBBPRBB",
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "AAAADDAAAAAAAAAAAAAAAAAAAAAAAA",
+    "WWWWDDWWWWWWWWWWWWWWWWWWWWWWWW",
+    "WWWWDDWWWWWWWWWWWWWWWWWWWWWWWW",
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+  ],
+  "Districts": [
+    "444444444455555555556666666666",
+    "444444444455555555556666666666",
+    "444444444455555555556666666666",
+    "444444444455555555556666666666",
+    "444444444455555555556666666666",
+    "444444444455555555556666666666",
+    "444444444455555555556666666666",
+    "444444444455555555556666666666",
+    "444444444455555555556666666666",
+    "444444444455555555556666666666",
+    "444444444455555555556666666666",
+    "444444444455555555556666666666",
+    "444444444455555555556666666666",
+    "444444444455555555556666666666",
+    "222222222211111111113333333333",
+    "222222222211111111113333333333",
+    "222222222211111111113333333333",
+    "222222222211111111113333333333",
+    "222222222211111111113333333333",
+    "222222222211111111113333333333",
+    "222222222211111111113333333333",
+    "222222222211111111113333333333",
+    "222222222211111111113333333333",
+    "222222222211111111113333333333",
+    "222222222211111111113333333333",
+    "222222222211111111113333333333",
+    "222222222211111111113333333333",
+    "000022000000000000000000000000",
+    "000022000000000000000000000000",
+    "000000000000000000000000000000"
+  ],
+  "DistrictDefs": [
+    {
+      "Id": "calle_mayor",
+      "Index": 1,
+      "PermitCost": 0,
+      "Businesses": [
+        "lemonade",
+        "tacos"
+      ]
+    },
+    {
+      "Id": "el_puerto",
+      "Index": 2,
+      "PermitCost": 1500,
+      "Businesses": [
+        "carwash",
+        "cafe"
+      ]
+    },
+    {
+      "Id": "centro",
+      "Index": 3,
+      "PermitCost": 60000,
+      "Businesses": [
+        "gym",
+        "hotel"
+      ]
+    },
+    {
+      "Id": "poligono",
+      "Index": 4,
+      "PermitCost": 400000,
+      "Businesses": [
+        "factory",
+        "delivery"
+      ]
+    },
+    {
+      "Id": "distrito_tech",
+      "Index": 5,
+      "PermitCost": 900000,
+      "Businesses": [
+        "ai_startup",
+        "space"
+      ]
+    },
+    {
+      "Id": "la_colina",
+      "Index": 6,
+      "PermitCost": 1500000,
+      "Businesses": []
+    }
+  ],
+  "Venues": [
+    {
+      "BusinessId": "lemonade",
+      "X": 13,
+      "Y": 24,
+      "Facing": "S"
+    },
+    {
+      "BusinessId": "tacos",
+      "X": 16,
+      "Y": 24,
+      "Facing": "S"
+    },
+    {
+      "BusinessId": "carwash",
+      "X": 5,
+      "Y": 24,
+      "Facing": "S"
+    },
+    {
+      "BusinessId": "cafe",
+      "X": 8,
+      "Y": 20,
+      "Facing": "N"
+    },
+    {
+      "BusinessId": "gym",
+      "X": 23,
+      "Y": 24,
+      "Facing": "S"
+    },
+    {
+      "BusinessId": "hotel",
+      "X": 24,
+      "Y": 18,
+      "Facing": "S"
+    },
+    {
+      "BusinessId": "factory",
+      "X": 5,
+      "Y": 7,
+      "Facing": "S"
+    },
+    {
+      "BusinessId": "delivery",
+      "X": 8,
+      "Y": 4,
+      "Facing": "N"
+    },
+    {
+      "BusinessId": "ai_startup",
+      "X": 13,
+      "Y": 9,
+      "Facing": "N"
+    },
+    {
+      "BusinessId": "space",
+      "X": 16,
+      "Y": 6,
+      "Facing": "E"
+    }
+  ],
+  "Shop": {
+    "X": 15,
+    "Y": 24,
+    "Facing": "S"
+  },
+  "Permits": {
+    "BribeMaxReputation": -20,
+    "BribeCostMult": 0.6,
+    "BribeReputation": -10
+  },
+  "PlayableBusinesses": [
+    "lemonade",
+    "tacos",
+    "carwash",
+    "cafe",
+    "gym",
+    "hotel"
+  ]
+}
