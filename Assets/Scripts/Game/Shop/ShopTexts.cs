@@ -18,12 +18,12 @@ namespace Lemons.Game.Shop
             if (it.TicketMult > 1) parts.Add(Loc.T("shop.fx.ticket", Pct(it.TicketMult - 1)));
             if (it.TipBonus > 0) parts.Add(Loc.T("shop.fx.tip", Pct(it.TipBonus)));
             if (it.Ease > 0) parts.Add(Loc.T("shop.fx.ease"));
-            if (it.PatienceBonus > 0) parts.Add(Loc.T("shop.fx.patience", it.PatienceBonus.ToString("0")));
-            if (it.BossTouchSeconds > 0) parts.Add(Loc.T("shop.fx.boss", it.BossTouchSeconds.ToString("0")));
+            if (it.PatienceBonus > 0) parts.Add(Loc.T("shop.fx.patience", Loc.Num(it.PatienceBonus, "0")));
+            if (it.BossTouchSeconds > 0) parts.Add(Loc.T("shop.fx.boss", Loc.Num(it.BossTouchSeconds, "0")));
             string where = string.IsNullOrEmpty(it.BusinessId) ? Loc.T("shop.where.all") : Loc.T("shop.where.one", Loc.T("biz." + it.BusinessId));
             return string.Join(" · ", parts) + " " + where;
         }
 
-        private static string Pct(double fraction) => (fraction * 100).ToString("0");
+        private static string Pct(double fraction) => Loc.Num(fraction * 100, "0");
     }
 }

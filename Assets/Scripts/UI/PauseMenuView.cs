@@ -1,24 +1,24 @@
 using System;
-using System.Collections.Generic;
-using Lemons.Core.Format;
 using Lemons.Core.Settings;
 using UnityEngine.UIElements;
 
 namespace Lemons.UI
 {
     /// <summary>
-    /// Pausa (Esc) con las opciones de confort obligatorias (§4) y el idioma.
-    /// Cada cambio se avisa al momento con una copia de los ajustes.
+    /// Pausa (Esc): seguir, ajustes, guardar y volver al título, y salir (guardando).
+    /// Los ajustes son el mismo panel que en el título.
     /// </summary>
     public sealed class PauseMenuView
     {
         public readonly VisualElement Root;
         public event Action<GameSettings> Changed;
         public event Action Resume;
+        public event Action SaveAndTitle;
         public event Action Quit;
 
+        private readonly VisualElement panel, main;
+        private readonly SettingsPanel settings;
         private GameSettings current = new GameSettings();
-        private readonly VisualElement panel;
 
         public PauseMenuView(VisualElement root)
         {
@@ -26,80 +26,65 @@ namespace Lemons.UI
             root.Add(Root);
             panel = new VisualElement { name = "pause-panel" };
             Root.Add(panel);
+            main = new VisualElement { name = "pause-main" };
+            panel.Add(main);
+            settings = new SettingsPanel(panel);
+            settings.Changed += s => { current = s; Changed?.Invoke(s); };
+            settings.Back += ShowMain;
             Root.style.display = DisplayStyle.None;
             // Reconstruir al cambiar de idioma, pero fuera del callback del desplegable que lo provocó.
-            Loc.Changed += () => { if (Visible) panel.schedule.Execute(Build); };
+            Loc.Changed += () => { if (Visible) panel.schedule.Execute(Refresh); };
         }
 
         public bool Visible => Root.style.display == DisplayStyle.Flex;
+        public bool InSettings => settings.Root.style.display == DisplayStyle.Flex;
 
-        public void Show(GameSettings settings)
+        public void Show(GameSettings s)
         {
-            current = settings.Clone();
+            current = s.Clone();
             Root.style.display = DisplayStyle.Flex;
-            Build();
-            panel.Q<Button>("resume")?.Focus();
+            ShowMain();
         }
 
         public void Hide() => Root.style.display = DisplayStyle.None;
 
-        private void Build()
+        /// <summary>Atrás (B / Esc): de los ajustes a la pausa; desde la pausa devuelve false.</summary>
+        public bool Back()
         {
-            panel.Clear();
-            panel.Add(new Label(Loc.T("pause.title")) { name = "pause-title" });
-
-            var resume = new Button(() => Resume?.Invoke()) { name = "resume", text = Loc.T("pause.resume") };
-            panel.Add(resume);
-
-            panel.Add(new Label(Loc.T("pause.comfort")) { name = "pause-section" });
-            var scroll = new ScrollView { name = "pause-scroll" };
-            panel.Add(scroll);
-
-            AddSlider(scroll, "settings.fov", GameSettings.FovMin, GameSettings.FovMax, current.FieldOfView, v => current.FieldOfView = v, "0");
-            AddToggle(scroll, "settings.headBob", current.HeadBob, v => current.HeadBob = v);
-            AddSlider(scroll, "settings.mouseSensitivity", GameSettings.SensitivityMin, GameSettings.SensitivityMax, current.MouseSensitivity, v => current.MouseSensitivity = v, "0.0");
-            AddSlider(scroll, "settings.padSensitivity", GameSettings.SensitivityMin, GameSettings.SensitivityMax, current.GamepadSensitivity, v => current.GamepadSensitivity = v, "0.0");
-            AddToggle(scroll, "settings.invertY", current.InvertY, v => current.InvertY = v);
-            AddSlider(scroll, "settings.crosshairSize", GameSettings.CrosshairSizeMin, GameSettings.CrosshairSizeMax, current.CrosshairSize, v => current.CrosshairSize = v, "0.0");
-
-            var shapes = new List<string> { Loc.T("crosshair.dot"), Loc.T("crosshair.cross"), Loc.T("crosshair.circle"), Loc.T("crosshair.none") };
-            var shape = new DropdownField(Loc.T("settings.crosshairShape"), shapes, (int)current.Crosshair);
-            shape.RegisterValueChangedCallback(_ => { current.Crosshair = (CrosshairShape)shape.index; Emit(); });
-            scroll.Add(shape);
-
-            // Calidad gráfica: automática o fija.
-            var qualities = new List<string> { Loc.T("graphics.auto"), Loc.T("graphics.low"), Loc.T("graphics.medium"), Loc.T("graphics.high") };
-            var quality = new DropdownField(Loc.T("settings.graphics"), qualities, current.Graphics.HasValue ? (int)current.Graphics.Value + 1 : 0) { name = "graphics" };
-            quality.RegisterValueChangedCallback(_ => { current.Graphics = quality.index == 0 ? (GraphicsQuality?)null : (GraphicsQuality)(quality.index - 1); Emit(); });
-            scroll.Add(quality);
-
-            AddToggle(scroll, "settings.motionBlur", current.MotionBlur, v => current.MotionBlur = v);
-            AddToggle(scroll, "settings.reduceFlashes", current.ReduceFlashes, v => current.ReduceFlashes = v);
-
-            var langs = new List<string> { Loc.T("lang.en"), Loc.T("lang.es") };
-            var lang = new DropdownField(Loc.T("settings.language"), langs, Loc.Current == Language.Spanish ? 1 : 0);
-            lang.RegisterValueChangedCallback(_ => { current.Language = lang.index == 1 ? Language.Spanish : Language.English; Emit(); });
-            scroll.Add(lang);
-
-            panel.Add(new Button(() => Quit?.Invoke()) { name = "quit", text = Loc.T("pause.quit") });
+            if (!InSettings) return false;
+            ShowMain();
+            return true;
         }
 
-        private void AddSlider(VisualElement parent, string key, float min, float max, float value, Action<float> set, string fmt)
+        private void Refresh()
         {
-            var s = new Slider(Loc.T(key), min, max) { value = value, showInputField = false };
-            var readout = new Label(value.ToString(fmt)) { name = "readout" };
-            s.Add(readout);
-            s.RegisterValueChangedCallback(e => { set(e.newValue); readout.text = e.newValue.ToString(fmt); Emit(); });
-            parent.Add(s);
+            if (InSettings) settings.Rebuild(); else BuildMain();
         }
 
-        private void AddToggle(VisualElement parent, string key, bool value, Action<bool> set)
+        private void ShowMain()
         {
-            var t = new Toggle(Loc.T(key)) { value = value };
-            t.RegisterValueChangedCallback(e => { set(e.newValue); Emit(); });
-            parent.Add(t);
+            settings.Root.style.display = DisplayStyle.None;
+            main.style.display = DisplayStyle.Flex;
+            BuildMain();
+            main.Q<Button>("resume")?.Focus();
         }
 
-        private void Emit() => Changed?.Invoke(current.Clone());
+        private void ShowSettings()
+        {
+            main.style.display = DisplayStyle.None;
+            settings.Root.style.display = DisplayStyle.Flex;
+            settings.Show(current);
+        }
+
+        private void BuildMain()
+        {
+            main.Clear();
+            main.Add(new Label(Loc.T("pause.title")) { name = "pause-title" });
+            main.Add(new Button(() => Resume?.Invoke()) { name = "resume", text = Loc.T("pause.resume") });
+            main.Add(new Button(ShowSettings) { name = "open-settings", text = Loc.T("pause.settings") });
+            main.Add(new Button(() => SaveAndTitle?.Invoke()) { name = "save-title", text = Loc.T("pause.saveTitle") });
+            main.Add(new Button(() => Quit?.Invoke()) { name = "quit", text = Loc.T("pause.quit") });
+            foreach (var b in main.Query<Button>().ToList()) b.style.marginTop = 8;
+        }
     }
 }

@@ -17,6 +17,14 @@ namespace Lemons.Game.Audio
         private readonly Dictionary<Sfx, AudioClip> clips = new Dictionary<Sfx, AudioClip>();
         private AudioClip[] syllables;
         private AudioSource source, voice;
+        private float sfxScale = 1f, voiceScale = 1f;
+
+        /// <summary>Volúmenes de los ajustes (0-1): efectos y voces. El general va en el AudioListener.</summary>
+        public void SetVolumes(float sfxVolume, float voiceVolume)
+        {
+            sfxScale = Mathf.Clamp01(sfxVolume);
+            voiceScale = Mathf.Clamp01(voiceVolume);
+        }
         private System.Random rng = new System.Random(1234);
 
         private void Awake()
@@ -59,7 +67,7 @@ namespace Lemons.Game.Audio
         {
             if (!clips.TryGetValue(sfx, out var clip)) return;
             source.pitch = 1f + ((float)rng.NextDouble() - 0.5f) * 0.1f;
-            source.PlayOneShot(clip, volume * volumeScale);
+            source.PlayOneShot(clip, volume * volumeScale * sfxScale);
         }
 
         /// <summary>Habla en galimatías: una sílaba por cada pocas letras del texto, con el tono del personaje.</summary>
@@ -75,7 +83,7 @@ namespace Lemons.Game.Audio
             for (int i = 0; i < count; i++)
             {
                 voice.pitch = pitch * (0.92f + (float)rng.NextDouble() * 0.16f);
-                voice.PlayOneShot(syllables[rng.Next(syllables.Length)], volume * 0.8f);
+                voice.PlayOneShot(syllables[rng.Next(syllables.Length)], volume * 0.8f * voiceScale);
                 yield return new WaitForSecondsRealtime(0.09f + (float)rng.NextDouble() * 0.05f);
             }
         }

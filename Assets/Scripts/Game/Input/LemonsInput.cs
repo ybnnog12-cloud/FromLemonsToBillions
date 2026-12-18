@@ -17,6 +17,8 @@ namespace Lemons.Game.Input
         public readonly InputAction Move, Look, Sprint, Jump, Interact, Upgrade, Vehicle;
         public readonly InputAction Squeeze, Stir, StirStick, Confirm, Skip, Leave;
         public readonly InputAction Pause, Panel, Map;
+        /// <summary>Mando: B vuelve atrás en los menús; LB/RB cambian de pestaña.</summary>
+        public readonly InputAction Back, TabPrev, TabNext;
         /// <summary>Clic izquierdo o gatillo, sostenido (arrastrar en los minijuegos de tacos, lavado y arte latte).</summary>
         public readonly InputAction Press, Point, PointStick;
 
@@ -77,6 +79,9 @@ namespace Lemons.Game.Input
             Panel.AddBinding("<Gamepad>/select");
             Map = Global.AddAction("Map", InputActionType.Button, "<Keyboard>/m");
             Map.AddBinding("<Gamepad>/dpad/up");
+            Back = Global.AddAction("Back", InputActionType.Button, "<Gamepad>/buttonEast");
+            TabPrev = Global.AddAction("TabPrev", InputActionType.Button, "<Gamepad>/leftShoulder");
+            TabNext = Global.AddAction("TabNext", InputActionType.Button, "<Gamepad>/rightShoulder");
 
             foreach (var map in Asset.actionMaps) map.actionTriggered += OnAnyAction;
             Global.Enable();
@@ -112,7 +117,7 @@ namespace Lemons.Game.Input
         public string StirKey => UsingGamepad ? Loc.T("key.stick") : Loc.T("key.wheel");
         public string SkipKey => UsingGamepad ? "X" : "E";
         public string LeaveKey => UsingGamepad ? "B" : Loc.T("key.mouseRight");
-        public string PanelKey => UsingGamepad ? "Select" : Loc.T("key.panel");
+        public string PanelKey => UsingGamepad ? Loc.T("key.select") : Loc.T("key.panel");
         public string VehicleKey => UsingGamepad ? "RB" : "F";
         public string MapKey => UsingGamepad ? Loc.T("key.dpadUp") : "M";
         public string PressKey => UsingGamepad ? "RT" : Loc.T("key.mouseLeft");

@@ -763,7 +763,7 @@
     {
       "key": "strike.pizza",
       "en": "Pizza party · {0}",
-      "es": "Pizza party · {0}"
+      "es": "Fiesta de pizza · {0}"
     },
     {
       "key": "strike.replace",
@@ -2489,6 +2489,291 @@
       "key": "graphics.high",
       "en": "High (prettiest)",
       "es": "Alta (más bonita)"
+    },
+    {
+      "key": "settings.title",
+      "en": "Settings",
+      "es": "Ajustes"
+    },
+    {
+      "key": "settings.section.comfort",
+      "en": "Comfort",
+      "es": "Comodidad"
+    },
+    {
+      "key": "settings.section.controls",
+      "en": "Controls",
+      "es": "Controles"
+    },
+    {
+      "key": "settings.section.display",
+      "en": "Display",
+      "es": "Imagen"
+    },
+    {
+      "key": "settings.section.sound",
+      "en": "Sound",
+      "es": "Sonido"
+    },
+    {
+      "key": "settings.section.language",
+      "en": "Language",
+      "es": "Idioma"
+    },
+    {
+      "key": "settings.fullscreen",
+      "en": "Full screen",
+      "es": "Pantalla completa"
+    },
+    {
+      "key": "settings.vsync",
+      "en": "Vertical sync (no tearing)",
+      "es": "Sincronía vertical (sin cortes en la imagen)"
+    },
+    {
+      "key": "settings.uiScale",
+      "en": "Interface size",
+      "es": "Tamaño de la interfaz"
+    },
+    {
+      "key": "settings.masterVolume",
+      "en": "Master volume",
+      "es": "Volumen general"
+    },
+    {
+      "key": "settings.sfxVolume",
+      "en": "Sound effects",
+      "es": "Efectos de sonido"
+    },
+    {
+      "key": "settings.voiceVolume",
+      "en": "Voices",
+      "es": "Voces"
+    },
+    {
+      "key": "settings.back",
+      "en": "Back",
+      "es": "Volver"
+    },
+    {
+      "key": "settings.reset",
+      "en": "Restore defaults",
+      "es": "Valores por defecto"
+    },
+    {
+      "key": "settings.percent",
+      "en": "{0}%",
+      "es": "{0} %"
+    },
+    {
+      "key": "pause.settings",
+      "en": "Settings",
+      "es": "Ajustes"
+    },
+    {
+      "key": "pause.saveTitle",
+      "en": "Save and return to title",
+      "es": "Guardar y volver al título"
+    },
+    {
+      "key": "key.select",
+      "en": "View",
+      "es": "Vista"
+    },
+    {
+      "key": "title.logo",
+      "en": "From Lemons to Billions",
+      "es": "From Lemons to Billions"
+    },
+    {
+      "key": "title.tagline",
+      "en": "Every empire starts with a sour lemon.",
+      "es": "Todo imperio empieza con un limón agrio."
+    },
+    {
+      "key": "title.loading",
+      "en": "Loading…",
+      "es": "Cargando…"
+    },
+    {
+      "key": "title.slot",
+      "en": "Save {0}",
+      "es": "Partida {0}"
+    },
+    {
+      "key": "title.empty",
+      "en": "Empty. A whole life of entrepreneurship ahead.",
+      "es": "Vacía. Toda una vida de emprendimiento por delante."
+    },
+    {
+      "key": "title.slotMain",
+      "en": "{0} · Day {1}",
+      "es": "{0} · Día {1}"
+    },
+    {
+      "key": "title.slotDetail",
+      "en": "Played {0} · Saved {1}",
+      "es": "Jugado {0} · Guardada {1}"
+    },
+    {
+      "key": "title.damaged",
+      "en": "The last save was damaged; a backup copy will be used.",
+      "es": "La última partida estaba dañada; se usará una copia anterior."
+    },
+    {
+      "key": "title.continue",
+      "en": "Continue",
+      "es": "Continuar"
+    },
+    {
+      "key": "title.new",
+      "en": "New game",
+      "es": "Nueva partida"
+    },
+    {
+      "key": "title.start",
+      "en": "Start",
+      "es": "Empezar"
+    },
+    {
+      "key": "title.delete",
+      "en": "Delete",
+      "es": "Borrar"
+    },
+    {
+      "key": "title.confirmDelete",
+      "en": "Delete this save forever? Your lemons won't forgive you.",
+      "es": "¿Borrar esta partida para siempre? Tus limones no te lo perdonarán."
+    },
+    {
+      "key": "title.confirmNew",
+      "en": "Start over here? The current save will be lost.",
+      "es": "¿Empezar de cero aquí? Se perderá la partida que hay."
+    },
+    {
+      "key": "title.yes",
+      "en": "Yes, do it",
+      "es": "Sí, adelante"
+    },
+    {
+      "key": "title.no",
+      "en": "No, keep it",
+      "es": "No, mejor no"
+    },
+    {
+      "key": "title.quit",
+      "en": "Quit game",
+      "es": "Salir del juego"
+    },
+    {
+      "key": "save.recovered",
+      "en": "Your last save was damaged. We loaded the previous copy; you may have lost a minute or two.",
+      "es": "Tu última partida estaba dañada. Hemos cargado la copia anterior; quizá hayas perdido un minuto o dos."
+    },
+    {
+      "key": "accountant.title",
+      "en": "Accountant's report",
+      "es": "Informe del contable"
+    },
+    {
+      "key": "accountant.away",
+      "en": "You were away for {0}.",
+      "es": "Has estado fuera {0}."
+    },
+    {
+      "key": "accountant.capped",
+      "en": "Only {0} counted: even your managers have a limit.",
+      "es": "Solo cuentan {0}: hasta tus gerentes tienen un límite."
+    },
+    {
+      "key": "accountant.from",
+      "en": "Income · {0}",
+      "es": "Ingresos · {0}"
+    },
+    {
+      "key": "accountant.noManagers",
+      "en": "Income (no business has a manager)",
+      "es": "Ingresos (ningún negocio tiene gerente)"
+    },
+    {
+      "key": "accountant.supplies",
+      "en": "Supplies and upkeep",
+      "es": "Ingredientes y mantenimiento"
+    },
+    {
+      "key": "accountant.wages",
+      "en": "Wages",
+      "es": "Sueldos"
+    },
+    {
+      "key": "accountant.taxes",
+      "en": "Taxes",
+      "es": "Impuestos"
+    },
+    {
+      "key": "accountant.net",
+      "en": "Net result",
+      "es": "Resultado neto"
+    },
+    {
+      "key": "accountant.signature",
+      "en": "— Your accountant, who did not take a holiday",
+      "es": "— Tu contable, que no se ha ido de vacaciones"
+    },
+    {
+      "key": "accountant.close",
+      "en": "Got it",
+      "es": "Entendido"
+    },
+    {
+      "key": "time.lessMinute",
+      "en": "less than a minute",
+      "es": "menos de un minuto"
+    },
+    {
+      "key": "time.m",
+      "en": "{0} min",
+      "es": "{0} min"
+    },
+    {
+      "key": "time.hm",
+      "en": "{0} h {1} min",
+      "es": "{0} h {1} min"
+    },
+    {
+      "key": "time.dh",
+      "en": "{0} d {1} h",
+      "es": "{0} d {1} h"
+    },
+    {
+      "key": "accountant.comment.0",
+      "en": "We lost money while you were gone. I've labelled it 'strategic investment in nothing'.",
+      "es": "Hemos perdido dinero mientras no estabas. Lo he apuntado como «inversión estratégica en nada»."
+    },
+    {
+      "key": "accountant.comment.1",
+      "en": "The numbers are red. I'd call it festive, but the bank wouldn't.",
+      "es": "Los números están en rojo. Yo lo llamaría festivo; el banco no."
+    },
+    {
+      "key": "accountant.comment.2",
+      "en": "Modest profits. Nobody will write a book about it, but I might write a memo.",
+      "es": "Beneficios modestos. Nadie escribirá un libro, pero yo quizá un memorándum."
+    },
+    {
+      "key": "accountant.comment.3",
+      "en": "A solid shift. Your managers worked hard, and so did your absence.",
+      "es": "Buen turno. Tus gerentes trabajaron duro, y tu ausencia también."
+    },
+    {
+      "key": "accountant.comment.4",
+      "en": "Excellent results. Have you considered never coming back?",
+      "es": "Resultados excelentes. ¿Te has planteado no volver nunca?"
+    },
+    {
+      "key": "accountant.comment.5",
+      "en": "Record numbers. I've taken the liberty of ordering a slightly bigger calculator.",
+      "es": "Cifras récord. Me he tomado la libertad de pedir una calculadora un poco más grande."
     }
   ]
 }

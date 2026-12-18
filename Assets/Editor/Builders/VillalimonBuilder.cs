@@ -184,6 +184,10 @@ namespace Lemons.Editor.Builders
             volume.sharedProfile = PostFxProfile();
             var post = game.AddComponent<PostFxSettings>();
             Wire.Set(post, ("boot", boot), ("volume", volume));
+            Wire.Set(game.AddComponent<DisplaySettings>(), ("boot", boot), ("document", doc), ("sfx", sfx));
+            var session = game.AddComponent<Lemons.Game.Session.SessionManager>();
+            Wire.Set(session, ("boot", boot), ("hud", hud), ("player", player), ("sfx", sfx));
+            Wire.Set(hud, ("session", session));
 
             var es = new GameObject("EventSystem");
             es.AddComponent<EventSystem>();
@@ -929,6 +933,7 @@ namespace Lemons.Editor.Builders
             panel.referenceResolution = new Vector2Int(1920, 1080);
             panel.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
             panel.match = 0.5f;
+            panel.scale = 1f; // la escala del jugador se aplica en tiempo de juego (DisplaySettings)
             EditorUtility.SetDirty(panel);
             return panel;
         }

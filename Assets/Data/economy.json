@@ -111,5 +111,7 @@
       "CustomerMult": 1.15
     }
   ],
-  "BusinessBookValue": 0.5
+  "BusinessBookValue": 0.5,
+  "OfflineCapHours": 8,
+  "OfflineMinSeconds": 120
 }

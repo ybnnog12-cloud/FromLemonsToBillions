@@ -101,7 +101,21 @@ namespace Lemons.UI
             speech.style.display = DisplayStyle.None;
 
             floaters = Add(root, "floaters");
+            own.AddRange(new[] { top, bossTouch, banner, objective, hint, notifications, crosshair, prompt, minigame, speech, floaters });
         }
+
+        private readonly List<VisualElement> own = new List<VisualElement>();
+
+        /// <summary>
+        /// Enseña u oculta el HUD (en el título no se ve). Root es la raíz de toda la interfaz, así que se ocultan
+        /// solo los elementos propios del HUD, con visibilidad para no chocar con su display de cada fotograma.
+        /// </summary>
+        public void SetVisible(bool visible)
+        {
+            foreach (var e in own) e.style.visibility = visible ? Visibility.Visible : Visibility.Hidden;
+        }
+
+        public bool HudVisible => own.Count == 0 || own[0].style.visibility != Visibility.Hidden;
 
         private static VisualElement Add(VisualElement parent, string name)
         {

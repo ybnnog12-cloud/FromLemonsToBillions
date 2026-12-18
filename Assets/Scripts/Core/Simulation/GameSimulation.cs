@@ -127,6 +127,22 @@ namespace Lemons.Core.Simulation
             Events.Publish(new WeatherChangedEvent(next));
         }
 
+        /// <summary>
+        /// Aplica el informe del contable (§13): suma el neto sin dejar el dinero por debajo de cero por culpa del offline.
+        /// El reloj de juego no avanza.
+        /// </summary>
+        public void ApplyOffline(Save.OfflineReport r)
+        {
+            if (r == null || !r.HasReport) return;
+            double before = State.Money;
+            State.Money = Math.Max(Math.Min(before, 0), before + r.Net);
+            State.TotalEarned += r.Revenue;
+            State.TaxesPaid += r.Taxes;
+            foreach (var line in r.Lines)
+                if (State.Businesses.TryGetValue(line.BusinessId, out var st)) st.LifetimeRevenue += line.Revenue;
+            Events.Publish(new OfflineAppliedEvent(r));
+        }
+
         /// <summary>Patrimonio (§6.1): dinero más el valor de los negocios. Inmuebles y lujos llegan en M7.</summary>
         public double NetWorth()
         {

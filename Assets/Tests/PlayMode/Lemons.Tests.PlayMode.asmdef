@@ -5,6 +5,7 @@
         "Lemons.Core",
         "Lemons.Game",
         "Lemons.UI",
+        "Lemons.Platform",
         "Unity.InputSystem",
         "Unity.InputSystem.TestFramework",
         "UnityEngine.TestRunner",

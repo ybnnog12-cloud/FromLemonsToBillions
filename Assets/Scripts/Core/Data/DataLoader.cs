@@ -41,6 +41,8 @@ namespace Lemons.Core.Data
             var ec = d.Economy;
             if (ec.TaxRate < 0 || ec.TaxRate >= 1) e.Add("economy.TaxRate fuera de [0,1)");
             if (ec.SecondsPerGameDay <= 0) e.Add("economy.SecondsPerGameDay debe ser > 0");
+            if (ec.OfflineCapHours <= 0) e.Add("economy.OfflineCapHours debe ser > 0");
+            if (ec.OfflineMinSeconds < 0) e.Add("economy.OfflineMinSeconds no puede ser negativo");
             if (ec.PriceMin <= 0 || ec.PriceMax <= ec.PriceMin) e.Add("economy.PriceMin/PriceMax inválidos");
             if (ec.HourCurve == null || ec.HourCurve.Count != 24) e.Add("economy.HourCurve debe tener 24 valores");
             else for (int h = 0; h < 24; h++) if (ec.HourCurve[h] < 0) e.Add($"economy.HourCurve[{h}] negativo");

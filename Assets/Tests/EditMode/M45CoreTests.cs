@@ -186,5 +186,27 @@ namespace Lemons.Tests
             Assert.IsNull(s.Graphics);
             Assert.AreEqual(GraphicsQuality.High, new GameSettings { Graphics = GraphicsQuality.High }.Sanitize().Graphics);
         }
+
+        [Test]
+        public void NewSettingsAreClampedAndResettable()
+        {
+            var s = new GameSettings { MasterVolume = 3f, SfxVolume = -1f, VoiceVolume = float.NaN, UiScale = 9f, Language = Lemons.Core.Format.Language.Spanish }.Sanitize();
+            Assert.AreEqual(1f, s.MasterVolume);
+            Assert.AreEqual(0f, s.SfxVolume);
+            Assert.AreEqual(1f, s.VoiceVolume);
+            Assert.AreEqual(GameSettings.UiScaleMax, s.UiScale);
+            var d = GameSettings.Defaults(s);
+            Assert.AreEqual(Lemons.Core.Format.Language.Spanish, d.Language, "Restablecer no debe cambiar el idioma");
+            Assert.AreEqual(1f, d.UiScale);
+            Assert.IsTrue(d.Fullscreen);
+        }
+
+        [Test]
+        public void ValidatorRejectsBadOfflineLimits()
+        {
+            var d = TestData.Fresh();
+            d.Economy.OfflineCapHours = 0;
+            CollectionAssert.IsNotEmpty(DataValidator.Validate(d));
+        }
     }
 }

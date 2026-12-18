@@ -117,4 +117,11 @@ namespace Lemons.Core.Events
         public readonly string WeatherId;
         public WeatherChangedEvent(string weatherId) { WeatherId = weatherId; }
     }
+
+    /// <summary>Se aplicó el progreso offline (§13); la UI muestra el informe del contable.</summary>
+    public readonly struct OfflineAppliedEvent
+    {
+        public readonly Save.OfflineReport Report;
+        public OfflineAppliedEvent(Save.OfflineReport report) { Report = report; }
+    }
 }

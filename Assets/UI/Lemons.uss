@@ -287,3 +287,40 @@
 #milestone { position: absolute; top: 20%; left: 25%; right: 25%; align-items: center; padding: 14px 24px; border-radius: 18px; background-color: rgba(255, 250, 230, 0.95); border-width: 4px; border-color: rgb(255, 196, 30); transform-origin: center; }
 #milestone-title { font-size: 46px; -unity-font-style: bold; color: rgb(235, 120, 20); -unity-text-align: middle-center; }
 #milestone-text { font-size: 24px; color: rgb(43, 38, 51); -unity-text-align: middle-center; white-space: normal; }
+
+/* ---------------------------------------------------------------- M5: título, informe del contable y ajustes */
+#title { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(30, 26, 38, 0.25); flex-direction: row; align-items: center; padding-left: 70px; }
+#title-panel { width: 620px; max-height: 92%; padding: 26px 30px; background-color: rgb(255, 250, 232); border-radius: 16px; border-width: 3px; border-color: rgb(43, 38, 51); }
+#title-panel #title-logo { font-size: 46px; -unity-font-style: bold; color: rgb(230, 170, 20); -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(43, 38, 51); white-space: normal; }
+#title-tagline { font-size: 20px; color: rgb(110, 100, 120); margin-bottom: 14px; -unity-font-style: italic; white-space: normal; }
+#title-loading { font-size: 26px; margin: 30px 0; color: rgb(43, 38, 51); }
+.slot { margin: 7px 0; padding: 10px 14px; background-color: rgb(255, 240, 190); border-radius: 10px; border-width: 2px; border-color: rgb(43, 38, 51); }
+#slot-name { font-size: 22px; -unity-font-style: bold; color: rgb(43, 38, 51); }
+#slot-main { font-size: 19px; color: rgb(43, 38, 51); white-space: normal; }
+#slot-detail { font-size: 15px; color: rgb(110, 100, 120); white-space: normal; }
+.slot-row { flex-direction: row; flex-wrap: wrap; margin-top: 6px; }
+#title-panel Button { font-size: 19px; padding: 6px 12px; margin: 4px 8px 0 0; border-radius: 9px; background-color: rgb(255, 232, 115); border-color: rgb(43, 38, 51); border-width: 2px; color: rgb(43, 38, 51); }
+#title-panel Button:hover, #title-panel Button:focus { background-color: rgb(255, 210, 60); scale: 1.04 1.04; }
+#title-panel Button.danger { background-color: rgb(255, 150, 130); }
+#title-panel Label { color: rgb(43, 38, 51); }
+#title-panel .unity-base-field { margin: 6px 0; }
+#title-panel #pause-title { font-size: 34px; -unity-font-style: bold; }
+#title-panel #pause-section, #pause-panel #pause-section { font-size: 20px; -unity-font-style: bold; margin: 14px 0 4px 0; color: rgb(110, 100, 120); border-bottom-width: 2px; border-color: rgb(220, 205, 160); }
+#settings-buttons { margin-top: 10px; flex-shrink: 0; }
+#settings-buttons Button { flex-shrink: 0; min-width: 150px; }
+#pause-main Button { min-width: 360px; }
+
+#accountant { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(30, 26, 38, 0.6); align-items: center; justify-content: center; }
+#accountant-sheet { width: 620px; padding: 28px 34px; background-color: rgb(252, 249, 240); border-width: 2px; border-color: rgb(43, 38, 51); border-radius: 4px; rotate: -1deg; border-left-width: 10px; border-left-color: rgb(225, 95, 80); }
+#accountant-title { font-size: 34px; -unity-font-style: bold; color: rgb(43, 38, 51); margin-bottom: 6px; }
+#accountant-away { font-size: 20px; color: rgb(43, 38, 51); }
+#accountant-note { font-size: 16px; color: rgb(160, 100, 40); margin-bottom: 4px; white-space: normal; }
+.report-row { flex-direction: row; justify-content: space-between; padding: 5px 0; border-bottom-width: 1px; border-color: rgb(220, 210, 190); }
+.report-row Label { font-size: 19px; color: rgb(43, 38, 51); }
+.report-row.total Label { font-size: 23px; -unity-font-style: bold; }
+.report-row .negative { color: rgb(200, 60, 50); }
+.report-row .positive { color: rgb(40, 140, 70); }
+#accountant-comment { font-size: 19px; -unity-font-style: italic; color: rgb(80, 70, 90); margin-top: 16px; white-space: normal; }
+#accountant-signature { font-size: 15px; color: rgb(130, 120, 140); -unity-text-align: middle-right; margin-top: 6px; }
+#accountant-close { margin-top: 16px; align-self: center; font-size: 22px; padding: 8px 26px; border-radius: 10px; background-color: rgb(255, 232, 115); border-color: rgb(43, 38, 51); border-width: 2px; color: rgb(43, 38, 51); }
+#accountant-close:hover, #accountant-close:focus { background-color: rgb(255, 210, 60); }

@@ -2007,6 +2007,234 @@ MonoBehaviour:
     m_Key: graphics.high
     m_Metadata:
       m_Items: []
+  - m_Id: 138948722933760
+    m_Key: settings.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876800
+    m_Key: settings.section.comfort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876801
+    m_Key: settings.section.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876802
+    m_Key: settings.section.display
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876803
+    m_Key: settings.section.sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876804
+    m_Key: settings.section.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876805
+    m_Key: settings.fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876806
+    m_Key: settings.vsync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876807
+    m_Key: settings.uiScale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876808
+    m_Key: settings.masterVolume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876809
+    m_Key: settings.sfxVolume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876810
+    m_Key: settings.voiceVolume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876811
+    m_Key: settings.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876812
+    m_Key: settings.reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876813
+    m_Key: settings.percent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876814
+    m_Key: pause.settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876815
+    m_Key: pause.saveTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876816
+    m_Key: key.select
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876817
+    m_Key: title.logo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876818
+    m_Key: title.tagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876819
+    m_Key: title.loading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876820
+    m_Key: title.slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876821
+    m_Key: title.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876822
+    m_Key: title.slotMain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071104
+    m_Key: title.slotDetail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071105
+    m_Key: title.damaged
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071106
+    m_Key: title.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071107
+    m_Key: title.new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071108
+    m_Key: title.start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071109
+    m_Key: title.delete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071110
+    m_Key: title.confirmDelete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071111
+    m_Key: title.confirmNew
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071112
+    m_Key: title.yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071113
+    m_Key: title.no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071114
+    m_Key: title.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071115
+    m_Key: save.recovered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071116
+    m_Key: accountant.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071117
+    m_Key: accountant.away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071118
+    m_Key: accountant.capped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071119
+    m_Key: accountant.from
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071120
+    m_Key: accountant.noManagers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071121
+    m_Key: accountant.supplies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071122
+    m_Key: accountant.wages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071123
+    m_Key: accountant.taxes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071124
+    m_Key: accountant.net
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071125
+    m_Key: accountant.signature
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071126
+    m_Key: accountant.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071127
+    m_Key: time.lessMinute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071128
+    m_Key: time.m
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071129
+    m_Key: time.hm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071130
+    m_Key: time.dh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071131
+    m_Key: accountant.comment.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071132
+    m_Key: accountant.comment.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071133
+    m_Key: accountant.comment.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071134
+    m_Key: accountant.comment.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071135
+    m_Key: accountant.comment.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071136
+    m_Key: accountant.comment.5
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

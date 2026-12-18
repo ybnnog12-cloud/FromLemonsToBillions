@@ -36,7 +36,8 @@ namespace Lemons.Game
             folder = args[i + 1];
             Application.runInBackground = true; // sin gestor de ventanas no hay foco y el juego se pararía
             Directory.CreateDirectory(folder);
-            StartCoroutine(Array.IndexOf(args, "-lemons-shots-m45") >= 0 ? RunShop() : Run());
+            StartCoroutine(Array.IndexOf(args, "-lemons-shots-m5") >= 0 ? RunSession()
+                : Array.IndexOf(args, "-lemons-shots-m45") >= 0 ? RunShop() : Run());
         }
 
         private static IEnumerator Wait(float seconds)
@@ -75,6 +76,52 @@ namespace Lemons.Game
         }
 
         private static Vector3 TileWorld(int x, int y) => new Vector3(20 * x - 260, 0.15f, 500 - 20 * y);
+
+        /// <summary>Capturas de M5: título con ranuras, ajustes, pausa e informe del contable, en español y en inglés.</summary>
+        private IEnumerator RunSession()
+        {
+            yield return Wait(1.5f);
+            var session = FindFirstObjectByType<Lemons.Game.Session.SessionManager>();
+            var sim = boot.Ctx.Sim;
+            // Una ranura de ejemplo (se borra al final): así se ve una partida guardada.
+            var sample = Lemons.Core.Simulation.GameSimulation.NewGame(sim.Data, 7);
+            sample.Money = 18_450;
+            sample.Time = sim.Data.Economy.SecondsPerGameDay * 6.3;
+            boot.Saves.Save(0, Lemons.Core.Save.SaveCodec.Serialize(sample, DateTimeOffset.UtcNow.ToUnixTimeSeconds() - 3600, 2 * 3600 + 15 * 60));
+            foreach (var lang in new[] { Lemons.Core.Format.Language.Spanish, Lemons.Core.Format.Language.English })
+            {
+                var gs = boot.Ctx.Settings.Clone();
+                gs.Language = lang;
+                boot.ApplySettings(gs);
+                string suffix = lang == Lemons.Core.Format.Language.Spanish ? "es" : "en";
+
+                session.ShowTitle();
+                yield return Wait(1.2f);
+                yield return Shot("m5-title-" + suffix);
+                var open = UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Button>(session.Title.Root, "title-settings");
+                using (var e = UnityEngine.UIElements.NavigationSubmitEvent.GetPooled()) { e.target = open; open.SendEvent(e); }
+                yield return Wait(0.5f);
+                yield return Shot("m5-settings-" + suffix);
+                session.Title.Hide();
+                hud.Hud.SetVisible(true);
+
+                session.ShowReport(new Lemons.Core.Save.OfflineReport
+                {
+                    AwaySeconds = 5 * 3600 + 20 * 60, CountedSeconds = 5 * 3600 + 20 * 60, Revenue = 2480, Supplies = 310, Wages = 640, Taxes = 306, Net = 1224, CommentIndex = 3,
+                    Lines = { new Lemons.Core.Save.OfflineLine { BusinessId = "lemonade", Revenue = 1630 }, new Lemons.Core.Save.OfflineLine { BusinessId = "tacos", Revenue = 850 } },
+                });
+                yield return Wait(0.5f);
+                yield return Shot("m5-accountant-" + suffix);
+                session.Accountant.Close();
+
+                hud.SetPaused(true);
+                yield return Wait(0.4f);
+                yield return Shot("m5-pause-" + suffix);
+                hud.SetPaused(false);
+            }
+            boot.Saves.Delete(0);
+            Application.Quit();
+        }
 
         /// <summary>Capturas de M4.5: el bazar, su estantería y los artículos comprados en el puesto, los locales y las manos.</summary>
         private IEnumerator RunShop()

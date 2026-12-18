@@ -38,6 +38,7 @@ namespace Lemons.UI
         private GameSimulation sim;
         private string businessId;
         private bool languageChanged;
+        private bool focusTab;
 
         public ManagementPanelView(VisualElement root)
         {
@@ -56,6 +57,8 @@ namespace Lemons.UI
             body = new ScrollView(ScrollViewMode.Vertical) { name = "mgmt-body", horizontalScrollerVisibility = ScrollerVisibility.Hidden };
             window.Add(body);
             tips = new TooltipLayer(Root);
+            // Con mando, lo que gana el foco se desplaza a la vista.
+            body.RegisterCallback<FocusInEvent>(e => { if (e.target is VisualElement v && v != body && body is ScrollView sv) sv.ScrollTo(v); }, TrickleDown.TrickleDown);
             Root.style.display = DisplayStyle.None;
             Loc.Changed += () => languageChanged = true;
         }
@@ -74,6 +77,14 @@ namespace Lemons.UI
         {
             Root.style.display = DisplayStyle.None;
             tips.HideAll();
+        }
+
+        /// <summary>LB/RB: pestaña anterior o siguiente, y el foco va a la pestaña.</summary>
+        public void CycleTab(int dir)
+        {
+            int count = sim != null && sim.Data.City != null ? 3 : 2;
+            SetTab((Tab)(((int)tab + dir + count) % count));
+            focusTab = true;
         }
 
         public void SetTab(Tab which)
@@ -126,6 +137,39 @@ namespace Lemons.UI
         // ------------------------------------------------------------------ construcción
 
         private void Build(BusinessDef def, BusinessState st, string closeKey)
+        {
+            // Recordar qué tenía el foco (con mando) para devolverlo tras reconstruir.
+            var focused = Root.panel?.focusController?.focusedElement as VisualElement;
+            string focusName = null;
+            int focusIndex = -1;
+            if (focused != null && window.Contains(focused))
+            {
+                focusName = string.IsNullOrEmpty(focused.name) ? null : focused.name;
+                focusIndex = Focusables().IndexOf(focused);
+            }
+            BuildInner(def, st, closeKey);
+            if (focusTab) { focusTab = false; focusName = "tab-" + tab; }
+            if (focusName == null && focusIndex < 0) return;
+            window.schedule.Execute(() =>
+            {
+                VisualElement target = focusName != null ? window.Q(focusName) : null;
+                if (target == null && focusIndex >= 0)
+                {
+                    var all = Focusables();
+                    if (all.Count > 0) target = all[System.Math.Min(focusIndex, all.Count - 1)];
+                }
+                target?.Focus();
+            });
+        }
+
+        private System.Collections.Generic.List<VisualElement> Focusables()
+        {
+            var list = new System.Collections.Generic.List<VisualElement>();
+            window.Query<VisualElement>().Where(v => v.focusable && v.canGrabFocus && v.resolvedStyle.display != DisplayStyle.None).ForEach(list.Add);
+            return list;
+        }
+
+        private void BuildInner(BusinessDef def, BusinessState st, string closeKey)
         {
             updaters.Clear();
             tips.HideAll();

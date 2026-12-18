@@ -2051,6 +2051,238 @@ MonoBehaviour:
     m_Localized: High (prettiest)
     m_Metadata:
       m_Items: []
+  - m_Id: 138948722933760
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876800
+    m_Localized: Comfort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876801
+    m_Localized: Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876802
+    m_Localized: Display
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876803
+    m_Localized: Sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876804
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876805
+    m_Localized: Full screen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876806
+    m_Localized: Vertical sync (no tearing)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876807
+    m_Localized: Interface size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876808
+    m_Localized: Master volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876809
+    m_Localized: Sound effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876810
+    m_Localized: Voices
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876811
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876812
+    m_Localized: Restore defaults
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876813
+    m_Localized: '{0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876814
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876815
+    m_Localized: Save and return to title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876816
+    m_Localized: View
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876817
+    m_Localized: From Lemons to Billions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876818
+    m_Localized: Every empire starts with a sour lemon.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876819
+    m_Localized: "Loading\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876820
+    m_Localized: Save {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876821
+    m_Localized: Empty. A whole life of entrepreneurship ahead.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876822
+    m_Localized: "{0} \xB7 Day {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071104
+    m_Localized: "Played {0} \xB7 Saved {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071105
+    m_Localized: The last save was damaged; a backup copy will be used.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071106
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071107
+    m_Localized: New game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071108
+    m_Localized: Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071109
+    m_Localized: Delete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071110
+    m_Localized: Delete this save forever? Your lemons won't forgive you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071111
+    m_Localized: Start over here? The current save will be lost.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071112
+    m_Localized: Yes, do it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071113
+    m_Localized: No, keep it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071114
+    m_Localized: Quit game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071115
+    m_Localized: Your last save was damaged. We loaded the previous copy; you may
+      have lost a minute or two.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071116
+    m_Localized: Accountant's report
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071117
+    m_Localized: You were away for {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071118
+    m_Localized: 'Only {0} counted: even your managers have a limit.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071119
+    m_Localized: "Income \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071120
+    m_Localized: Income (no business has a manager)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071121
+    m_Localized: Supplies and upkeep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071122
+    m_Localized: Wages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071123
+    m_Localized: Taxes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071124
+    m_Localized: Net result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071125
+    m_Localized: "\u2014 Your accountant, who did not take a holiday"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071126
+    m_Localized: Got it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071127
+    m_Localized: less than a minute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071128
+    m_Localized: '{0} min'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071129
+    m_Localized: '{0} h {1} min'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071130
+    m_Localized: '{0} d {1} h'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071131
+    m_Localized: We lost money while you were gone. I've labelled it 'strategic investment
+      in nothing'.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071132
+    m_Localized: The numbers are red. I'd call it festive, but the bank wouldn't.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071133
+    m_Localized: Modest profits. Nobody will write a book about it, but I might write
+      a memo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071134
+    m_Localized: A solid shift. Your managers worked hard, and so did your absence.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071135
+    m_Localized: Excellent results. Have you considered never coming back?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071136
+    m_Localized: Record numbers. I've taken the liberty of ordering a slightly bigger
+      calculator.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

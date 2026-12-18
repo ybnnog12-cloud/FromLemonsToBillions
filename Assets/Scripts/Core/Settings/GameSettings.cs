@@ -17,7 +17,8 @@ namespace Lemons.Core.Settings
         public const float FovMin = 60f, FovMax = 110f;
         public const float SensitivityMin = 0.1f, SensitivityMax = 5f;
         public const float CrosshairSizeMin = 0.5f, CrosshairSizeMax = 2f;
-        public const int CurrentVersion = 1;
+        public const float UiScaleMin = 0.75f, UiScaleMax = 1.5f;
+        public const int CurrentVersion = 2;
 
         public int Version { get; set; } = CurrentVersion;
         public float FieldOfView { get; set; } = 75f;
@@ -34,6 +35,14 @@ namespace Lemons.Core.Settings
         public Language? Language { get; set; }
         /// <summary>Null = automático: Bajo en gráficas integradas o con poca memoria, Alto en el resto.</summary>
         public GraphicsQuality? Graphics { get; set; }
+        /// <summary>Volúmenes 0-1: general, efectos y voces (galimatías).</summary>
+        public float MasterVolume { get; set; } = 1f;
+        public float SfxVolume { get; set; } = 1f;
+        public float VoiceVolume { get; set; } = 1f;
+        /// <summary>Escala de la interfaz (§14.2: 75-150 %).</summary>
+        public float UiScale { get; set; } = 1f;
+        public bool Fullscreen { get; set; } = true;
+        public bool VSync { get; set; } = true;
 
         /// <summary>Corrige valores fuera de rango (archivo editado a mano o de otra versión).</summary>
         public GameSettings Sanitize()
@@ -42,6 +51,10 @@ namespace Lemons.Core.Settings
             MouseSensitivity = Clamp(MouseSensitivity, SensitivityMin, SensitivityMax, 1f);
             GamepadSensitivity = Clamp(GamepadSensitivity, SensitivityMin, SensitivityMax, 1f);
             CrosshairSize = Clamp(CrosshairSize, CrosshairSizeMin, CrosshairSizeMax, 1f);
+            MasterVolume = Clamp(MasterVolume, 0f, 1f, 1f);
+            SfxVolume = Clamp(SfxVolume, 0f, 1f, 1f);
+            VoiceVolume = Clamp(VoiceVolume, 0f, 1f, 1f);
+            UiScale = Clamp(UiScale, UiScaleMin, UiScaleMax, 1f);
             if (!Enum.IsDefined(typeof(CrosshairShape), Crosshair)) Crosshair = CrosshairShape.Dot;
             if (Language.HasValue && !Enum.IsDefined(typeof(Language), Language.Value)) Language = null;
             if (Graphics.HasValue && !Enum.IsDefined(typeof(GraphicsQuality), Graphics.Value)) Graphics = null;
@@ -50,6 +63,10 @@ namespace Lemons.Core.Settings
         }
 
         public GameSettings Clone() => (GameSettings)MemberwiseClone();
+
+        /// <summary>Vuelve a los valores por defecto, pero conserva el idioma elegido.</summary>
+        public static GameSettings Defaults(GameSettings keepLanguageFrom) =>
+            new GameSettings { Language = keepLanguageFrom?.Language };
 
         /// <summary>Idioma efectivo a partir del código ISO del sistema ("es", "en"...).</summary>
         public Language ResolveLanguage(string systemIsoCode) =>

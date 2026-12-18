@@ -35,6 +35,7 @@ namespace Lemons.Tests.PlayMode
         private static IEnumerator LoadScene()
         {
 #if UNITY_EDITOR
+            Lemons.Game.Session.SessionLaunch.Ephemeral(); // sin título ni guardado
             var op = UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
             while (!op.isDone) yield return null;
 #endif

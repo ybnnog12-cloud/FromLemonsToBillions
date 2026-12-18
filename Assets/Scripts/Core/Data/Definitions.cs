@@ -24,6 +24,10 @@ namespace Lemons.Core.Data
         public List<double> HourCurve { get; set; } = new List<double>();
         public List<LevelMilestone> LevelMilestones { get; set; } = new List<LevelMilestone>();
         public List<ReputationTier> ReputationTiers { get; set; } = new List<ReputationTier>();
+        /// <summary>Máximo de horas que cuentan para el progreso offline (§13).</summary>
+        public double OfflineCapHours { get; set; } = 8;
+        /// <summary>Por debajo de estos segundos fuera no hay informe del contable.</summary>
+        public double OfflineMinSeconds { get; set; } = 120;
     }
 
     public sealed class LevelMilestone

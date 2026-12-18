@@ -36,8 +36,11 @@ namespace Lemons.Game
         [SerializeField] private float floatRange = 40f;
         [SerializeField] private Lemons.Game.Shop.Confetti confetti;
         [SerializeField] private FirstPersonHands hands;
+        [SerializeField] private Lemons.Game.Session.SessionManager session;
 
         public HudView Hud { get; private set; }
+        /// <summary>Raíz de la interfaz (para las pantallas de sesión: título e informe del contable).</summary>
+        public VisualElement Root => document.rootVisualElement;
         public PauseMenuView PauseMenu { get; private set; }
         public ManagementController Management { get; private set; }
         public MinigameOverlayView Minigame { get; private set; }
@@ -63,7 +66,6 @@ namespace Lemons.Game
             PauseMenu = new PauseMenuView(root);
             PauseMenu.Changed += s => boot.ApplySettings(s);
             PauseMenu.Resume += () => SetPaused(false);
-            PauseMenu.Quit += Application.Quit;
             Minigame = new MinigameOverlayView(root);
             Management = new ManagementController(boot, this, sfx, root);
         }
@@ -184,7 +186,7 @@ namespace Lemons.Game
                 if (m.Level <= before || m.Level > e.NewLevel) continue;
                 string station = Loc.T("station." + def.Stations[e.Station].Id);
                 Hud.Celebrate(Loc.T("milestone.title"), Loc.T(m.Kind == "speed" ? "milestone.speed" : "milestone.ticket",
-                    char.ToUpperInvariant(station[0]) + station.Substring(1), m.Level, m.Multiplier.ToString("0.#")));
+                    char.ToUpperInvariant(station[0]) + station.Substring(1), m.Level, Loc.Num(m.Multiplier, "0.#")));
                 sfx.Play(Sfx.CashBig);
                 if (hands != null) hands.Celebrate();
                 var at = CounterOf(e.BusinessId);
@@ -267,15 +269,22 @@ namespace Lemons.Game
         private void Update()
         {
             var input = boot.Input;
-            if (input.Pause.WasPressedThisFrame())
+            bool sessionScreen = session != null && session.Blocking;
+            if (sessionScreen) { }
+            else if (input.Pause.WasPressedThisFrame() || input.Back.WasPressedThisFrame())
             {
-                // Esc cierra primero el panel de gestión; si no hay panel, pausa.
+                bool back = !input.Pause.WasPressedThisFrame();
+                // Esc / B cierran primero el panel de gestión o el mapa; en la pausa, de los ajustes vuelven a la pausa.
                 if (Management.IsOpen) Management.Close();
                 else if (map != null && map.IsOpen) map.Hide(true);
-                else SetPaused(!boot.Paused);
+                else if (boot.Paused) { if (!PauseMenu.Back()) SetPaused(false); }
+                else if (!back) SetPaused(true);
             }
             else if (input.Panel.WasPressedThisFrame() && !boot.Paused) { if (map != null) map.Hide(false); Management.Toggle(); }
-            else if (input.Map.WasPressedThisFrame() && !boot.Paused && map != null && !Busy) { Management.CloseQuietly(); map.Toggle(); }
+            // La cruceta arriba también navega por los menús: solo abre el mapa cuando no hay ninguno abierto.
+            else if (input.Map.WasPressedThisFrame() && !boot.Paused && map != null && !Busy && !Management.IsOpen) map.Toggle();
+            else if (Management.IsOpen && input.TabPrev.WasPressedThisFrame()) { Management.View.CycleTab(-1); sfx.Play(Sfx.Click); }
+            else if (Management.IsOpen && input.TabNext.WasPressedThisFrame()) { Management.View.CycleTab(1); sfx.Play(Sfx.Click); }
             Management.Tick();
 
             var ctx = boot.Ctx;

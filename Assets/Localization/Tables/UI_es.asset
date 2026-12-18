@@ -643,7 +643,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 63051877695554
-    m_Localized: "Pizza party \xB7 {0}"
+    m_Localized: "Fiesta de pizza \xB7 {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 63051877695555
@@ -2057,6 +2057,239 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 132326910967811
     m_Localized: "Alta (m\xE1s bonita)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948722933760
+    m_Localized: Ajustes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876800
+    m_Localized: Comodidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876801
+    m_Localized: Controles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876802
+    m_Localized: Imagen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876803
+    m_Localized: Sonido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876804
+    m_Localized: Idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876805
+    m_Localized: Pantalla completa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876806
+    m_Localized: "Sincron\xEDa vertical (sin cortes en la imagen)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876807
+    m_Localized: "Tama\xF1o de la interfaz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876808
+    m_Localized: Volumen general
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876809
+    m_Localized: Efectos de sonido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876810
+    m_Localized: Voces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876811
+    m_Localized: Volver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876812
+    m_Localized: Valores por defecto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876813
+    m_Localized: '{0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876814
+    m_Localized: Ajustes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876815
+    m_Localized: "Guardar y volver al t\xEDtulo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876816
+    m_Localized: Vista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876817
+    m_Localized: From Lemons to Billions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876818
+    m_Localized: "Todo imperio empieza con un lim\xF3n agrio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876819
+    m_Localized: "Cargando\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876820
+    m_Localized: Partida {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876821
+    m_Localized: "Vac\xEDa. Toda una vida de emprendimiento por delante."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948764876822
+    m_Localized: "{0} \xB7 D\xEDa {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071104
+    m_Localized: "Jugado {0} \xB7 Guardada {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071105
+    m_Localized: "La \xFAltima partida estaba da\xF1ada; se usar\xE1 una copia anterior."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071106
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071107
+    m_Localized: Nueva partida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071108
+    m_Localized: Empezar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071109
+    m_Localized: Borrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071110
+    m_Localized: "\xBFBorrar esta partida para siempre? Tus limones no te lo perdonar\xE1n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071111
+    m_Localized: "\xBFEmpezar de cero aqu\xED? Se perder\xE1 la partida que hay."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071112
+    m_Localized: "S\xED, adelante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071113
+    m_Localized: No, mejor no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071114
+    m_Localized: Salir del juego
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071115
+    m_Localized: "Tu \xFAltima partida estaba da\xF1ada. Hemos cargado la copia anterior;
+      quiz\xE1 hayas perdido un minuto o dos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071116
+    m_Localized: Informe del contable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071117
+    m_Localized: Has estado fuera {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071118
+    m_Localized: "Solo cuentan {0}: hasta tus gerentes tienen un l\xEDmite."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071119
+    m_Localized: "Ingresos \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071120
+    m_Localized: "Ingresos (ning\xFAn negocio tiene gerente)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071121
+    m_Localized: Ingredientes y mantenimiento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071122
+    m_Localized: Sueldos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071123
+    m_Localized: Impuestos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071124
+    m_Localized: Resultado neto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071125
+    m_Localized: "\u2014 Tu contable, que no se ha ido de vacaciones"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071126
+    m_Localized: Entendido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071127
+    m_Localized: menos de un minuto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071128
+    m_Localized: '{0} min'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071129
+    m_Localized: '{0} h {1} min'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071130
+    m_Localized: '{0} d {1} h'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071131
+    m_Localized: "Hemos perdido dinero mientras no estabas. Lo he apuntado como \xABinversi\xF3n
+      estrat\xE9gica en nada\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071132
+    m_Localized: "Los n\xFAmeros est\xE1n en rojo. Yo lo llamar\xEDa festivo; el
+      banco no."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071133
+    m_Localized: "Beneficios modestos. Nadie escribir\xE1 un libro, pero yo quiz\xE1
+      un memor\xE1ndum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071134
+    m_Localized: "Buen turno. Tus gerentes trabajaron duro, y tu ausencia tambi\xE9n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071135
+    m_Localized: "Resultados excelentes. \xBFTe has planteado no volver nunca?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138948769071136
+    m_Localized: "Cifras r\xE9cord. Me he tomado la libertad de pedir una calculadora
+      un poco m\xE1s grande."
     m_Metadata:
       m_Items: []
   references:
