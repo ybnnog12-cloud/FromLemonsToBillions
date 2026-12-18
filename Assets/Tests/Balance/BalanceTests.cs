@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Threading.Tasks;
 using Lemons.Core.Data;
 using NUnit.Framework;
 
@@ -17,15 +18,13 @@ namespace Lemons.Tests.Balance
         [Test, Timeout(120000)]
         public void FirstCityPacingMatchesTheDesign()
         {
+            // Cada semilla es una partida independiente (sin estado compartido): se juegan a la vez para caber en 2 min.
             var runs = new List<BalanceBot>();
             foreach (var seed in BalanceBot.Seeds)
-            {
-                var data = DataLoader.Load(R("economy.json"), R("businesses.json"), R("weather.json"), R("minigames.json"), R("employees.json"),
-                    R(Path.Combine("cities", "city_01.json")), R("vehicles.json"));
-                var bot = new BalanceBot(data, seed);
-                bot.Run(BalanceBot.MaxSeconds, BalanceBot.NetWorthGoal);
-                runs.Add(bot);
-            }
+                runs.Add(new BalanceBot(DataLoader.Load(R("economy.json"), R("businesses.json"), R("weather.json"), R("minigames.json"), R("employees.json"),
+                    R(Path.Combine("cities", "city_01.json")), R("vehicles.json")), seed));
+            var tasks = runs.ConvertAll(bot => Task.Run(() => bot.Run(BalanceBot.MaxSeconds, BalanceBot.NetWorthGoal)));
+            Task.WaitAll(tasks.ToArray());
             var errors = new List<string>();
             foreach (var (id, target) in BalanceBot.Targets)
             {

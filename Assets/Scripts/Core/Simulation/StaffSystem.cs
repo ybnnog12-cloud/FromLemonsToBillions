@@ -72,9 +72,11 @@ namespace Lemons.Core.Simulation
                 return;
             }
             double k = 1 - Math.Exp(-S.Morale.ApproachPerDay * days);
-            foreach (var w in st.AllWorkers())
+            double team = StaffModel.TeamMoraleSum(S, st);
+            foreach (var station in st.Stations)
+            foreach (var w in station.Workers)
             {
-                double target = StaffModel.MoraleTarget(Data, State, st, w);
+                double target = StaffModel.MoraleTarget(Data, State, st, w, team);
                 w.Morale = Math.Min(StaffModel.MoraleCap(S, w), w.Morale + (target - w.Morale) * k);
             }
         }

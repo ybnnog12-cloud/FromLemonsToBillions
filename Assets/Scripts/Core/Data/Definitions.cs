@@ -56,6 +56,8 @@ namespace Lemons.Core.Data
         public List<StationDef> Stations { get; set; } = new List<StationDef>();
         /// <summary>Velocidad (ventas/s) de la persona trabajando a mano en una estación.</summary>
         public double ManualSpeed { get; set; }
+        /// <summary>Ingredientes que gasta cada venta ($). El margen real es precio − coste (§6.5 revisado).</summary>
+        public double UnitCost { get; set; }
     }
 
     public sealed class StationDef
@@ -93,10 +95,24 @@ namespace Lemons.Core.Data
         /// <summary>Ciudad actual (cities/city_XX.json). Puede faltar en datos de prueba: entonces no hay barrios.</summary>
         public CityDef City { get; set; }
         public List<VehicleDef> Vehicles { get; set; } = new List<VehicleDef>();
-        public VehicleDef Vehicle(string id) => Vehicles.Find(v => v.Id == id);
+        public VehicleDef Vehicle(string id)
+        {
+            for (int i = 0; i < Vehicles.Count; i++) if (Vehicles[i].Id == id) return Vehicles[i];
+            return null;
+        }
 
-        public BusinessDef Business(string id) => Businesses.Find(b => b.Id == id);
-        public WeatherDef WeatherById(string id) => Weather.Find(w => w.Id == id);
+        // Búsquedas con bucle simple: se llaman en cada tick y una lambda crearía basura (lento en el Mono de Unity).
+        public BusinessDef Business(string id)
+        {
+            for (int i = 0; i < Businesses.Count; i++) if (Businesses[i].Id == id) return Businesses[i];
+            return null;
+        }
+
+        public WeatherDef WeatherById(string id)
+        {
+            for (int i = 0; i < Weather.Count; i++) if (Weather[i].Id == id) return Weather[i];
+            return null;
+        }
     }
 
     public sealed class MinigameData
@@ -193,11 +209,15 @@ namespace Lemons.Core.Data
     public sealed class CustomersConfig
     {
         public int MaxQueue { get; set; }
+        /// <summary>Segundos que aguanta el primero de la cola sin que nadie le atienda antes de irse enfadado (0: infinita).</summary>
+        public double PatienceSeconds { get; set; }
     }
 
     public sealed class TutorialConfig
     {
         /// <summary>Meta de ahorro que aparece al terminar el tutorial (§15).</summary>
         public double SaveGoal { get; set; }
+        /// <summary>Mejoras del puesto que hay que comprar antes de que llegue el primo (§6.5 revisado: el principio cuesta más).</summary>
+        public int UpgradesBeforeCousin { get; set; } = 1;
     }
 }

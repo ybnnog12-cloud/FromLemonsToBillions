@@ -66,7 +66,7 @@ namespace Lemons.Tests
         }
 
         [Test]
-        public void SaveGoalComesFromData() => Assert.AreEqual(200, NewCtx().Tutorial.SaveGoal);
+        public void SaveGoalComesFromData() => Assert.AreEqual(TestData.Load().Minigames.Tutorial.SaveGoal, NewCtx().Tutorial.SaveGoal);
     }
 
     public class EventTests

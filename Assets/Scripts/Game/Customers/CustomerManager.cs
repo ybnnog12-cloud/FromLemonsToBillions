@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Lemons.Core.Economy;
 using Lemons.Core.Events;
 using Lemons.Core.Simulation;
+using Lemons.UI;
 using UnityEngine;
 
 namespace Lemons.Game.Customers
@@ -28,12 +29,21 @@ namespace Lemons.Game.Customers
         [SerializeField] private Color[] shirts = { Color.red };
         [SerializeField] private Color[] skins = { Color.white };
         [SerializeField] private Color[] hairs = { Color.black };
+        /// <summary>Para el grito del cliente que se cansa de esperar (opcional).</summary>
+        [SerializeField] private HudPresenter hud;
+        [SerializeField] private int patienceLines = 6;
 
         private readonly List<Customer> queue = new List<Customer>();
         private readonly List<Customer> pool = new List<Customer>();
         private readonly ArrivalClock clock = new ArrivalClock();
         private System.Random rng;
         private int passersBy;
+        private Customer waitingFront;
+        private float waitingSince;
+
+        /// <summary>Clientes que se han ido sin comprar por esperar demasiado.</summary>
+        public int LostCustomers { get; private set; }
+        public event Action<Customer> LostPatience;
 
         public string BusinessId => string.IsNullOrEmpty(businessId) ? boot.BusinessId : businessId;
         public int QueueLength => queue.Count;
@@ -66,6 +76,26 @@ namespace Lemons.Game.Customers
             double demand = EconomyModel.Demand(ctx.Data, def, st, ctx.Sim.State);
             int arrivals = clock.Advance(Time.deltaTime, demand);
             for (int i = 0; i < arrivals; i++) Arrive();
+            CheckPatience();
+        }
+
+        /// <summary>§6.5 revisado: el primero de la cola espera un rato; si nadie le atiende, se va enfadado.</summary>
+        private void CheckPatience()
+        {
+            double patience = boot.Ctx.Data.Minigames.Customers.PatienceSeconds;
+            var front = CustomerAtCounter ? queue[0] : null;
+            if (front != waitingFront) { waitingFront = front; waitingSince = Time.time; }
+            // Mientras el jugador atiende, el reloj no corre: el cliente ve que alguien está en ello.
+            if (front == null || PlayerServing) { waitingSince = Time.time; return; }
+            if (patience <= 0 || Time.time - waitingSince < patience) return;
+            queue.RemoveAt(0);
+            waitingFront = null;
+            LostCustomers++;
+            front.Angry = true;
+            if (hud != null) hud.Speak(Loc.T("npc.customer"), Loc.T("patience." + rng.Next(patienceLines)), front, 2.5f);
+            LostPatience?.Invoke(front);
+            front.Leave(Pick(spawnPoints).position, false, Release);
+            Reposition();
         }
 
         /// <summary>Hace llegar a un cliente ya (también lo usan las pruebas).</summary>

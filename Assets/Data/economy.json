@@ -11,9 +11,9 @@
   "BossTouchMaxSeconds": 180,
   "ManualQualityTips": [
     0.0,
-    0.1,
-    0.25,
-    0.5
+    0.05,
+    0.2,
+    0.6
   ],
   "StartingMoney": 0,
   "HourCurve": [

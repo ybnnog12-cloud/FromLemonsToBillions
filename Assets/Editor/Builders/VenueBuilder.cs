@@ -163,7 +163,7 @@ namespace Lemons.Editor.Builders
             };
             var look = BuildKit.Empty("CounterLookAt", go.transform, new Vector3(0, 0.85f, 0)).transform;
             Wire.Set(cm, ("boot", boot), ("businessId", id), ("player", player), ("prefab", customerPrefab), ("spawnPoints", spawns),
-                ("queueSlots", slots), ("counterLookAt", look), ("shirts", shirts), ("skins", skins), ("hairs", hairs));
+                ("queueSlots", slots), ("counterLookAt", look), ("shirts", shirts), ("skins", skins), ("hairs", hairs), ("hud", hud));
             cm.enabled = false;
             return cm;
         }

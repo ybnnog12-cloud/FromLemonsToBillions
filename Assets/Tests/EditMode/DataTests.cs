@@ -19,7 +19,7 @@ namespace Lemons.Tests
         }
 
         [TestCase("lemonade", 0, 1, 1.07)]
-        [TestCase("tacos", 200, 6, 1.08)]
+        [TestCase("tacos", 300, 6, 1.08)]
         [TestCase("carwash", 2500, 25, 1.09)]
         [TestCase("space", 350e6, 500000, 1.15)]
         public void BusinessTableMatchesDesign(string id, double unlock, double ticket, double r)

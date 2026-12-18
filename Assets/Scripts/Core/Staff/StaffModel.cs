@@ -39,7 +39,7 @@ namespace Lemons.Core.Staff
         public static double BusinessSalaryMult(StaffData s, BusinessState b)
         {
             double m = 1;
-            foreach (var w in b.AllWorkers()) m *= Trait(s, w)?.BusinessSalaryMult ?? 1.0;
+            foreach (var st in b.Stations) foreach (var w in st.Workers) m *= Trait(s, w)?.BusinessSalaryMult ?? 1.0;
             if (b.Manager != null) m *= Trait(s, b.Manager)?.BusinessSalaryMult ?? 1.0;
             return Math.Max(0.5, m);
         }
@@ -57,8 +57,11 @@ namespace Lemons.Core.Staff
         public static double CostsPerDay(StaffData s, BusinessState b)
         {
             double sum = ManagerSalaryPerDay(s, b) + PerksPerDay(s, b);
-            if (b.Strike != StrikeStatus.Striking)
-                foreach (var w in b.AllWorkers()) sum += WorkerSalaryPerDay(s, b, w);
+            if (b.Strike == StrikeStatus.Striking) return sum;
+            // Igual que sumar WorkerSalaryPerDay de cada uno, pero el multiplicador común se calcula una sola vez (se llama en cada tick).
+            double common = b.WageMult * BusinessSalaryMult(s, b);
+            foreach (var st in b.Stations)
+                foreach (var w in st.Workers) sum += w.SalaryPerDay * (Trait(s, w)?.SalaryMult ?? 1.0) * common;
             return sum;
         }
 
@@ -67,13 +70,30 @@ namespace Lemons.Core.Staff
         {
             // Un mismo rasgo no se acumula: diez influencers no traen diez veces más clientes que uno.
             double m = 1;
-            var seen = new HashSet<string>();
-            foreach (var w in b.AllWorkers())
+            if (s == null) return m;
+            foreach (var t in s.Traits)
             {
-                var t = Trait(s, w);
-                if (t != null && seen.Add(t.Id)) m *= t.CustomerMult;
+                if (t.CustomerMult == 1.0) continue;
+                if (HasTrait(b, t.Id)) m *= t.CustomerMult;
             }
             return m;
+        }
+
+        private static bool HasTrait(BusinessState b, string traitId)
+        {
+            foreach (var st in b.Stations)
+                foreach (var w in st.Workers)
+                    if (w.TraitId == traitId) return true;
+            return false;
+        }
+
+        /// <summary>Suma de la moral que aportan los rasgos de todo el equipo (gerente incluido).</summary>
+        public static double TeamMoraleSum(StaffData s, BusinessState b)
+        {
+            double t = 0;
+            foreach (var st in b.Stations) foreach (var w in st.Workers) t += Trait(s, w)?.TeamMorale ?? 0;
+            if (b.Manager != null) t += Trait(s, b.Manager)?.TeamMorale ?? 0;
+            return t;
         }
 
         public static int EffectiveHonesty(StaffData s, WorkerState w) =>
@@ -99,7 +119,11 @@ namespace Lemons.Core.Staff
         public static double MoraleCap(StaffData s, WorkerState w) => Math.Min(100, Trait(s, w)?.MoraleCap ?? 100);
 
         /// <summary>Hacia dónde tiende la moral de un empleado (§8.2).</summary>
-        public static double MoraleTarget(GameData d, GameState g, BusinessState b, WorkerState w)
+        public static double MoraleTarget(GameData d, GameState g, BusinessState b, WorkerState w) =>
+            MoraleTarget(d, g, b, w, TeamMoraleSum(d.Staff, b));
+
+        /// <summary>Igual, con la suma del equipo ya calculada (cada uno no cuenta su propio rasgo).</summary>
+        public static double MoraleTarget(GameData d, GameState g, BusinessState b, WorkerState w, double teamSum)
         {
             var s = d.Staff;
             if (s == null) return w.Morale;
@@ -109,9 +133,7 @@ namespace Lemons.Core.Staff
             if (b.CulturePerk) t += m.CulturePerkBonus;
             if (b.Manager != null) t += m.ManagerBonus;
             t += m.ReputationFactor * g.Reputation;
-            foreach (var other in b.AllWorkers())
-                if (other != w) t += Trait(s, other)?.TeamMorale ?? 0;
-            if (b.Manager != null) t += Trait(s, b.Manager)?.TeamMorale ?? 0;
+            t += teamSum - (Trait(s, w)?.TeamMorale ?? 0);
             return Math.Max(0, Math.Min(MoraleCap(s, w), t));
         }
 
@@ -119,7 +141,7 @@ namespace Lemons.Core.Staff
         {
             int n = 0;
             double sum = 0;
-            foreach (var w in b.AllWorkers()) { n++; sum += w.Morale; }
+            foreach (var st in b.Stations) foreach (var w in st.Workers) { n++; sum += w.Morale; }
             return n == 0 ? 100 : sum / n;
         }
 

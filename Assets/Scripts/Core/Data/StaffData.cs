@@ -16,7 +16,12 @@ namespace Lemons.Core.Data
         /// <summary>El primo del tutorial (§15): candidato fijo.</summary>
         public CousinConfig Cousin { get; set; }
 
-        public TraitDef Trait(string id) => id == null ? null : Traits.Find(t => t.Id == id);
+        public TraitDef Trait(string id)
+        {
+            if (id == null) return null;
+            for (int i = 0; i < Traits.Count; i++) if (Traits[i].Id == id) return Traits[i];
+            return null;
+        }
     }
 
     public sealed class CandidateConfig

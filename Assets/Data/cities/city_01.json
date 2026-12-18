@@ -84,7 +84,7 @@
     {
       "Id": "el_puerto",
       "Index": 2,
-      "PermitCost": 2000,
+      "PermitCost": 1500,
       "Businesses": [
         "carwash",
         "cafe"

@@ -282,7 +282,10 @@ namespace Lemons.Game
             {
                 case TutorialStep.MeetPaco: Hud.SetObjective(Loc.T("obj.meetPaco"), -1); break;
                 case TutorialStep.FirstLemonade: Hud.SetObjective(Loc.T("obj.firstLemonade"), -1); break;
-                case TutorialStep.FirstUpgrade: Hud.SetObjective(Loc.T("obj.firstUpgrade"), -1); break;
+                case TutorialStep.FirstUpgrade:
+                    Hud.SetObjective(t.UpgradesNeeded > 1 ? Loc.T("obj.upgrades", t.UpgradesDone, t.UpgradesNeeded) : Loc.T("obj.firstUpgrade"),
+                        t.UpgradesNeeded > 1 ? (float)t.Progress : -1);
+                    break;
                 case TutorialStep.FirstHire: Hud.SetObjective(Loc.T("obj.firstHire"), -1); break;
                 default:
                     Hud.SetObjective(Loc.T("obj.save", Loc.Money(t.SaveGoal)), (float)t.Progress);

@@ -14,7 +14,7 @@
       {
         "Id": "squeeze",
         "BaseTime": 6.0,
-        "LevelCostBase": 24.0,
+        "LevelCostBase": 37.5,
         "SpeedPerLevel": 0.1,
         "WorkerSalaryPerDay": 60.0,
         "MachineCost": 250.0,
@@ -24,7 +24,7 @@
       {
         "Id": "sweeten",
         "BaseTime": 5.0,
-        "LevelCostBase": 31.2,
+        "LevelCostBase": 48.75,
         "SpeedPerLevel": 0.1,
         "WorkerSalaryPerDay": 60.0,
         "MachineCost": 250.0,
@@ -34,19 +34,20 @@
       {
         "Id": "serve",
         "BaseTime": 4.0,
-        "LevelCostBase": 38.4,
+        "LevelCostBase": 60.0,
         "SpeedPerLevel": 0.1,
         "WorkerSalaryPerDay": 60.0,
         "MachineCost": 250.0,
         "MachineMult": 3.0,
         "MachineUpkeepPerDay": 20.0
       }
-    ]
+    ],
+    "UnitCost": 0.3
   },
   {
     "Id": "tacos",
     "Order": 2,
-    "UnlockCost": 200,
+    "UnlockCost": 300,
     "TicketBase": 6,
     "CostRate": 1.08,
     "Elasticity": 1.4,
@@ -85,7 +86,8 @@
         "MachineMult": 3.0,
         "MachineUpkeepPerDay": 36.0
       }
-    ]
+    ],
+    "UnitCost": 1.8
   },
   {
     "Id": "carwash",
@@ -129,7 +131,8 @@
         "MachineMult": 3.0,
         "MachineUpkeepPerDay": 175.0
       }
-    ]
+    ],
+    "UnitCost": 7.5
   },
   {
     "Id": "cafe",
@@ -183,12 +186,13 @@
         "MachineMult": 3.0,
         "MachineUpkeepPerDay": 810.0
       }
-    ]
+    ],
+    "UnitCost": 19.8
   },
   {
     "Id": "gym",
     "Order": 5,
-    "UnlockCost": 250000,
+    "UnlockCost": 360000,
     "TicketBase": 400,
     "CostRate": 1.11,
     "Elasticity": 1.4,
@@ -227,7 +231,8 @@
         "MachineMult": 3.0,
         "MachineUpkeepPerDay": 4000.0
       }
-    ]
+    ],
+    "UnitCost": 88.0
   },
   {
     "Id": "hotel",
@@ -281,7 +286,8 @@
         "MachineMult": 3.0,
         "MachineUpkeepPerDay": 28000.0
       }
-    ]
+    ],
+    "UnitCost": 440.0
   },
   {
     "Id": "factory",
@@ -335,7 +341,8 @@
         "MachineMult": 3.0,
         "MachineUpkeepPerDay": 72418.29
       }
-    ]
+    ],
+    "UnitCost": 1980.0
   },
   {
     "Id": "delivery",
@@ -379,7 +386,8 @@
         "MachineMult": 3.0,
         "MachineUpkeepPerDay": 214012.49
       }
-    ]
+    ],
+    "UnitCost": 6600.0
   },
   {
     "Id": "ai_startup",
@@ -423,7 +431,8 @@
         "MachineMult": 3.0,
         "MachineUpkeepPerDay": 745234.78
       }
-    ]
+    ],
+    "UnitCost": 26400.0
   },
   {
     "Id": "space",
@@ -477,6 +486,7 @@
         "MachineMult": 3.0,
         "MachineUpkeepPerDay": 2692173.22
       }
-    ]
+    ],
+    "UnitCost": 110000.0
   }
 ]

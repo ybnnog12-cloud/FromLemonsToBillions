@@ -35,8 +35,24 @@ namespace Lemons.Core.Tutorial
         /// <summary>Meta de ahorro del último paso, si hay datos.</summary>
         public double SaveGoal => sim.Data.Minigames?.Tutorial?.SaveGoal ?? 0;
 
-        /// <summary>Progreso 0-1 del objetivo actual (solo tiene sentido en el paso de ahorro).</summary>
-        public double Progress => Step == TutorialStep.SaveGoal && SaveGoal > 0 ? System.Math.Min(1.0, sim.State.Money / SaveGoal) : 0;
+        /// <summary>Mejoras que pide el paso de mejorar el puesto.</summary>
+        public int UpgradesNeeded => System.Math.Max(1, sim.Data.Minigames?.Tutorial?.UpgradesBeforeCousin ?? 1);
+
+        /// <summary>Mejoras ya compradas en el negocio del primo (niveles por encima de 1).</summary>
+        public int UpgradesDone
+        {
+            get
+            {
+                if (!sim.State.Businesses.TryGetValue(CousinBusiness, out var st)) return 0;
+                int n = 0;
+                foreach (var s in st.Stations) n += s.Level - 1;
+                return n;
+            }
+        }
+
+        /// <summary>Progreso 0-1 del objetivo actual (mejoras o ahorro; -1 si el paso no tiene barra).</summary>
+        public double Progress => Step == TutorialStep.SaveGoal && SaveGoal > 0 ? System.Math.Min(1.0, sim.State.Money / SaveGoal)
+            : Step == TutorialStep.FirstUpgrade ? System.Math.Min(1.0, (double)UpgradesDone / UpgradesNeeded) : 0;
 
         public void TalkedToPaco() => Reach(TutorialStep.MeetPaco, TutorialStep.FirstLemonade);
 
@@ -46,6 +62,7 @@ namespace Lemons.Core.Tutorial
         private void OnLevel(LevelBoughtEvent e)
         {
             if (Step != TutorialStep.FirstUpgrade) return;
+            if (UpgradesDone < UpgradesNeeded) return;
             if (sim.Data.Staff == null) { Reach(TutorialStep.FirstUpgrade, TutorialStep.SaveGoal); return; }
             Reach(TutorialStep.FirstUpgrade, TutorialStep.FirstHire);
             sim.OfferCousin(CousinBusiness);

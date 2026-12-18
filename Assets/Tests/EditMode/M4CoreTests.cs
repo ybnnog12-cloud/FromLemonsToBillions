@@ -211,8 +211,8 @@ namespace Lemons.Tests
             var sim2 = TestData.NewSim();
             double b2 = sim2.State.Money;
             sim2.Execute(new ManualSaleCommand { BusinessId = "lemonade", Quality = ManualQuality.Good, ExtraTip = 0.2, ReputationDelta = -1 });
-            Assert.AreEqual(plain * (1.2 + sim.Data.Economy.ManualQualityTips[(int)ManualQuality.Good]) / (1.0 + sim.Data.Economy.ManualQualityTips[(int)ManualQuality.Good]),
-                sim2.State.Money - b2, 1e-9);
+            double tip = sim.Data.Economy.ManualQualityTips[(int)ManualQuality.Good], cost = sim.Data.Business("lemonade").UnitCost;
+            Assert.AreEqual((plain + cost) * (1.2 + tip) / (1.0 + tip) - cost, sim2.State.Money - b2, 1e-9);
             Assert.AreEqual(-1, sim2.State.Reputation);
         }
 

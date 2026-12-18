@@ -14,7 +14,7 @@ run() {
   local out="$ROOT/Logs/tests/$platform${filter:+-$filter}.xml"
   rm -f "$out"  # que un fallo de compilación no muestre resultados viejos
   echo "== $platform ${filter} =="
-  "$UNITY" -batchmode -nographics -projectPath "$ROOT" -runTests -testPlatform "$platform" \
+  "$UNITY" -batchmode -nographics -releaseCodeOptimization -projectPath "$ROOT" -runTests -testPlatform "$platform" \
     ${filter:+-testCategory "$filter"} -testResults "$out" -logFile "$ROOT/Logs/tests/$platform.log"
   local code=$?
   if [ -f "$out" ]; then

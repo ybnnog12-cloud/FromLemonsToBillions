@@ -64,6 +64,8 @@ namespace Lemons.Core.Data
                 if (string.IsNullOrEmpty(b.Id)) e.Add("Negocio sin Id");
                 else if (!ids.Add(b.Id)) e.Add($"Id de negocio duplicado: {b.Id}");
                 if (b.TicketBase <= 0) e.Add(p + ": TicketBase <= 0");
+                if (b.UnitCost < 0) e.Add(p + ": UnitCost < 0");
+                if (b.UnitCost >= b.TicketBase * ec.PriceMin) e.Add(p + ": UnitCost deja margen negativo al precio mínimo");
                 if (b.CostRate < 1.0 || b.CostRate > 1.5) e.Add(p + ": CostRate fuera de [1, 1.5]");
                 if (b.Elasticity <= 0) e.Add(p + ": Elasticity <= 0");
                 if (b.BaseCustomersPerSecond <= 0) e.Add(p + ": BaseCustomersPerSecond <= 0");

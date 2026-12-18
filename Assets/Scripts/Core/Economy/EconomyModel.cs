@@ -153,21 +153,21 @@ namespace Lemons.Core.Economy
             double revenue = sales * RevenuePerSale(d, def, st, g) * BossTouchMult(c, st) * StaffModel.CashMult(d.Staff, st);
             double salaries = d.Staff != null ? StaffModel.CostsPerDay(d.Staff, st) / c.SecondsPerGameDay : SalariesPerSecond(c, st);
             double upkeep = UpkeepPerSecond(c, def, st);
-            return new BusinessFlow(demand, capacity, sales, revenue, salaries, upkeep, bottleneck);
+            return new BusinessFlow(demand, capacity, sales, revenue, salaries, upkeep, sales * def.UnitCost, bottleneck);
         }
     }
 
     public readonly struct BusinessFlow
     {
-        public readonly double Demand, Capacity, Sales, Revenue, Salaries, Upkeep;
+        public readonly double Demand, Capacity, Sales, Revenue, Salaries, Upkeep, Ingredients;
         public readonly int BottleneckStation;
-        public double Profit => Revenue - Salaries - Upkeep;
+        public double Profit => Revenue - Salaries - Upkeep - Ingredients;
         public bool IsLosingMoney => Profit < 0;
 
-        public BusinessFlow(double demand, double capacity, double sales, double revenue, double salaries, double upkeep, int bottleneck)
+        public BusinessFlow(double demand, double capacity, double sales, double revenue, double salaries, double upkeep, double ingredients, int bottleneck)
         {
             Demand = demand; Capacity = capacity; Sales = sales; Revenue = revenue;
-            Salaries = salaries; Upkeep = upkeep; BottleneckStation = bottleneck;
+            Salaries = salaries; Upkeep = upkeep; Ingredients = ingredients; BottleneckStation = bottleneck;
         }
     }
 }

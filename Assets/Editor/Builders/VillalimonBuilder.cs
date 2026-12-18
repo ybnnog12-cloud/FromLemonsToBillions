@@ -133,7 +133,7 @@ namespace Lemons.Editor.Builders
                 BuildKit.Empty("SpawnEast", world, new Vector3(40, Curb, 6.5f)).transform,
             };
             Wire.Set(customers, ("boot", boot), ("businessId", boot.BusinessId), ("player", player.transform), ("prefab", customerPrefab), ("spawnPoints", spawns),
-                ("queueSlots", slots), ("counterLookAt", counterLook), ("shirts", shirts), ("skins", skins), ("hairs", hairs));
+                ("queueSlots", slots), ("counterLookAt", counterLook), ("shirts", shirts), ("skins", skins), ("hairs", hairs), ("hud", hud));
 
             Paco(kit, boot, sfx, hud, bench, player.transform);
             var staff = Staff(kit, world, game, boot, hud, sfx, staffDoor, machines, workerPrefab);

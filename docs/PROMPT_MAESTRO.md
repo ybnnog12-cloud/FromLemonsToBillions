@@ -171,10 +171,10 @@ Valores iniciales para la **Ciudad 1**; las ciudades 2 y 3 los multiplican por s
 | # | Negocio | Desbloqueo | Ticket base | r | Minijuego manual (§7) | Máquina estrella | Gerente (chiste) |
 |---|---|---|---|---|---|---|---|
 | 1 | **Puesto de limonada** | 0 $ | 1 $ | 1,07 | Exprimir, endulzar, servir | Exprimidor industrial | Tu primo de 12 años ("Director de Zumo") |
-| 2 | **Food truck de tacos** | 200 $ | 6 $ | 1,08 | Montar tacos según la comanda | Tortilladora automática | Chef con tatuajes y podcast |
+| 2 | **Food truck de tacos** | 300 $ | 6 $ | 1,08 | Montar tacos según la comanda | Tortilladora automática | Chef con tatuajes y podcast |
 | 3 | **Lavado de coches** | 2.500 $ | 25 $ | 1,09 | Enjabonar y aclarar con el ratón | Túnel de lavado | Exnadador olímpico |
 | 4 | **Cafetería de especialidad** | 25.000 $ | 90 $ (por mesa) | 1,10 | Arte latte (dibujar en la espuma) | Barista robótico | Barista que juzga tu pedido |
-| 5 | **Gimnasio** | 250.000 $ | 400 $ (cuota) | 1,11 | Vender cuotas que nadie cancela (timing) | Máquinas que se limpian solas | Coach de "mentalidad de tiburón" |
+| 5 | **Gimnasio** | 360.000 $ | 400 $ (cuota) | 1,11 | Vender cuotas que nadie cancela (timing) | Máquinas que se limpian solas | Coach de "mentalidad de tiburón" |
 | 6 | **Hotel boutique** | 2 M $ | 2.000 $ | 1,12 | Hacer camas a contrarreloj | Robots de limpieza | Conserje que lo sabe todo |
 | 7 | **Fábrica de refrescos** | 15 M $ | 9.000 $ (lote) | 1,12 | Línea de embotellado (clasificar) | Línea totalmente automatizada | Ingeniero alemán ficticio muy serio |
 | 8 | **App de reparto** | 60 M $ | 30.000 $ | 1,13 | Repartir en patinete por el barrio | Algoritmo de asignación | "Head of Rider Happiness" |
@@ -190,18 +190,26 @@ Notas:
 - El beneficio nunca debe quedar negativo de forma silenciosa: si un negocio pierde dinero, su icono se vuelve rojo y aparece un aviso con la causa.
 
 ### 6.5 Objetivos de ritmo (el simulador de balance debe cumplirlos ±20 %)
+*Revisado el 2026-12-18 a petición de la persona: el principio es bastante más difícil que en la versión original (food truck a los ~25 min en vez de 12, primera mudanza a ~5 h en vez de ~3,5 h).*
+
 | Momento | Hito |
 |---|---|
 | 0:30 | Primera venta manual |
-| 3:00 | Primera mejora de estación comprada |
-| 5:00 | Primer empleado contratado |
-| 12:00 | Food truck abierto |
-| 30:00 | Lavado de coches, patinete |
-| 1:00 h | Cafetería; primer dilema moral ya visto |
-| 2:00 h | Gimnasio; primer gerente; LemonPhone |
-| 3:00-4:00 h | Patrimonio 1 M $ → **primera mudanza disponible** (recomendada a ~3,5 h) |
-| 8-10 h | Segunda mudanza (a Neo Citrus) |
-| 15-25 h | **1.000 millones $ de patrimonio en Neo Citrus → final** |
+| 5:00 | Primera mejora de estación comprada |
+| 8:00 | Primer empleado contratado |
+| 25:00 | Food truck abierto |
+| 55:00 | Lavado de coches, patinete |
+| 1:45 h | Cafetería; primer dilema moral ya visto |
+| 3:30 h | Gimnasio; primer gerente; LemonPhone |
+| 4:30-5:30 h | Patrimonio 1 M $ → **primera mudanza disponible** (recomendada a ~5 h) |
+| 11-14 h | Segunda mudanza (a Neo Citrus) |
+| 20-30 h | **1.000 millones $ de patrimonio en Neo Citrus → final** |
+
+Qué hace que el principio cueste (y tenga sentido):
+- **Cada venta gasta ingredientes** (`UnitCost` en `businesses.json`): el margen de verdad es precio − coste.
+- **Los clientes tienen paciencia**: si esperan demasiado en la cola sin que nadie les atienda, se van enfadados y esa venta se pierde.
+- **Los minijuegos piden más precisión** para el "perfecto", y la propina perfecta pesa más.
+- **La tienda** (§11.3) da mejoras que se ven y se notan; las primeras cuestan lo suyo.
 
 Siempre debe existir una compra útil en menos de 60 s de juego activo (excepto justo antes de una mudanza).
 
@@ -335,6 +343,13 @@ Ver §11 para inmuebles. Sobre parcelas tuyas puedes construir **franquicias** d
 Los lujos **no** pasan a la siguiente ciudad, pero quedan en la **Vitrina de trofeos** (§12) y algunos dan Contactos extra al mudarte.
 
 ---
+
+### 11.3 Tienda (añadida el 2026-12-18 a petición de la persona)
+Un bazar físico en la Calle Mayor ("Bazar El Chollo") con estanterías donde se ve cada artículo. Se mira un artículo, se lee qué hace y se compra con E. Lo comprado **aparece en el mundo con una animación** (salta, rebota, confeti) en su sitio. Tres tipos:
+- **Mejoras de los locales**: toldos, carteles luminosos, sombrillas, neveras, música... Atraen más clientes o dan más propina.
+- **Herramientas**: cambian el minijuego (exprimidor eléctrico, plancha doble, manguera a presión...). Se ven en el mostrador o en tus manos y lo hacen más rápido o con más premio.
+- **Ropa y cosas para ti**: guantes, reloj, anillos, manga de traje... Se ven en tus manos y dan pequeñas ventajas.
+Solo se venden artículos de negocios que ya tienes; el resto se ve en la estantería con candado. Todo con dinero del juego: nada de micropagos.
 
 ## 12. PRESTIGIO: LA MUDANZA
 
@@ -558,6 +573,10 @@ Contratación, rasgos, moral, huelga, máquinas, gerentes, "Toque del Jefe", pan
 **M4 · Villalimón completa**
 Generador de ciudad por teselas, 6 barrios con permisos, negocios 1-6 con sus locales y minijuegos, patinete y coche, día/noche, clima, mapa.
 ✅ El simulador de balance cumple los hitos hasta la primera mudanza; PlayMode recorre los 6 barrios.
+
+**M4.5 · Calidad, dificultad y tienda** *(añadido el 2026-12-18 a petición de la persona, antes de M5)*
+Principio más difícil y con sentido (ingredientes, paciencia, minijuegos más exigentes) con los nuevos objetivos de §6.5; tienda de §11.3 con artículos que aparecen en el mundo; animaciones de personajes, manos y minijuegos; "juice" de §16.4 adelantado (monedas que vuelan, confeti, puesto que cambia al mejorar); mejora gráfica (luz de borde, contorno del entorno, agua, viento, sombras) con preajustes de calidad para que vaya bien en gráficas integradas; repaso de rendimiento de los scripts.
+✅ El simulador cumple los nuevos objetivos de §6.5 hasta la primera mudanza; PlayMode compra en la tienda y el artículo aparece en el mundo; el juego en calidad Baja no baja de 30 FPS en la calle del puesto en esta máquina sin gráfica.
 
 **M5 · Guardado, offline, ajustes e idiomas**
 Guardado robusto con copias, informe del contable, menú de ajustes completo, Localization EN/ES de todo lo existente, mando completo.

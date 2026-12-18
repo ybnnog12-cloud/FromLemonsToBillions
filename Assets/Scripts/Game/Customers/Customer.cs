@@ -1,4 +1,5 @@
 using System;
+using Lemons.Game.Npc;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -6,7 +7,7 @@ namespace Lemons.Game.Customers
 {
     /// <summary>Un cliente cabezón que anda con NavMesh, hace cola, recibe su limonada y se va (§3, §16.3).</summary>
     [RequireComponent(typeof(NavMeshAgent))]
-    public sealed class Customer : MonoBehaviour
+    public sealed class Customer : MonoBehaviour, ISpeaker
     {
         [SerializeField] private Transform visual;
         [SerializeField] private Renderer[] shirtRenderers;
@@ -26,6 +27,8 @@ namespace Lemons.Game.Customers
         public bool Arrived { get; private set; }
         /// <summary>Da saltitos en el sitio (huelguistas coreando).</summary>
         public bool Cheering { get; set; }
+        /// <summary>Se ha cansado de esperar: se va pisando fuerte.</summary>
+        public bool Angry { get; set; }
         public Vector3 HeadPosition => transform.position + Vector3.up * headHeight;
 
         private void Awake()
@@ -55,6 +58,7 @@ namespace Lemons.Game.Customers
         {
             leaving = false;
             Cheering = false;
+            Angry = false;
             Arrived = false;
             onArrivedAtExit = null;
             faceTowards = null;

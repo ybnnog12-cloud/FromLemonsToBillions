@@ -40,6 +40,7 @@ namespace Lemons.Tests.Balance
         private GameData Data => Ctx.Data;
         public readonly Dictionary<string, double> Milestones = new Dictionary<string, double>();
         private double manualClock, thinkClock, hireAskedAt = -1;
+        private readonly Dictionary<string, int> headhunterDay = new Dictionary<string, int>();
         public double Time { get; private set; }
         /// <summary>Traza opcional cada 10 minutos (para afinar a mano).</summary>
         public Action<string> Log;
@@ -198,8 +199,14 @@ namespace Lemons.Tests.Balance
                     }
                 }
                 // 4b. Refuerzo en el cuello de botella (un segundo trabajador), si sale a cuenta.
-                if (Ctx.Tutorial.Step >= TutorialStep.SaveGoal && st.Candidates.Count == 0 && state.Money >= Data.Staff.Candidates.HeadhunterCost * 50)
+                // Como mucho una llamada al cazatalentos por negocio y día de juego (si no, contratar y despedir en bucle se come el dinero).
+                int today = EconomyModel.Day(Data.Economy, state.Time);
+                if (Ctx.Tutorial.Step >= TutorialStep.SaveGoal && st.Candidates.Count == 0 && state.Money >= Data.Staff.Candidates.HeadhunterCost * 50
+                    && (!headhunterDay.TryGetValue(def.Id, out int lastCall) || lastCall != today))
+                {
+                    headhunterDay[def.Id] = today;
                     Sim.Execute(new RefreshCandidatesCommand { BusinessId = def.Id });
+                }
                 if (Ctx.Tutorial.Step >= TutorialStep.SaveGoal && st.Candidates.Count > 0)
                 {
                     EconomyModel.BusinessCapacity(Data.Economy, def, st, out int neck);
@@ -214,6 +221,20 @@ namespace Lemons.Tests.Balance
                         }
                     }
                 }
+                // 4c. Sobra gente: si despedir al último de una estación con dos o más sube el beneficio, se despide.
+                if (Ctx.Tutorial.Step >= TutorialStep.SaveGoal)
+                    for (int s = 0; s < st.Stations.Count; s++)
+                    {
+                        var ws = st.Stations[s].Workers;
+                        if (ws.Count < 2) continue;
+                        double with = AverageProfit(def.Id);
+                        var last = ws[ws.Count - 1];
+                        int idx = ws.Count - 1;
+                        ws.RemoveAt(idx);
+                        double without = AverageProfit(def.Id);
+                        ws.Insert(idx, last);
+                        if (without > with + 0.02 * Math.Abs(with)) Sim.Execute(new FireWorkerCommand { BusinessId = def.Id, WorkerId = last.Id });
+                    }
                 // 5. Gerente cuando el negocio da para pagarlo con holgura.
                 if (st.Manager == null && Data.Staff != null && st.CountWorkers() >= 2)
                 {
@@ -366,6 +387,9 @@ namespace Lemons.Tests.Balance
             var def = Data.Business(businessId);
             var st = state.Businesses[businessId];
             double saved = state.Time, total = 0;
+            // Se juzga con un día normal: contratar en plena ola de calor deja la plantilla sobrada el resto de días.
+            string weather = state.WeatherId;
+            state.WeatherId = "sunny";
             double day = Math.Floor(saved / Data.Economy.SecondsPerGameDay) * Data.Economy.SecondsPerGameDay;
             const int samples = 8;
             for (int i = 0; i < samples; i++)
@@ -374,6 +398,7 @@ namespace Lemons.Tests.Balance
                 total += EconomyModel.Flow(Data, def, st, state).Profit;
             }
             state.Time = saved;
+            state.WeatherId = weather;
             return total / samples;
         }
 
@@ -400,7 +425,7 @@ namespace Lemons.Tests.Balance
 
         /// <summary>Partidas que se juegan; cada hito se mide por la mediana (el clima y los candidatos cambian con la semilla).</summary>
         public static readonly ulong[] Seeds = { 1, 2, 3 };
-        public const double MaxSeconds = 6 * 3600;
+        public const double MaxSeconds = 8 * 3600;
         public const double NetWorthGoal = 1_000_000;
 
         /// <summary>Mediana del momento de un hito (NaN si en la mayoría de partidas no llega).</summary>
@@ -416,9 +441,9 @@ namespace Lemons.Tests.Balance
         /// <summary>Objetivos de §6.5 en segundos (ciudad 1), con el hito que los mide.</summary>
         public static readonly (string id, double seconds)[] Targets =
         {
-            ("first_sale", 30), ("first_upgrade", 180), ("first_hire", 300), ("open_tacos", 720),
-            ("open_carwash", 1800), ("vehicle_scooter", 1800), ("open_cafe", 3600), ("open_gym", 7200),
-            ("first_manager", 7200), ("networth_goal", 3.5 * 3600),
+            ("first_sale", 30), ("first_upgrade", 300), ("first_hire", 480), ("open_tacos", 1500),
+            ("open_carwash", 3300), ("vehicle_scooter", 3300), ("open_cafe", 6300), ("open_gym", 12600),
+            ("first_manager", 12600), ("networth_goal", 5 * 3600),
         };
     }
 }

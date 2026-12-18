@@ -73,7 +73,7 @@ namespace Lemons.Core.Simulation
                 var st = kv.Value;
                 var flow = EconomyModel.Flow(Data, def, st, State);
                 double revenue = flow.Revenue * dt;
-                double costs = (flow.Salaries + flow.Upkeep) * dt;
+                double costs = (flow.Salaries + flow.Upkeep + flow.Ingredients) * dt;
                 State.Money += revenue - costs;
                 State.DayProfit += revenue - costs;
                 State.TotalEarned += revenue;
@@ -85,7 +85,7 @@ namespace Lemons.Core.Simulation
                     int whole = (int)st.SalesProgress;
                     st.SalesProgress -= whole;
                     st.LifetimeSales += whole;
-                    double each = flow.Sales > 0 ? flow.Revenue / flow.Sales : 0;
+                    double each = flow.Sales > 0 ? flow.Revenue / flow.Sales - def.UnitCost : 0;
                     for (int i = 0; i < whole; i++) Events.Publish(new SaleEvent(def.Id, each, false, ManualQuality.Skipped));
                 }
                 if (st.BossTouch > 0)
@@ -286,7 +286,8 @@ namespace Lemons.Core.Simulation
             if (!TryGetBusiness(cmd.BusinessId, out var def, out var st)) return CommandResult.InvalidTarget;
             var c = Data.Economy;
             double tip = c.ManualQualityTips[(int)cmd.Quality];
-            double amount = EconomyModel.RevenuePerSale(Data, def, st, State) * (1.0 + tip + Math.Max(0, cmd.ExtraTip)) * EconomyModel.BossTouchMult(c, st);
+            // Lo que se cobra menos los ingredientes: el número que sale en pantalla es lo que ganas de verdad.
+            double amount = EconomyModel.RevenuePerSale(Data, def, st, State) * (1.0 + tip + Math.Max(0, cmd.ExtraTip)) * EconomyModel.BossTouchMult(c, st) - def.UnitCost;
             if (cmd.ReputationDelta != 0) State.Reputation = Math.Max(-100, Math.Min(100, State.Reputation + cmd.ReputationDelta));
             State.Money += amount;
             State.DayProfit += amount;

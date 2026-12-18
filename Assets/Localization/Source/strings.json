@@ -2089,6 +2089,46 @@
       "key": "shout.7",
       "en": "Slow down, it's not a startup!",
       "es": "¡Frena, que esto no es una startup!"
+    },
+    {
+      "key": "npc.customer",
+      "en": "Customer",
+      "es": "Cliente"
+    },
+    {
+      "key": "obj.upgrades",
+      "en": "Upgrade the stand ({0}/{1})",
+      "es": "Mejora el puesto ({0}/{1})"
+    },
+    {
+      "key": "patience.0",
+      "en": "I've been here for ages! Forget it.",
+      "es": "¡Llevo aquí una eternidad! Paso."
+    },
+    {
+      "key": "patience.1",
+      "en": "Is anyone even working here?",
+      "es": "¿Aquí no trabaja nadie o qué?"
+    },
+    {
+      "key": "patience.2",
+      "en": "I'll take my business elsewhere!",
+      "es": "¡Me llevo mi dinero a otra parte!"
+    },
+    {
+      "key": "patience.3",
+      "en": "One star. Zero lemons.",
+      "es": "Una estrella. Cero limones."
+    },
+    {
+      "key": "patience.4",
+      "en": "My lunch break is over. Thanks for nothing.",
+      "es": "Se me ha acabado el descanso. Gracias por nada."
+    },
+    {
+      "key": "patience.5",
+      "en": "Unbelievable. I'm telling my cousin.",
+      "es": "Increíble. Se lo pienso contar a mi primo."
     }
   ]
 }
