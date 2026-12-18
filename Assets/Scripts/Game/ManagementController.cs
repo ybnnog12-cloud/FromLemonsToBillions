@@ -3,7 +3,6 @@ using Lemons.Core.Events;
 using Lemons.Core.Simulation;
 using Lemons.Game.Audio;
 using Lemons.Game.Player;
-using Lemons.Game.Stand;
 using Lemons.UI;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -18,23 +17,29 @@ namespace Lemons.Game
     {
         private readonly GameBootstrap boot;
         private readonly HudPresenter hud;
-        private readonly LemonadeStand stand;
         private readonly SfxPlayer sfx;
         public readonly ManagementPanelView View;
 
-        private float losingSince = -1;
-        private int losingNotifiedDay = -1;
+        private readonly System.Collections.Generic.Dictionary<string, float> losingSince = new System.Collections.Generic.Dictionary<string, float>();
+        private readonly System.Collections.Generic.Dictionary<string, int> losingNotifiedDay = new System.Collections.Generic.Dictionary<string, int>();
+        private readonly System.Collections.Generic.List<string> ids = new System.Collections.Generic.List<string>();
+        private string selected;
 
-        public ManagementController(GameBootstrap boot, HudPresenter hud, LemonadeStand stand, SfxPlayer sfx, VisualElement root)
+        /// <summary>Negocio que enseña la ficha (por defecto, el puesto de limonada).</summary>
+        public string Selected => selected != null && boot.Ctx.Sim.State.Businesses.ContainsKey(selected) ? selected : boot.BusinessId;
+
+        public ManagementController(GameBootstrap boot, HudPresenter hud, SfxPlayer sfx, VisualElement root)
         {
             this.boot = boot;
             this.hud = hud;
-            this.stand = stand;
             this.sfx = sfx;
             View = new ManagementPanelView(root);
             View.Command += Execute;
             View.CloseRequested += Close;
+            View.BusinessSelected += Select;
         }
+
+        public void Select(string businessId) => selected = businessId;
 
         public bool IsOpen => View.Visible;
 
@@ -43,6 +48,7 @@ namespace Lemons.Game
             var ev = boot.Ctx.Sim.Events;
             ev.Subscribe<StaffEvent>(OnStaff);
             ev.Subscribe<WorkerHiredEvent>(OnHired);
+            ev.Subscribe<VehicleBoughtEvent>(OnVehicle);
         }
 
         public void Unsubscribe()
@@ -50,6 +56,13 @@ namespace Lemons.Game
             var ev = boot.Ctx.Sim.Events;
             ev.Unsubscribe<StaffEvent>(OnStaff);
             ev.Unsubscribe<WorkerHiredEvent>(OnHired);
+            ev.Unsubscribe<VehicleBoughtEvent>(OnVehicle);
+        }
+
+        private void OnVehicle(VehicleBoughtEvent e)
+        {
+            hud.Notify(Loc.T("notif.vehicle", Loc.T("vehicle." + e.VehicleId), boot.Input.VehicleKey), 8f);
+            sfx.Play(Sfx.CashBig);
         }
 
         public void Open(ManagementPanelView.Tab tab)
@@ -61,7 +74,7 @@ namespace Lemons.Game
                 sfx.Play(Sfx.Click);
             }
             View.Show(tab);
-            View.Refresh(boot.Ctx.Sim, boot.BusinessId, boot.Input.PanelKey);
+            View.Refresh(boot.Ctx.Sim, Selected, boot.Input.PanelKey);
             View.Root.Q<Button>("tab-" + tab)?.Focus();
         }
 
@@ -69,9 +82,14 @@ namespace Lemons.Game
         {
             if (!IsOpen) return;
             View.Hide();
-            if (stand.Working) boot.Input.UseMinigame(); else boot.Input.UseGameplay();
-            FirstPersonController.LockCursor(true);
+            hud.RestoreInput();
             sfx.Play(Sfx.Click);
+        }
+
+        /// <summary>Cierra sin sonido ni cambiar de modo (lo usa el mapa al abrirse encima).</summary>
+        public void CloseQuietly()
+        {
+            if (IsOpen) View.Hide();
         }
 
         public void Toggle()
@@ -81,24 +99,26 @@ namespace Lemons.Game
 
         public void Tick()
         {
-            if (IsOpen) View.Refresh(boot.Ctx.Sim, boot.BusinessId, boot.Input.PanelKey);
-            WatchLosses();
+            if (IsOpen) View.Refresh(boot.Ctx.Sim, Selected, boot.Input.PanelKey);
+            ids.Clear();
+            ids.AddRange(boot.Ctx.Sim.State.Businesses.Keys);
+            foreach (var id in ids) WatchLosses(id);
         }
 
         /// <summary>§6.4: si un negocio pierde dinero, se avisa con la causa (no en silencio).</summary>
-        private void WatchLosses()
+        private void WatchLosses(string id)
         {
             var ctx = boot.Ctx;
-            var def = ctx.Data.Business(boot.BusinessId);
-            var st = ctx.Sim.State.Businesses[boot.BusinessId];
+            var def = ctx.Data.Business(id);
+            var st = ctx.Sim.State.Businesses[id];
             var flow = EconomyModel.Flow(ctx.Data, def, st, ctx.Sim.State);
             bool losing = flow.IsLosingMoney && flow.Demand > 0 && (st.CountWorkers() > 0 || st.Manager != null);
-            if (!losing) { losingSince = -1; return; }
-            if (losingSince < 0) losingSince = Time.time;
+            if (!losing) { losingSince.Remove(id); return; }
+            if (!losingSince.TryGetValue(id, out float since)) losingSince[id] = since = Time.time;
             int day = EconomyModel.Day(ctx.Data.Economy, ctx.Sim.State.Time);
-            if (Time.time - losingSince > 15f && losingNotifiedDay != day)
+            if (Time.time - since > 15f && (!losingNotifiedDay.TryGetValue(id, out int notified) || notified != day))
             {
-                losingNotifiedDay = day;
+                losingNotifiedDay[id] = day;
                 hud.Notify(Loc.T("notif.losing", Loc.T("biz." + def.Id)));
                 sfx.Play(Sfx.Error);
             }
@@ -121,6 +141,17 @@ namespace Lemons.Game
                             sfx.Play(Sfx.Upgrade);
                             hud.Notify(Loc.T("notif.machine"));
                             break;
+                        case UnlockBusinessCommand u:
+                            sfx.Play(Sfx.CashBig);
+                            hud.Notify(Loc.T("notif.opened", Loc.T("biz." + u.BusinessId)), 6f);
+                            selected = u.BusinessId;
+                            break;
+                        case BuyPermitCommand p:
+                            // El aviso lo da CityView al quitar las vallas.
+                            if (p.Bribe) hud.Notify(Loc.T("notif.districtBribe"), 6f);
+                            break;
+                        case BuyVehicleCommand _:
+                            break;
                         case SetPriceCommand _:
                         case SetStaffPolicyCommand _:
                             break;
@@ -132,6 +163,10 @@ namespace Lemons.Game
                 case CommandResult.NotEnoughMoney:
                     sfx.Play(Sfx.Error);
                     hud.Notify(Loc.T("notif.cantAfford"));
+                    break;
+                case CommandResult.Locked:
+                    sfx.Play(Sfx.Error);
+                    hud.Notify(Loc.T("notif.needPermit"));
                     break;
                 case CommandResult.InvalidTarget:
                 case CommandResult.Failed:

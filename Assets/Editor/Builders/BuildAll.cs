@@ -44,7 +44,8 @@ namespace Lemons.Editor.Builders
                 scenes = Scenes,
                 locationPathName = path,
                 target = target,
-                options = BuildOptions.None,
+                // LEMONS_DEV=1: compilación de desarrollo, con números de línea en los errores.
+                options = System.Environment.GetEnvironmentVariable("LEMONS_DEV") == "1" ? BuildOptions.Development : BuildOptions.None,
             });
             Debug.Log($"[Lemons] Build {target}: {report.summary.result}, {report.summary.totalErrors} errores");
             if (report.summary.result != BuildResult.Succeeded) EditorApplication.Exit(1);

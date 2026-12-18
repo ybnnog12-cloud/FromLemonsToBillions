@@ -1,5 +1,9 @@
 using System.IO;
+using Lemons.Core.Data;
 using Lemons.Game;
+using Lemons.Game.City;
+using Lemons.Game.Minigames;
+using Lemons.Game.Vehicles;
 using Lemons.Game.Audio;
 using Lemons.Game.Customers;
 using Lemons.Game.Npc;
@@ -33,6 +37,9 @@ namespace Lemons.Editor.Builders
         private const string PanelPath = "Assets/UI/LemonsPanel.asset";
         private const string CustomerPrefabPath = BuildKit.Generated + "/Prefabs/Customer.prefab";
         private const string WorkerPrefabPath = BuildKit.Generated + "/Prefabs/Worker.prefab";
+        private const string CityJsonPath = "Assets/Data/cities/city_01.json";
+        /// <summary>Dónde cae el centro de la rejilla: la calle del puesto (tesela 13,25) queda en el origen, como en M2-M3.</summary>
+        public static readonly Vector3 CityOffset = new Vector3(30, 0, 210);
         private const string NavMeshPath = "Assets/Scenes/Villalimon/NavMesh.asset";
 
         // Las alturas: la calzada está a 0 y las aceras a 0,15.
@@ -45,13 +52,18 @@ namespace Lemons.Editor.Builders
             var kit = new BuildKit(palette);
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
+            var data = DataLoader.Load(Load<TextAsset>("Assets/Data/economy.json").text, Load<TextAsset>("Assets/Data/businesses.json").text,
+                Load<TextAsset>("Assets/Data/weather.json").text, Load<TextAsset>("Assets/Data/minigames.json").text,
+                Load<TextAsset>("Assets/Data/employees.json").text, Load<TextAsset>(CityJsonPath).text, Load<TextAsset>("Assets/Data/vehicles.json").text);
+
             var world = new GameObject("World").transform;
-            Street(kit, world);
-            var doors = Buildings(kit, world);
+            var cityBuilder = new CityBuilder(kit, data.City, CityOffset);
+            foreach (var v in data.City.Venues)
+                if (data.City.PlayableBusinesses.Contains(v.BusinessId)) cityBuilder.Reserved.Add((v.X, v.Y));
+            cityBuilder.Build(world);
             Props(kit, world);
             var bench = Bench(kit, world);
-            Bounds(world);
-            Lighting(palette);
+            var sun = Lighting(palette);
 
             // Objetos con lógica.
             var game = new GameObject("Game");
@@ -61,16 +73,49 @@ namespace Lemons.Editor.Builders
                 ("businessesJson", Load<TextAsset>("Assets/Data/businesses.json")),
                 ("weatherJson", Load<TextAsset>("Assets/Data/weather.json")),
                 ("minigamesJson", Load<TextAsset>("Assets/Data/minigames.json")),
-                ("employeesJson", Load<TextAsset>("Assets/Data/employees.json")));
+                ("employeesJson", Load<TextAsset>("Assets/Data/employees.json")),
+                ("cityJson", Load<TextAsset>(CityJsonPath)),
+                ("vehiclesJson", Load<TextAsset>("Assets/Data/vehicles.json")));
             var sfx = game.AddComponent<SfxPlayer>();
-            var customers = game.AddComponent<CustomerManager>();
+            var customers = BuildKit.Empty("LemonadeCustomers", world, Vector3.zero).AddComponent<CustomerManager>();
             var doc = game.AddComponent<UIDocument>();
             doc.panelSettings = Panel();
             var hud = game.AddComponent<HudPresenter>();
+            var host = game.AddComponent<MinigameHost>();
 
             var (player, cam, hands) = Player(kit, boot);
             var interactor = player.gameObject.AddComponent<Interactor>();
             Wire.Set(interactor, ("boot", boot), ("controller", player));
+            Wire.Set(host, ("boot", boot), ("player", player), ("hands", hands), ("sfx", sfx), ("hud", hud));
+
+            // Locales de los negocios 2-6, el edificio del puesto y los "próximamente".
+            var customerPrefab = CustomerPrefab(kit);
+            var workerPrefab = WorkerPrefab(kit);
+            var shirts = new[] { palette.accents[0], palette.accents[1], new Color(0.55f, 0.4f, 0.75f), new Color(0.3f, 0.6f, 0.35f), new Color(0.95f, 0.6f, 0.75f), new Color(0.25f, 0.35f, 0.6f) };
+            var skins = new[] { new Color(1f, 0.85f, 0.72f), new Color(0.88f, 0.67f, 0.5f), new Color(0.65f, 0.45f, 0.32f), new Color(0.45f, 0.3f, 0.2f) };
+            var hairs = new[] { new Color(0.15f, 0.12f, 0.1f), new Color(0.45f, 0.28f, 0.15f), new Color(0.9f, 0.78f, 0.45f), new Color(0.75f, 0.75f, 0.75f), new Color(0.7f, 0.25f, 0.12f) };
+            var venuesRoot = BuildKit.Empty("Venues", world, Vector3.zero).transform;
+            var venueBuilder = new VenueBuilder(kit, cityBuilder, boot, hud, sfx, host, player.transform, customerPrefab, workerPrefab, shirts, skins, hairs);
+            var venues = new System.Collections.Generic.List<VenueView>();
+            var signs = new System.Collections.Generic.List<GameObject>(cityBuilder.Signs);
+            Vector3 staffDoor = Vector3.zero;
+            foreach (var v in data.City.Venues)
+            {
+                if (v.BusinessId == boot.BusinessId) staffDoor = venueBuilder.LemonadeBackdrop(venuesRoot, v);
+                else if (data.City.PlayableBusinesses.Contains(v.BusinessId)) venues.Add(venueBuilder.Playable(venuesRoot, v));
+                else venueBuilder.ComingSoon(venuesRoot, v, signs);
+            }
+            Monuments(kit, world, cityBuilder, signs);
+            foreach (var sign in signs)
+            {
+                if (sign.TryGetComponent<FenceSign>(out var fs)) Wire.Set(fs, ("hud", hud), ("boot", boot));
+                if (sign.TryGetComponent<InfoSign>(out var info)) Wire.Set(info, ("hud", hud));
+            }
+
+            var cityView = game.AddComponent<CityView>();
+            var gateList = new System.Collections.Generic.List<DistrictGate>();
+            foreach (var g in cityBuilder.Gates) gateList.Add(new DistrictGate { districtId = g.DistrictId, otherDistrictId = g.OtherDistrictId ?? "", root = g.Root });
+            Wire.Set(cityView, ("boot", boot), ("offset", CityOffset), ("gates", gateList.ToArray()), ("venues", venues.ToArray()));
 
             var stand = Stand(kit, world, boot, player, customers, hands, sfx, hud, out var machines);
 
@@ -87,18 +132,30 @@ namespace Lemons.Editor.Builders
                 BuildKit.Empty("SpawnWest", world, new Vector3(-40, Curb, 6.5f)).transform,
                 BuildKit.Empty("SpawnEast", world, new Vector3(40, Curb, 6.5f)).transform,
             };
-            Wire.Set(customers, ("boot", boot), ("prefab", CustomerPrefab(kit)), ("spawnPoints", spawns),
-                ("queueSlots", slots), ("counterLookAt", counterLook),
-                ("shirts", new[] { palette.accents[0], palette.accents[1], new Color(0.55f, 0.4f, 0.75f), new Color(0.3f, 0.6f, 0.35f), new Color(0.95f, 0.6f, 0.75f), new Color(0.25f, 0.35f, 0.6f) }),
-                ("skins", new[] { new Color(1f, 0.85f, 0.72f), new Color(0.88f, 0.67f, 0.5f), new Color(0.65f, 0.45f, 0.32f), new Color(0.45f, 0.3f, 0.2f) }),
-                ("hairs", new[] { new Color(0.15f, 0.12f, 0.1f), new Color(0.45f, 0.28f, 0.15f), new Color(0.9f, 0.78f, 0.45f), new Color(0.75f, 0.75f, 0.75f), new Color(0.7f, 0.25f, 0.12f) }));
+            Wire.Set(customers, ("boot", boot), ("businessId", boot.BusinessId), ("player", player.transform), ("prefab", customerPrefab), ("spawnPoints", spawns),
+                ("queueSlots", slots), ("counterLookAt", counterLook), ("shirts", shirts), ("skins", skins), ("hairs", hairs));
 
             Paco(kit, boot, sfx, hud, bench, player.transform);
-            var staff = Staff(kit, world, game, boot, hud, sfx, doors, machines);
-            Wire.Set(game.AddComponent<DevShots>(), ("boot", boot), ("hud", hud), ("staff", staff), ("player", player));
+            var staff = Staff(kit, world, game, boot, hud, sfx, staffDoor, machines, workerPrefab);
+
+            // Vehículos, mapa, tráfico, peatones, día y noche.
+            var garage = Vehicles(kit, game, boot, player, sfx);
+            var map = game.AddComponent<MapPresenter>();
+            Wire.Set(map, ("boot", boot), ("hud", hud), ("document", doc), ("city", cityView), ("garage", garage), ("player", player), ("sfx", sfx));
+            var templates = BuildKit.Empty("Templates", null, new Vector3(0, -50, 0));
+            var traffic = BuildKit.Empty("Traffic", null, Vector3.zero).AddComponent<TrafficSystem>();
+            Wire.Set(traffic, ("city", cityView), ("player", player.transform), ("garage", garage), ("carTemplates", TrafficCars(kit, templates.transform)));
+            var walkers = BuildKit.Empty("Pedestrians", null, Vector3.zero).AddComponent<PedestrianSystem>();
+            Wire.Set(walkers, ("city", cityView), ("player", player.transform), ("garage", garage), ("hud", hud), ("template", PedestrianTemplate(kit, templates.transform)));
+            var cycle = game.AddComponent<DayNightCycle>();
+            Wire.Set(cycle, ("boot", boot), ("sun", sun), ("rain", Rain(game.transform)), ("follow", player.transform));
+
+            Wire.Set(game.AddComponent<DevShots>(), ("boot", boot), ("hud", hud), ("staff", staff), ("player", player),
+                ("city", cityView), ("garage", garage), ("host", host), ("map", map), ("cycle", cycle));
 
             Wire.Set(hud, ("boot", boot), ("document", doc), ("styleSheet", Load<StyleSheet>("Assets/UI/Lemons.uss")),
-                ("player", player), ("interactor", interactor), ("stand", stand), ("sfx", sfx));
+                ("player", player), ("interactor", interactor), ("stand", stand), ("sfx", sfx),
+                ("host", host), ("city", cityView), ("garage", garage), ("map", map));
 
             var volume = new GameObject("PostFx").AddComponent<Volume>();
             volume.isGlobal = true;
@@ -118,100 +175,13 @@ namespace Lemons.Editor.Builders
             Debug.Log("[Lemons] Escena generada: " + ScenePath);
         }
 
-        // ---------------------------------------------------------------- calle
-
-        private static void Street(BuildKit kit, Transform world)
-        {
-            var p = kit.Palette;
-            var street = BuildKit.Empty("Street", world, Vector3.zero).transform;
-            kit.Part("Road", street, kit.Box(new Vector3(120, 0.2f, 8), 0.01f), kit.Mat("Road", p.road, 0.05f, 0.05f), new Vector3(0, -0.1f, 0), collider: true);
-            // Líneas discontinuas de la calzada.
-            var lineMat = kit.Mat("RoadLine", new Color(0.97f, 0.95f, 0.85f), 0, 0);
-            var dash = kit.Box(new Vector3(1.6f, 0.02f, 0.15f), 0.005f);
-            for (int x = -58; x <= 58; x += 4) kit.Part("Line", street, dash, lineMat, new Vector3(x, 0.005f, 0));
-            var walk = kit.Mat("Sidewalk", p.sidewalk, 0.1f, 0.05f);
-            kit.Part("SidewalkNorth", street, kit.Box(new Vector3(120, Curb, 8), 0.04f), walk, new Vector3(0, Curb / 2, 8), collider: true);
-            kit.Part("SidewalkSouth", street, kit.Box(new Vector3(120, Curb, 3), 0.04f), walk, new Vector3(0, Curb / 2, -5.5f), collider: true);
-            // Bordillo amarillo limón delante del puesto: pista visual hacia el objetivo.
-            kit.Part("CurbAccent", street, kit.Box(new Vector3(10, 0.16f, 0.25f), 0.03f), kit.Mat("CurbYellow", p.accents[2]), new Vector3(0, Curb / 2 + 0.005f, 4.1f));
-            kit.Part("Beach", street, kit.Box(new Vector3(120, 0.3f, 30), 0.05f), kit.Mat("Sand", p.ground, 0.05f, 0), new Vector3(0, -0.25f, -22), collider: true);
-            var sea = kit.Part("Sea", street, kit.Box(new Vector3(400, 0.1f, 200), 0.01f), kit.Mat("Sea", p.sea, 0.5f, 0.6f), new Vector3(0, -0.35f, -137));
-            var mod = sea.AddComponent<NavMeshModifier>();
-            mod.overrideArea = true;
-            mod.area = 1; // no caminable
-            kit.Part("Hill", street, kit.Box(new Vector3(140, 1, 60), 0.2f), kit.Mat("Grass", p.grass, 0.1f, 0), new Vector3(0, -0.4f, 42));
-        }
-
-        private static System.Collections.Generic.List<Vector3> Buildings(BuildKit kit, Transform world)
-        {
-            var doors = new System.Collections.Generic.List<Vector3>();
-            var p = kit.Palette;
-            var root = BuildKit.Empty("Buildings", world, Vector3.zero).transform;
-            var rng = new System.Random(7); // fija: la ciudad sale igual cada vez
-            var glass = kit.Mat("Window", new Color(0.35f, 0.55f, 0.7f), 0.5f, 0.8f);
-            var frame = kit.Mat("WindowFrame", new Color(0.98f, 0.98f, 0.95f), 0.1f, 0.1f);
-            var winMesh = kit.Box(new Vector3(1.0f, 1.3f, 0.1f), 0.02f);
-            var sillMesh = kit.Box(new Vector3(1.25f, 0.1f, 0.25f), 0.02f);
-            var doorMesh = kit.Box(new Vector3(1.3f, 2.3f, 0.12f), 0.03f);
-            float x = -50;
-            int n = 0;
-            while (x < 50)
-            {
-                float w = 6 + (float)rng.NextDouble() * 3;
-                float h = 5 + (float)rng.NextDouble() * 6;
-                if (Mathf.Abs(x + w / 2) < 5) h = 6; // detrás del puesto: bajo, para no tapar el cielo
-                var facade = kit.Mat("Facade" + (n % p.facades.Length), p.facades[n % p.facades.Length], 0.15f, 0.05f);
-                var accent = kit.Mat("Accent" + (n % p.accents.Length), p.accents[n % p.accents.Length]);
-                var b = BuildKit.Empty("Building" + n, root, new Vector3(x + w / 2, Curb, 16)).transform;
-                kit.Part("Body", b, kit.Box(new Vector3(w - 0.2f, h, 8), 0.12f), facade, new Vector3(0, h / 2, 0), collider: true);
-                kit.Part("Cornice", b, kit.Box(new Vector3(w, 0.35f, 8.4f), 0.06f), accent, new Vector3(0, h, 0));
-                kit.Part("Door", b, doorMesh, accent, new Vector3(((n % 3) - 1) * 1.5f, 1.15f, -4.02f));
-                doors.Add(b.position + new Vector3(((n % 3) - 1) * 1.5f, 0, -4.6f));
-                kit.Part("Awning", b, kit.Box(new Vector3(2.2f, 0.12f, 1.1f), 0.04f), accent, new Vector3(((n % 3) - 1) * 1.5f, 2.6f, -4.5f), new Vector3(-12, 0, 0));
-                int cols = Mathf.Max(2, Mathf.FloorToInt((w - 1) / 2f));
-                for (float y = 3.6f; y < h - 1.2f; y += 2.6f)
-                    for (int c = 0; c < cols; c++)
-                    {
-                        float wx = -((cols - 1) * 2f) / 2 + c * 2f;
-                        kit.Part("Window", b, winMesh, glass, new Vector3(wx, y, -4.02f));
-                        kit.Part("Sill", b, sillMesh, frame, new Vector3(wx, y - 0.7f, -4.08f));
-                    }
-                x += w;
-                n++;
-            }
-            return doors;
-        }
-
+        // ---------------------------------------------------------------- detalles del puesto
         private static void Props(BuildKit kit, Transform world)
         {
             var p = kit.Palette;
             var root = BuildKit.Empty("Props", world, Vector3.zero).transform;
-            var trunk = kit.Mat("Trunk", new Color(0.62f, 0.45f, 0.3f), 0.1f, 0);
-            var leaf = kit.Mat("Leaf", new Color(0.35f, 0.7f, 0.35f), 0.25f, 0.05f);
-            var trunkMesh = kit.Cyl(0.16f, 4.5f, 10, 0.11f);
-            var leafMesh = kit.Ball(1.0f, new Vector3(1.6f, 0.35f, 0.6f));
-            for (int i = -5; i <= 5; i++)
-            {
-                if (i == 0) continue;
-                var palm = BuildKit.Empty("Palm", root, new Vector3(i * 9 + 2, Curb, -5.5f)).transform;
-                kit.Part("Trunk", palm, trunkMesh, trunk, new Vector3(0, 2.25f, 0), new Vector3(0, 0, i % 2 == 0 ? 4 : -4), collider: true);
-                for (int k = 0; k < 5; k++)
-                    kit.Part("Frond", palm, leafMesh, leaf, Quaternion.Euler(0, k * 72, 0) * new Vector3(0.9f, 0, 0) + new Vector3(0, 4.5f, 0), new Vector3(0, k * 72, -20));
-            }
-            var pole = kit.Mat("LampPole", new Color(0.2f, 0.35f, 0.4f), 0.2f, 0.3f);
-            var bulb = kit.Mat("LampBulb", new Color(1f, 0.95f, 0.75f), 0.6f, 0.4f);
-            for (int i = -4; i <= 4; i++)
-            {
-                if (i == 0) continue;
-                var lamp = BuildKit.Empty("Lamp", root, new Vector3(i * 11 - 4, Curb, 4.6f)).transform;
-                kit.Part("Pole", lamp, kit.Cyl(0.07f, 3.6f, 8), pole, new Vector3(0, 1.8f, 0), collider: true);
-                kit.Part("Bulb", lamp, kit.Ball(0.25f), bulb, new Vector3(0, 3.7f, 0));
-            }
-            // Barandilla del paseo.
-            var rail = kit.Mat("Rail", new Color(0.98f, 0.98f, 0.95f), 0.1f, 0.2f);
-            kit.Part("Rail", root, kit.Box(new Vector3(120, 0.08f, 0.08f), 0.02f), rail, new Vector3(0, Curb + 0.9f, -6.9f));
-            var post = kit.Box(new Vector3(0.08f, 0.9f, 0.08f), 0.02f);
-            for (int x = -58; x <= 58; x += 3) kit.Part("RailPost", root, post, rail, new Vector3(x, Curb + 0.45f, -6.9f));
+            // Bordillo amarillo limón delante del puesto: pista visual hacia el objetivo.
+            kit.Part("CurbAccent", root, kit.Box(new Vector3(10, 0.16f, 0.25f), 0.03f), kit.Mat("CurbYellow", p.accents[2]), new Vector3(0, Curb / 2 + 0.005f, 4.1f));
             // Macetas con flores junto al puesto.
             var pot = kit.Mat("Pot", new Color(0.85f, 0.45f, 0.3f));
             var flower = kit.Mat("Flower", new Color(0.98f, 0.5f, 0.6f), 0.3f, 0.1f);
@@ -233,20 +203,6 @@ namespace Lemons.Editor.Builders
                 kit.Part("Leg", b, kit.Box(new Vector3(0.06f, 0.45f, 0.45f), 0.01f), iron, new Vector3(lx, 0.22f, 0));
             // Punto donde Don Paco se queda de pie junto al banco.
             return BuildKit.Empty("BenchSpot", world, new Vector3(-5.5f, Curb, 8.9f)).transform;
-        }
-
-        private static void Bounds(Transform world)
-        {
-            var root = BuildKit.Empty("Bounds", world, Vector3.zero).transform;
-            void Wall(string name, Vector3 pos, Vector3 size)
-            {
-                var go = BuildKit.Empty(name, root, pos);
-                go.AddComponent<BoxCollider>().size = size;
-                go.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
-            }
-            Wall("West", new Vector3(-44, 2, 4), new Vector3(1, 4, 30));
-            Wall("East", new Vector3(44, 2, 4), new Vector3(1, 4, 30));
-            Wall("Sea", new Vector3(0, 2, -6.95f), new Vector3(100, 4, 0.3f));
         }
 
         // ---------------------------------------------------------------- puesto
@@ -400,7 +356,7 @@ namespace Lemons.Editor.Builders
             camGo.tag = "MainCamera";
             var cam = camGo.AddComponent<Camera>();
             cam.nearClipPlane = 0.05f;
-            cam.farClipPlane = 400f;
+            cam.farClipPlane = 320f;
             cam.fieldOfView = 75;
             camGo.AddComponent<AudioListener>();
             var data = camGo.AddComponent<UniversalAdditionalCameraData>();
@@ -543,13 +499,21 @@ namespace Lemons.Editor.Builders
 
         // ---------------------------------------------------------------- plantilla (M3)
 
+        private static StaffFigure WorkerPrefab(BuildKit kit)
+        {
+            var workerRoot = Figure(kit, "Worker", true, 1f);
+            workerRoot.AddComponent<StaffFigure>();
+            workerRoot.SetActive(false);
+            var workerPrefab = PrefabUtility.SaveAsPrefabAsset(workerRoot, WorkerPrefabPath).GetComponent<StaffFigure>();
+            Object.DestroyImmediate(workerRoot);
+            return workerPrefab;
+        }
+
         private static StaffPresenter Staff(BuildKit kit, Transform world, GameObject game, GameBootstrap boot, HudPresenter hud, SfxPlayer sfx,
-            System.Collections.Generic.List<Vector3> doors, GameObject[] machines)
+            Vector3 door, GameObject[] machines, StaffFigure workerPrefab)
         {
             var root = BuildKit.Empty("Staff", world, Vector3.zero).transform;
-            // Puerta de personal: la del edificio más cercano al puesto por el lado este.
-            var door = doors[0];
-            foreach (var d in doors) if (d.x > 2f && (door.x <= 2f || d.x < door.x)) door = d;
+            // Puerta de personal: la del edificio de detrás del puesto.
             var doorT = BuildKit.Empty("StaffDoor", root, door).transform;
 
             var behind = new[]
@@ -569,12 +533,6 @@ namespace Lemons.Editor.Builders
                 return t;
             }
 
-            var workerRoot = Figure(kit, "Worker", true, 1f);
-            workerRoot.AddComponent<StaffFigure>();
-            workerRoot.SetActive(false);
-            var workerPrefab = PrefabUtility.SaveAsPrefabAsset(workerRoot, WorkerPrefabPath).GetComponent<StaffFigure>();
-            Object.DestroyImmediate(workerRoot);
-
             // El primo: el mismo cuerpo, más bajito (en la escena, no como prefab).
             var cousinGo = Figure(kit, "Cousin", true, 0.74f);
             cousinGo.transform.SetParent(root, false);
@@ -582,8 +540,8 @@ namespace Lemons.Editor.Builders
             var cousin = cousinGo.AddComponent<CousinNpc>();
             cousinGo.SetActive(false);
 
-            var presenter = game.AddComponent<StaffPresenter>();
-            Wire.Set(presenter, ("boot", boot), ("hud", hud), ("sfx", sfx), ("workerPrefab", workerPrefab), ("cousin", cousin),
+            var presenter = root.gameObject.AddComponent<StaffPresenter>();
+            Wire.Set(presenter, ("boot", boot), ("businessId", boot.BusinessId), ("hud", hud), ("sfx", sfx), ("workerPrefab", workerPrefab), ("cousin", cousin),
                 ("door", doorT), ("cousinSpot", BuildKit.Empty("CousinSpot", root, new Vector3(-1.3f, Curb, 7.3f)).transform),
                 ("behindSlots", Marks("BehindSlot", behind)), ("strikeSpots", Marks("StrikeSpot", strike)),
                 ("managerSpot", BuildKit.Empty("ManagerSpot", root, new Vector3(2.9f, Curb, 9.1f)).transform),
@@ -593,9 +551,247 @@ namespace Lemons.Editor.Builders
             return presenter;
         }
 
+        // ---------------------------------------------------------------- ciudad: monumentos, vehículos, tráfico, peatones, lluvia (M4)
+
+        /// <summary>Un monumento de broma por barrio (§5.1); se lee su placa al mirarlo.</summary>
+        private static void Monuments(BuildKit kit, Transform world, CityBuilder city, System.Collections.Generic.List<GameObject> signs)
+        {
+            var root = BuildKit.Empty("Monuments", world, Vector3.zero).transform;
+            var stone = kit.Mat("MonumentStone", new Color(0.86f, 0.84f, 0.8f), 0.15f, 0.1f);
+            var bronze = kit.Mat("MonumentBronze", new Color(0.55f, 0.42f, 0.3f), 0.3f, 0.5f);
+            var gold = kit.Mat("Gold", new Color(0.9f, 0.72f, 0.25f), 0.4f, 0.6f);
+            var c = city.City;
+            for (int y = 0; y < c.Height; y++)
+                for (int x = 0; x < c.Width; x++)
+                {
+                    if (city.Kind(x, y) != Lemons.Core.City.TileKind.Poi) continue;
+                    int d = city.District(x, y);
+                    string id = d switch { 1 => "fountain", 2 => "tourist", 3 => "founder", 4 => "gear", 5 => "hustle", _ => "golden" };
+                    var m = BuildKit.Empty("Monument_" + id, root, city.Center(x, y) + new Vector3(0, Curb, 0)).transform;
+                    Vector3 box;
+                    switch (id)
+                    {
+                        case "fountain":
+                            kit.Part("Basin", m, kit.Cyl(3f, 0.7f, 24), stone, new Vector3(0, 0.35f, 0));
+                            kit.Part("Water", m, kit.Cyl(2.7f, 0.06f, 24), kit.Mat("FountainWater", new Color(0.45f, 0.78f, 0.95f), 0.5f, 0.6f), new Vector3(0, 0.66f, 0));
+                            kit.Part("Pillar", m, kit.Cyl(0.35f, 2.2f, 12), stone, new Vector3(0, 1.8f, 0));
+                            kit.Part("Lemon", m, kit.Ball(1.0f, new Vector3(1.35f, 1, 1)), kit.Mat("Lemon", new Color(1f, 0.88f, 0.15f), 0.35f, 0.3f), new Vector3(0, 3.6f, 0));
+                            kit.Part("Leaf", m, kit.Ball(0.4f, new Vector3(1.6f, 0.4f, 0.6f)), kit.Mat("LemonLeaf", new Color(0.35f, 0.7f, 0.3f), 0.2f, 0.1f), new Vector3(0.6f, 4.5f, 0), new Vector3(0, 0, 30));
+                            box = new Vector3(6, 4.6f, 6);
+                            break;
+                        case "gear":
+                            kit.Part("Pedestal", m, kit.Box(new Vector3(3, 1.2f, 1.6f), 0.05f), stone, new Vector3(0, 0.6f, 0));
+                            kit.Part("Gear", m, kit.Cyl(2.2f, 0.6f, 20), kit.Mat("GearYellow", new Color(0.95f, 0.75f, 0.2f), 0.3f, 0.4f), new Vector3(0, 3.6f, 0), new Vector3(90, 0, 0));
+                            for (int k = 0; k < 12; k++)
+                            {
+                                var dir = Quaternion.Euler(0, 0, k * 30) * Vector3.up;
+                                kit.Part("Tooth", m, kit.Box(new Vector3(0.6f, 0.7f, 0.6f), 0.05f), kit.Mat("GearYellow", new Color(0.95f, 0.75f, 0.2f), 0.3f, 0.4f), new Vector3(0, 3.6f, 0) + dir * 2.4f, new Vector3(0, 0, k * 30));
+                            }
+                            kit.Part("Hub", m, kit.Cyl(0.6f, 0.8f, 12), stone, new Vector3(0, 3.6f, 0), new Vector3(90, 0, 0));
+                            box = new Vector3(5.6f, 6.4f, 1.8f);
+                            break;
+                        case "hustle":
+                            kit.Part("Wall", m, kit.Box(new Vector3(11, 4.5f, 0.5f), 0.05f), stone, new Vector3(0, 2.25f, 0));
+                            var colors = new[] { new Color(0.95f, 0.35f, 0.4f), new Color(1f, 0.8f, 0.2f), new Color(0.3f, 0.75f, 0.85f), new Color(0.55f, 0.4f, 0.85f) };
+                            for (int k = 0; k < 4; k++)
+                                foreach (int side in new[] { -1, 1 })
+                                    kit.Part("Stripe", m, kit.Box(new Vector3(10.4f, 0.8f, 0.05f), 0.02f), kit.Mat("Mural" + k, colors[k], 0.2f, 0.1f), new Vector3(0, 0.8f + k * 0.95f, side * 0.27f), new Vector3(0, 0, -6 + k * 4));
+                            box = new Vector3(11, 4.5f, 0.6f);
+                            break;
+                        default:
+                            // Estatuas: el turista (bronce), el fundador del banco (piedra, chistera) y el heredero (oro).
+                            var mat = id == "tourist" ? bronze : id == "golden" ? gold : stone;
+                            kit.Part("Pedestal", m, kit.Box(new Vector3(2.2f, 1.8f, 2.2f), 0.06f), stone, new Vector3(0, 0.9f, 0));
+                            var fig = BuildKit.Empty("Figure", m, new Vector3(0, 1.8f, 0)).transform;
+                            fig.localScale = Vector3.one * 1.6f;
+                            foreach (float lx in new[] { -0.12f, 0.12f }) kit.Part("Leg", fig, kit.Cyl(0.09f, 0.75f, 8), mat, new Vector3(lx, 0.38f, 0));
+                            kit.Part("Body", fig, kit.Cyl(0.27f, 0.7f, 12, 0.22f), mat, new Vector3(0, 1.05f, 0));
+                            kit.Part("Head", fig, kit.Ball(0.3f), mat, new Vector3(0, 1.68f, 0));
+                            kit.Part("ArmL", fig, kit.Cyl(0.065f, 0.55f, 8), mat, new Vector3(-0.33f, 1.05f, 0), new Vector3(0, 0, -12));
+                            kit.Part("ArmR", fig, kit.Cyl(0.065f, 0.6f, 8), mat, new Vector3(0.38f, 1.45f, 0), new Vector3(0, 0, id == "golden" ? 160 : 60));
+                            if (id == "founder")
+                            {
+                                kit.Part("Hat", fig, kit.Cyl(0.2f, 0.4f, 12), mat, new Vector3(0, 2.05f, 0));
+                                kit.Part("Brim", fig, kit.Cyl(0.32f, 0.03f, 12), mat, new Vector3(0, 1.87f, 0));
+                                kit.Part("Coin", fig, kit.Cyl(0.18f, 0.04f, 16), gold, new Vector3(0.62f, 1.72f, 0), new Vector3(90, 0, 0));
+                            }
+                            else if (id == "tourist")
+                            {
+                                kit.Part("Camera", fig, kit.Box(new Vector3(0.22f, 0.15f, 0.12f), 0.02f), kit.Mat("MonumentDark", new Color(0.2f, 0.2f, 0.22f)), new Vector3(0, 1.3f, 0.28f));
+                                kit.Part("Hat", fig, kit.Cyl(0.36f, 0.08f, 14, 0.2f), mat, new Vector3(0, 1.95f, 0));
+                            }
+                            box = new Vector3(2.4f, 5.6f, 2.4f);
+                            break;
+                    }
+                    var bc = m.gameObject.AddComponent<BoxCollider>();
+                    bc.center = new Vector3(0, box.y / 2, 0);
+                    bc.size = box;
+                    m.gameObject.AddComponent<OutlineHighlight>();
+                    var info = m.gameObject.AddComponent<InfoSign>();
+                    Wire.Set(info, ("key", "poi." + id), ("detailKey", "poi." + id + ".detail"));
+                    signs.Add(m.gameObject);
+                }
+        }
+
+        private static VehicleGarage Vehicles(BuildKit kit, GameObject game, GameBootstrap boot, FirstPersonController player, SfxPlayer sfx)
+        {
+            var root = BuildKit.Empty("Vehicles", null, Vector3.zero).transform;
+            var yellow = kit.Mat("VehicleYellow", new Color(1f, 0.85f, 0.15f), 0.3f, 0.3f);
+            var teal = kit.Mat("VehicleTeal", new Color(0.16f, 0.6f, 0.68f), 0.25f, 0.3f);
+            var tyre = kit.Mat("Tyre", new Color(0.15f, 0.15f, 0.17f), 0.05f, 0.1f);
+            var steel = kit.Mat("MachineSteel", new Color(0.78f, 0.82f, 0.86f), 0.5f, 0.7f);
+            var glass = kit.Mat("CarGlass", new Color(0.55f, 0.75f, 0.9f), 0.5f, 0.8f);
+
+            Transform Wheel(Transform parent, Vector3 at, float radius, float width)
+            {
+                var pivot = BuildKit.Empty("Wheel", parent, at).transform;
+                kit.Part("Tyre", pivot, kit.Cyl(radius, width, 14), tyre, Vector3.zero, new Vector3(0, 0, 90));
+                kit.Part("Hub", pivot, kit.Cyl(radius * 0.45f, width + 0.02f, 10), steel, Vector3.zero, new Vector3(0, 0, 90));
+                return pivot;
+            }
+
+            // Patinete (§4: 11 m/s).
+            var scooter = BuildKit.Empty("Scooter", root, new Vector3(-13, Curb + 0.02f, 5.5f), new Vector3(0, 90, 0));
+            var sBody = scooter.AddComponent<VehicleBody>();
+            var scc = scooter.GetComponent<CharacterController>();
+            scc.radius = 0.35f; scc.height = 1.7f; scc.center = new Vector3(0, 0.85f, 0); scc.stepOffset = 0.3f;
+            var lean = BuildKit.Empty("Lean", scooter.transform, Vector3.zero).transform;
+            kit.Part("Deck", lean, kit.Box(new Vector3(0.36f, 0.08f, 1.1f), 0.03f), yellow, new Vector3(0, 0.2f, 0));
+            kit.Part("Stem", lean, kit.Cyl(0.035f, 1.05f, 8), teal, new Vector3(0, 0.72f, 0.5f), new Vector3(-12, 0, 0));
+            kit.Part("Bar", lean, kit.Box(new Vector3(0.6f, 0.05f, 0.05f), 0.02f), teal, new Vector3(0, 1.22f, 0.6f));
+            var sw = new[] { Wheel(lean, new Vector3(0, 0.13f, 0.48f), 0.13f, 0.07f), Wheel(lean, new Vector3(0, 0.13f, -0.48f), 0.13f, 0.07f) };
+            Wire.Set(sBody, ("vehicleId", "scooter"), ("seat", BuildKit.Empty("Seat", scooter.transform, new Vector3(0, 1.75f, -0.15f)).transform),
+                ("wheels", sw), ("tilt", lean), ("wheelRadius", 0.13f), ("acceleration", 8f), ("turnDegreesPerSecond", 120f));
+            scooter.SetActive(false);
+
+            // Coche (§4: 20 m/s), amarillo limón con raya turquesa.
+            var car = BuildKit.Empty("Car", root, new Vector3(-1, Curb + 0.02f, -7.2f), new Vector3(0, 90, 0));
+            var cBody = car.AddComponent<VehicleBody>();
+            var ccc = car.GetComponent<CharacterController>();
+            ccc.radius = 1.0f; ccc.height = 2.0f; ccc.center = new Vector3(0, 1.0f, 0); ccc.stepOffset = 0.35f;
+            var shell = BuildKit.Empty("Shell", car.transform, Vector3.zero).transform;
+            CarShape(kit, shell, yellow, teal, glass, convertible: true);
+            var cw = new[]
+            {
+                Wheel(shell, new Vector3(-0.95f, 0.36f, 1.3f), 0.36f, 0.28f), Wheel(shell, new Vector3(0.95f, 0.36f, 1.3f), 0.36f, 0.28f),
+                Wheel(shell, new Vector3(-0.95f, 0.36f, -1.3f), 0.36f, 0.28f), Wheel(shell, new Vector3(0.95f, 0.36f, -1.3f), 0.36f, 0.28f),
+            };
+            Wire.Set(cBody, ("vehicleId", "car"), ("seat", BuildKit.Empty("Seat", car.transform, new Vector3(-0.4f, 1.5f, -0.25f)).transform),
+                ("wheels", cw), ("tilt", shell), ("wheelRadius", 0.36f), ("acceleration", 10f), ("leanDegrees", 3f));
+            car.SetActive(false);
+
+            var garage = game.AddComponent<VehicleGarage>();
+            Wire.Set(garage, ("boot", boot), ("player", player), ("sfx", sfx), ("vehicles", new[] { sBody, cBody }));
+            return garage;
+        }
+
+        /// <summary>Coche de juguete. El del jugador es descapotable: desde dentro, el contorno de una cabina cerrada taparía la vista.</summary>
+        private static void CarShape(BuildKit kit, Transform parent, Material paint, Material stripe, Material glass, bool convertible = false)
+        {
+            kit.Part("Body", parent, kit.Box(new Vector3(1.9f, 0.7f, 4.0f), 0.18f), paint, new Vector3(0, 0.68f, 0));
+            if (convertible)
+            {
+                kit.Part("Windshield", parent, kit.Box(new Vector3(1.7f, 0.5f, 0.08f), 0.03f), glass, new Vector3(0, 1.28f, 0.72f), new Vector3(-20, 0, 0));
+                kit.Part("RollBar", parent, kit.Box(new Vector3(1.6f, 0.12f, 0.12f), 0.04f), stripe, new Vector3(0, 1.45f, -1.05f));
+                foreach (float bx in new[] { -0.76f, 0.76f })
+                    kit.Part("RollPost", parent, kit.Box(new Vector3(0.1f, 0.45f, 0.1f), 0.03f), stripe, new Vector3(bx, 1.2f, -1.05f));
+                kit.Part("Seats", parent, kit.Box(new Vector3(1.5f, 0.5f, 0.35f), 0.1f), stripe, new Vector3(0, 1.2f, -0.6f));
+            }
+            else
+            {
+                kit.Part("Cabin", parent, kit.Box(new Vector3(1.7f, 0.62f, 2.1f), 0.2f), paint, new Vector3(0, 1.32f, -0.2f));
+                kit.Part("Glass", parent, kit.Box(new Vector3(1.74f, 0.42f, 1.9f), 0.12f), glass, new Vector3(0, 1.34f, -0.2f));
+            }
+            kit.Part("Stripe", parent, kit.Box(new Vector3(1.92f, 0.12f, 4.02f), 0.04f), stripe, new Vector3(0, 0.78f, 0));
+            foreach (float lx in new[] { -0.65f, 0.65f })
+                kit.Part("Light", parent, kit.Ball(0.13f, new Vector3(1, 0.7f, 0.5f)), kit.Mat("Headlight", new Color(1f, 0.97f, 0.85f), 0.6f, 0.6f), new Vector3(lx, 0.75f, 2.0f));
+        }
+
+        /// <summary>Coches del tráfico (tres colores), desactivados: TrafficSystem los clona.</summary>
+        private static GameObject[] TrafficCars(BuildKit kit, Transform templates)
+        {
+            var colors = new[] { new Color(0.9f, 0.3f, 0.28f), new Color(0.3f, 0.55f, 0.88f), new Color(0.96f, 0.96f, 0.94f), new Color(0.45f, 0.75f, 0.45f) };
+            var tyre = kit.Mat("Tyre", new Color(0.15f, 0.15f, 0.17f), 0.05f, 0.1f);
+            var glass = kit.Mat("CarGlass", new Color(0.55f, 0.75f, 0.9f), 0.5f, 0.8f);
+            var result = new GameObject[colors.Length];
+            for (int i = 0; i < colors.Length; i++)
+            {
+                var car = BuildKit.Empty("TrafficCar" + i, templates, Vector3.zero);
+                CarShape(kit, car.transform, kit.Mat("TrafficPaint" + i, colors[i], 0.3f, 0.3f), kit.Mat("TrafficTrim", new Color(0.25f, 0.27f, 0.3f), 0.1f, 0.2f), glass);
+                foreach (var (wx, wz) in new[] { (-0.95f, 1.3f), (0.95f, 1.3f), (-0.95f, -1.3f), (0.95f, -1.3f) })
+                    kit.Part("Tyre", car.transform, kit.Cyl(0.36f, 0.28f, 14), tyre, new Vector3(wx, 0.36f, wz), new Vector3(0, 0, 90));
+                var bc = car.AddComponent<BoxCollider>();
+                bc.center = new Vector3(0, 0.85f, 0);
+                bc.size = new Vector3(1.9f, 1.7f, 4.0f);
+                car.SetActive(false);
+                result[i] = car;
+            }
+            return result;
+        }
+
+        private static Pedestrian PedestrianTemplate(BuildKit kit, Transform templates)
+        {
+            var root = Figure(kit, "Pedestrian", false, 1f);
+            Object.DestroyImmediate(root.GetComponent<Customer>());
+            Object.DestroyImmediate(root.GetComponent<NavMeshAgent>());
+            root.transform.SetParent(templates, false);
+            var shape = root.transform.Find("Visual/Shape");
+            var p = root.AddComponent<Pedestrian>();
+            Renderer R(string n) => shape.Find(n).GetComponent<MeshRenderer>();
+            Wire.Set(p, ("visual", root.transform.Find("Visual")),
+                ("shirtRenderers", new[] { R("Body"), R("ArmL"), R("ArmR") }), ("skinRenderers", new[] { R("Head") }), ("hairRenderers", new[] { R("Hair") }));
+            root.SetActive(false);
+            return p;
+        }
+
+        private static ParticleSystem Rain(Transform parent)
+        {
+            var go = BuildKit.Empty("Rain", parent, new Vector3(0, 12, 0));
+            var ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = ps.main;
+            main.playOnAwake = false;
+            main.loop = true;
+            main.startLifetime = 1.1f;
+            main.startSpeed = 16f;
+            main.startSize = 0.04f;
+            main.maxParticles = 4000;
+            main.startColor = new Color(0.75f, 0.85f, 1f, 0.6f);
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            var emission = ps.emission;
+            emission.rateOverTime = 2500;
+            var shape = ps.shape;
+            shape.shapeType = ParticleSystemShapeType.Box;
+            shape.scale = new Vector3(50, 1, 50);
+            shape.rotation = new Vector3(90, 0, 0);
+            var r = go.GetComponent<ParticleSystemRenderer>();
+            r.renderMode = ParticleSystemRenderMode.Stretch;
+            r.lengthScale = 6f;
+            r.velocityScale = 0.02f;
+            string path = BuildKit.Generated + "/Materials/Rain.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null)
+            {
+                m = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));
+                AssetDatabase.CreateAsset(m, path);
+            }
+            m.SetColor("_BaseColor", new Color(0.8f, 0.88f, 1f, 0.55f));
+            m.SetFloat("_Surface", 1f);
+            m.SetOverrideTag("RenderType", "Transparent");
+            m.SetInt("_SrcBlend", (int)BlendMode.SrcAlpha);
+            m.SetInt("_DstBlend", (int)BlendMode.OneMinusSrcAlpha);
+            m.SetInt("_ZWrite", 0);
+            m.renderQueue = (int)RenderQueue.Transparent;
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            EditorUtility.SetDirty(m);
+            r.sharedMaterial = m;
+            r.shadowCastingMode = ShadowCastingMode.Off;
+            return ps;
+        }
+
         // ---------------------------------------------------------------- luz, cielo, UI y NavMesh
 
-        private static void Lighting(CityPalette p)
+        private static Light Lighting(CityPalette p)
         {
             var sun = new GameObject("Sun").AddComponent<Light>();
             sun.type = LightType.Directional;
@@ -631,6 +827,7 @@ namespace Lemons.Editor.Builders
             RenderSettings.fogEndDistance = 220;
             Lightmapping.bakedGI = false;
             Lightmapping.realtimeGI = false;
+            return sun;
         }
 
         private static PanelSettings Panel()

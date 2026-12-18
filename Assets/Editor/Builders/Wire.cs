@@ -34,6 +34,18 @@ namespace Lemons.Editor.Builders
                     p.arraySize = arr.Length;
                     for (int i = 0; i < arr.Length; i++) Assign(p.GetArrayElementAtIndex(i), arr.GetValue(i), target, field);
                     break;
+                case Vector2 v2: p.vector2Value = v2; break;
+                case Enum e: p.intValue = Convert.ToInt32(e); break;
+                case double d: p.doubleValue = d; break;
+                case object o when p.propertyType == SerializedPropertyType.Generic && !o.GetType().IsPrimitive:
+                    // Clase [Serializable] anidada: copia sus campos públicos y [SerializeField] uno a uno.
+                    foreach (var fi in o.GetType().GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic))
+                    {
+                        if (!fi.IsPublic && fi.GetCustomAttributes(typeof(UnityEngine.SerializeField), false).Length == 0) continue;
+                        var child = p.FindPropertyRelative(fi.Name);
+                        if (child != null) Assign(child, fi.GetValue(o), target, field + "." + fi.Name);
+                    }
+                    break;
                 default: throw new ArgumentException($"Tipo no soportado para {target.GetType().Name}.{field}: {value.GetType().Name}");
             }
         }

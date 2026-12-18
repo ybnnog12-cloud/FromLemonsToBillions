@@ -13,3 +13,7 @@ MemoryCaptures/
 .vs/
 .idea/
 *.tmp
+
+# Mallas de la ciudad: las regenera Lemons/Build/Regenerar todo (y cada build). Ocupan ~80 MB.
+Assets/Art/Generated/Meshes/City/
+Assets/Art/Generated/Meshes/City.meta

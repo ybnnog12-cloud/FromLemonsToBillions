@@ -18,10 +18,12 @@ namespace Lemons.UI
     /// </summary>
     public sealed class ManagementPanelView
     {
-        public enum Tab { Business, Staff }
+        public enum Tab { Business, Staff, City }
 
         public event Action<ICommand> Command;
         public event Action CloseRequested;
+        /// <summary>Se ha pulsado un negocio de la lista (el controlador decide qué ficha enseñar).</summary>
+        public event Action<string> BusinessSelected;
 
         public readonly VisualElement Root;
         private readonly VisualElement window, tabs, body;
@@ -110,6 +112,12 @@ namespace Lemons.UI
             sb.Append('|');
             foreach (var c in st.Candidates) sb.Append(c.Look).Append(',');
             foreach (var kv in sim.State.Businesses) sb.Append(kv.Key);
+            if (tab == Tab.City)
+            {
+                sb.Append('|').Append(sim.CanBribe);
+                foreach (var d in sim.State.Districts) sb.Append(d).Append(',');
+                foreach (var v in sim.State.Vehicles) sb.Append(v).Append(',');
+            }
             return sb.ToString();
         }
 
@@ -127,8 +135,10 @@ namespace Lemons.UI
             tabs.Clear();
             AddTab(Tab.Business, "panel.tab.business");
             AddTab(Tab.Staff, "panel.tab.staff");
+            if (sim.Data.City != null) AddTab(Tab.City, "panel.tab.city");
             if (tab == Tab.Business) BuildBusiness(def, st);
-            else BuildStaff(def, st);
+            else if (tab == Tab.Staff) BuildStaff(def, st);
+            else BuildCity();
         }
 
         private void AddTab(Tab which, string key)
@@ -182,7 +192,10 @@ namespace Lemons.UI
             layout.Add(list);
             foreach (var kv in sim.State.Businesses)
             {
-                var item = new VisualElement();
+                var item = new Button();
+                string id = kv.Key;
+                item.clicked += () => { BusinessSelected?.Invoke(id); shape = null; };
+                item.name = "biz-" + id;
                 item.AddToClassList("biz-item");
                 if (kv.Key == businessId) item.AddToClassList("selected");
                 list.Add(item);
@@ -341,6 +354,83 @@ namespace Lemons.UI
             double cap = EconomyModel.LevelSpeedMult(sim.Data.Economy, def.Stations[i], sst.Level) * (sst.HasMachine ? def.Stations[i].MachineMult : 1) * wf / def.Stations[i].BaseTime;
             if (st.Overtime && work != null) cap *= work.OvertimeCapacityMult;
             return st.Strike == StrikeStatus.Striking ? 0 : cap;
+        }
+
+        // ------------------------------------------------------------------ pestaña Ciudad
+
+        /// <summary>§5.1: permisos de barrio (o el sobre), locales por abrir y vehículos.</summary>
+        private void BuildCity()
+        {
+            var city = sim.Data.City;
+            var permits = city.Permits;
+            var districts = new List<DistrictDef>(city.DistrictDefs);
+            districts.Sort((a, b) => a.Index.CompareTo(b.Index));
+
+            var sec = Section(body, Loc.T("city.districts"));
+            Text(sec, Loc.T("city.districtsHelp"), "muted");
+            foreach (var d in districts)
+            {
+                var district = d;
+                bool open = sim.DistrictOpen(d.Id);
+                var box = new VisualElement();
+                box.AddToClassList("district");
+                box.EnableInClassList("open", open);
+                sec.Add(box);
+                var head = Row(box);
+                Text(head, Loc.T("district." + d.Id), "district-name");
+                Text(head, Loc.T(open ? "city.open" : "city.locked"), open ? "district-open" : "district-locked");
+                var spacer = new VisualElement();
+                spacer.AddToClassList("grow");
+                head.Add(spacer);
+                if (!open)
+                {
+                    double cost = sim.PermitCost(d, false);
+                    var buy = Btn(head, () => Send(new BuyPermitCommand { DistrictId = district.Id }), "permit");
+                    buy.name = "permit-" + d.Id;
+                    buy.text = Loc.T("city.permit", Loc.Money(cost));
+                    tips.Attach(buy, () => Loc.T("tip.permit"));
+                    updaters.Add(() => buy.SetEnabled(sim.State.Money >= cost));
+                    if (permits != null && sim.CanBribe)
+                    {
+                        double bribe = sim.PermitCost(d, true);
+                        var envelope = Btn(head, () => Send(new BuyPermitCommand { DistrictId = district.Id, Bribe = true }), "bribe");
+                        envelope.name = "bribe-" + d.Id;
+                        envelope.text = Loc.T("city.bribe", Loc.Money(bribe));
+                        tips.Attach(envelope, () => Loc.T("tip.bribe", -permits.BribeReputation));
+                        updaters.Add(() => envelope.SetEnabled(sim.State.Money >= bribe));
+                    }
+                }
+                foreach (var bid in d.Businesses)
+                {
+                    var bdef = sim.Data.Business(bid);
+                    if (bdef == null) continue;
+                    var line = Row(box, "district-biz");
+                    Text(line, Loc.T("biz." + bid), "grow");
+                    if (sim.State.Businesses.ContainsKey(bid)) { Text(line, Loc.T("city.bizOpen"), "district-open"); continue; }
+                    if (!city.PlayableBusinesses.Contains(bid)) { Text(line, Loc.T("city.bizSoon"), "muted"); continue; }
+                    if (!open) { Text(line, Loc.T("city.bizNeedsPermit"), "muted"); continue; }
+                    string id = bid;
+                    var unlock = Btn(line, () => Send(new UnlockBusinessCommand { BusinessId = id }), "unlock");
+                    unlock.name = "unlock-" + bid;
+                    unlock.text = Loc.T("city.bizBuy", Loc.Money(bdef.UnlockCost));
+                    updaters.Add(() => unlock.SetEnabled(sim.State.Money >= bdef.UnlockCost));
+                }
+            }
+
+            var veh = Section(body, Loc.T("city.vehicles"));
+            foreach (var v in sim.Data.Vehicles)
+            {
+                var vdef = v;
+                var line = Row(veh, "vehicle");
+                Text(line, Loc.T("vehicle." + v.Id), "label");
+                Text(line, Loc.T("city.vehicleSpeed", Loc.Num(v.Speed, "0")), "grow");
+                if (sim.State.Vehicles.Contains(v.Id)) { Text(line, Loc.T("city.vehicleOwned"), "district-open"); continue; }
+                if (!sim.DistrictOpen(v.RequiresDistrict)) { Text(line, Loc.T("city.vehicleNeeds", Loc.T("district." + v.RequiresDistrict)), "muted"); continue; }
+                var buy = Btn(line, () => Send(new BuyVehicleCommand { VehicleId = vdef.Id }), "vehicle-buy");
+                buy.name = "vehicle-" + v.Id;
+                buy.text = Loc.T("city.vehicleBuy", Loc.Money(v.Cost));
+                updaters.Add(() => buy.SetEnabled(sim.State.Money >= vdef.Cost));
+            }
         }
 
         // ------------------------------------------------------------------ pestaña Empleados

@@ -1069,6 +1069,674 @@ MonoBehaviour:
     m_Localized: "No te llega el dinero. Todav\xEDa."
     m_Metadata:
       m_Items: []
+  - m_Id: 107796444332032
+    m_Localized: "Despu\xE9s de la lluvia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275072
+    m_Localized: Cruceta arriba
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275073
+    m_Localized: "Chef con tatuajes y p\xF3dcast"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275074
+    m_Localized: "Exnadador ol\xEDmpico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275075
+    m_Localized: Barista que juzga tu pedido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275076
+    m_Localized: "Coach de mentalidad de tibur\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275077
+    m_Localized: Conserje que lo sabe todo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275078
+    m_Localized: Tortillas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275079
+    m_Localized: la prensa de tortillas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275080
+    m_Localized: Relleno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275081
+    m_Localized: el relleno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275082
+    m_Localized: "Jab\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275083
+    m_Localized: el enjabonado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275084
+    m_Localized: Aclarado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275085
+    m_Localized: el aclarado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275086
+    m_Localized: Secado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275087
+    m_Localized: el secado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275088
+    m_Localized: Molinillo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275089
+    m_Localized: el molinillo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275090
+    m_Localized: Cafetera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275091
+    m_Localized: la cafetera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275092
+    m_Localized: Arte latte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275093
+    m_Localized: el arte latte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275094
+    m_Localized: "Recepci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275095
+    m_Localized: "la recepci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275096
+    m_Localized: Cuotas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275097
+    m_Localized: las cuotas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275098
+    m_Localized: Limpieza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275099
+    m_Localized: la limpieza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275100
+    m_Localized: Pisos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275101
+    m_Localized: los pisos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275102
+    m_Localized: Minibar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275103
+    m_Localized: el minibar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275104
+    m_Localized: "Conserjer\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275105
+    m_Localized: "la conserjer\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275106
+    m_Localized: Calle Mayor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275107
+    m_Localized: El Puerto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275108
+    m_Localized: Centro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275109
+    m_Localized: "Pol\xEDgono"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275110
+    m_Localized: Distrito Tech
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275111
+    m_Localized: La Colina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275112
+    m_Localized: "PR\xD3XIMAMENTE: m\xE1s oportunidades para ti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275113
+    m_Localized: Obras financiadas con tus impuestos futuros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275114
+    m_Localized: Disculpen las molestias. Bueno, no tanto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275115
+    m_Localized: Barrio en proceso de sinergia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275116
+    m_Localized: Se requiere permiso. Sonrisa opcional.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275117
+    m_Localized: "Aqu\xED se levantar\xE1 algo que no te puedes permitir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275118
+    m_Localized: '[{0}] Permisos para {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275119
+    m_Localized: '[{0}] Atender en {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275120
+    m_Localized: "[{0}] Abrir {1} \xB7 {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275121
+    m_Localized: 'Cerrado: necesitas el permiso de {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275122
+    m_Localized: '[{0}] Gestionar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275123
+    m_Localized: "\xA1{0} abierto! Ya llegan clientes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275124
+    m_Localized: Primero necesitas el permiso de ese barrio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275125
+    m_Localized: 'Permiso concedido: {0} abre sus puertas.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275126
+    m_Localized: "{0} est\xE1 abierto. Aqu\xED nadie ha visto nada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275127
+    m_Localized: 'Has comprado: {0}. Pulsa {1} a su lado para subir.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275128
+    m_Localized: Ciudad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275129
+    m_Localized: Barrios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275130
+    m_Localized: "Cada barrio se abre con un permiso municipal. Con la reputaci\xF3n
+      lo bastante mala, tambi\xE9n existe el sobre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275131
+    m_Localized: Abierto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275132
+    m_Localized: Vallado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275133
+    m_Localized: Permiso {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275134
+    m_Localized: Papeles, sellos y una espera de tres semanas que, curiosamente,
+      dura tres segundos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275135
+    m_Localized: Sobre {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275136
+    m_Localized: "M\xE1s barato y m\xE1s r\xE1pido. Cuesta {0} de reputaci\xF3n,
+      y siempre se acaba sabiendo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275137
+    m_Localized: Tuyo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275138
+    m_Localized: "Llega m\xE1s adelante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275139
+    m_Localized: Necesita el permiso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275140
+    m_Localized: Abrirlo {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275141
+    m_Localized: "Veh\xEDculos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275142
+    m_Localized: "Patinete el\xE9ctrico Scootr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275143
+    m_Localized: Utilitario de segunda mano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275144
+    m_Localized: '{0} m/s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275145
+    m_Localized: Aparcado y tuyo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275146
+    m_Localized: A la venta al abrir {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275147
+    m_Localized: Comprar {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275148
+    m_Localized: "{0} est\xE1 cerrado a estas horas. Ni t\xFA trabajas tan tarde."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275149
+    m_Localized: "Has llegado. El mapa se lleva todo el m\xE9rito."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275150
+    m_Localized: '{0}: montar en {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275151
+    m_Localized: '{0}: bajarse'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275152
+    m_Localized: '{0}: leer'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275153
+    m_Localized: "Peat\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275154
+    m_Localized: "Villalim\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275155
+    m_Localized: "Amarillo: tus negocios\nGris: negocios en venta\nAzul: tus veh\xEDculos
+      aparcados\nFlecha: t\xFA\nZonas oscuras: barrios a\xFAn vallados"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275156
+    m_Localized: '{1} en el mapa: marcar destino (otra vez para quitarlo).
+
+      {0}:
+      cerrar el mapa.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275157
+    m_Localized: '{0} m'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275158
+    m_Localized: Parcela en venta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275159
+    m_Localized: "\"Gran potencial. Llame ya.\" Nadie contesta ese tel\xE9fono desde
+      2009."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275160
+    m_Localized: "Pr\xF3ximamente: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275161
+    m_Localized: "Los papeles de este todav\xEDa se est\xE1n \"agilizando\". Vuelve
+      en una actualizaci\xF3n futura."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275162
+    m_Localized: Fuente de la Oportunidad Infinita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275163
+    m_Localized: "Monedas tiradas: miles. Deseos cumplidos: uno, el del se\xF1or
+      que la vac\xEDa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275164
+    m_Localized: Estatua del Primer Turista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275165
+    m_Localized: "Vino un fin de semana de 1963 y se quej\xF3 de los precios. El
+      pueblo nunca lo olvid\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275166
+    m_Localized: El Fundador del Banco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275167
+    m_Localized: "\"Prest\xF3 a todo el que no lo necesitaba.\" Inscripci\xF3n pagada
+      por el banco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275168
+    m_Localized: Monumento a la Productividad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275169
+    m_Localized: "Un engranaje gigante que no mueve nada. Muy apropiado para el pol\xEDgono."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275170
+    m_Localized: El mural del Hustle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275171
+    m_Localized: "\"Dormir es para los que no tienen inversores.\" Lo pint\xF3 un
+      becario de noche, sin cobrar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275172
+    m_Localized: Autorretrato dorado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275173
+    m_Localized: "Encargado por tu rival. De s\xED mismo. En oro. Mirando a su propia
+      torre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275174
+    m_Localized: "{0}: venta r\xE1pida (sin propina)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275175
+    m_Localized: Servir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275176
+    m_Localized: '{0} en los ingredientes en el orden de la comanda.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275177
+    m_Localized: Tortilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275178
+    m_Localized: Carne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275179
+    m_Localized: Cebolla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275180
+    m_Localized: Cilantro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275181
+    m_Localized: Salsa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275182
+    m_Localized: Queso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275183
+    m_Localized: Eso no pone en la comanda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275184
+    m_Localized: "\xA1Combo \xD7{0}!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275185
+    m_Localized: "Combo \xD7{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275186
+    m_Localized: "Mant\xE9n {0} y frota la suciedad."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275187
+    m_Localized: "Mant\xE9n {0} y aclara el jab\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275188
+    m_Localized: "Impecable. \xA1Ahora aclara!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275189
+    m_Localized: "Mant\xE9n {0} y dibuja {1} sobre la espuma. Luego sirve."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275190
+    m_Localized: "un coraz\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275191
+    m_Localized: una hoja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275192
+    m_Localized: el logo de la empresa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275193
+    m_Localized: "\"\xA1Muac! \xA1Estado de flujo artesanal!\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275194
+    m_Localized: '"Muy sinergia. Mucha espuma."'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275195
+    m_Localized: "\"Esto lo subo antes de beb\xE9rmelo.\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275196
+    m_Localized: '"Uy, transmite vibras."'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275197
+    m_Localized: "\"\xBFEso es... minimalismo?\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275198
+    m_Localized: '"Espuma con personalidad. Valiente."'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275199
+    m_Localized: '"Brrr... arte moderno, supongo."'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275200
+    m_Localized: "\"Mmm. \xBFUna nube? \xBFUna patata?\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275201
+    m_Localized: "\"Lo que cuenta es la intenci\xF3n. \xBFNo?\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275202
+    m_Localized: "\"Caf\xE9... sin m\xE1s. Vale.\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275203
+    m_Localized: "\"\xBFSin dibujo? \xBFCon lo que cuesta?\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275204
+    m_Localized: '"Blblbl. Vale."'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275205
+    m_Localized: "El cliente quiere darse de baja. Pulsa {0} cuando la aguja est\xE9
+      en verde."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275206
+    m_Localized: '"Me mudo a otra ciudad."'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275207
+    m_Localized: '"No he venido ni una vez en ocho meses."'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275208
+    m_Localized: "\"Mi m\xE9dico dice que descanse.\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275209
+    m_Localized: '"Me he comprado una bici. De las de verdad, al aire libre."'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469376
+    m_Localized: '"Ya no me lo puedo permitir."'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469377
+    m_Localized: "\"Las duchas est\xE1n fr\xEDas.\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469378
+    m_Localized: "\"Solo me apunt\xE9 por la toalla gratis.\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469379
+    m_Localized: '"A mi gato no le gusta el olor."'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469380
+    m_Localized: "\"\xA1Si te das de baja ahora pierdes la racha!\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469381
+    m_Localized: "\"Hay un formulario de 12 p\xE1ginas. En persona. Los martes.\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469382
+    m_Localized: "\"Tu yo del futuro te lo agradecer\xE1. Cada mes.\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469383
+    m_Localized: "\"\xA1Bajar a Premium Oro es gratis!\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469384
+    m_Localized: "\"...Vale, eh, \xBFhas probado el yoga?\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469385
+    m_Localized: "\"\xA1Espera, espera, ahora hay barra de batidos!\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469386
+    m_Localized: '"Te echaremos de menos. A tu tarjeta, no."'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469387
+    m_Localized: "\xA1Cuota retenida! (No est\xE1 contento.)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469388
+    m_Localized: "Se lo va a \"pensar\" otro mes m\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469389
+    m_Localized: "Se ha escapado. \xA1Libertad!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469390
+    m_Localized: "Mant\xE9n {0} en cada esquina y tira hacia fuera para hacer la
+      cama."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469391
+    m_Localized: "Pulsa {0} cuando la chocolatina est\xE9 sobre la almohada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469392
+    m_Localized: "\xA1Eh! \xA1Que la acera es para la gente!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469393
+    m_Localized: "\xA1Uy! \xA1Cuidado, magnate!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469394
+    m_Localized: "\xA1Que voy andando!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469395
+    m_Localized: "\xA1Mis zapatos nuevos!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469396
+    m_Localized: "\xBFT\xFA tienes carn\xE9?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469397
+    m_Localized: "\xA1Te pongo una rese\xF1a mala!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469398
+    m_Localized: "\xA1Aaah! \xA1La limonada no!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469399
+    m_Localized: "\xA1Frena, que esto no es una startup!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

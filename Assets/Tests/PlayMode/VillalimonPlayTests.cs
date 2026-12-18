@@ -49,6 +49,24 @@ namespace Lemons.Tests.PlayMode
 
         private static T Find<T>() where T : Object => Object.FindFirstObjectByType<T>();
 
+        /// <summary>Desde M4 cada local tiene su cola y su plantilla: estas son las del puesto de limonada.</summary>
+        private static CustomerManager LemonadeCustomers() =>
+            System.Array.Find(Object.FindObjectsByType<CustomerManager>(FindObjectsSortMode.None), c => c.BusinessId == "lemonade");
+
+        private static StaffPresenter LemonadeStaff() =>
+            System.Array.Find(Object.FindObjectsByType<StaffPresenter>(FindObjectsSortMode.None), c => c.BusinessId == "lemonade");
+
+        /// <summary>El objeto con ese nombre más cercano al puesto (los locales repiten nombres).</summary>
+        private static Transform NearStand(string name)
+        {
+            var stand = Find<LemonadeStand>().transform.position;
+            Transform best = null;
+            foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsSortMode.None))
+                if (t.name == name && (best == null || (t.position - stand).sqrMagnitude < (best.position - stand).sqrMagnitude)) best = t;
+            Assert.NotNull(best, "Falta " + name);
+            return best;
+        }
+
         private static void LookAt(FirstPersonController player, Vector3 from, Vector3 target)
         {
             var eye = from + Vector3.up * 1.65f; // altura de los ojos tras el teletransporte
@@ -87,7 +105,7 @@ namespace Lemons.Tests.PlayMode
             var player = Find<FirstPersonController>();
             var paco = Find<DonPaco>();
             var stand = Find<LemonadeStand>();
-            var customers = Find<CustomerManager>();
+            var customers = LemonadeCustomers();
             var tutorial = boot.Ctx.Tutorial;
             Assert.AreEqual(TutorialStep.MeetPaco, tutorial.Step);
 
@@ -102,10 +120,10 @@ namespace Lemons.Tests.PlayMode
             Assert.AreEqual(TutorialStep.FirstLemonade, tutorial.Step, "Don Paco no ha terminado la presentación");
 
             // 2. Que haya un cliente esperando en el mostrador (sin esperar a que cruce la calle).
-            var slot0 = GameObject.Find("QueueSlot0").transform.position;
+            var slot0 = NearStand("QueueSlot0").position;
             var customer = customers.Front ?? customers.Arrive();
             customer.GetComponent<NavMeshAgent>().Warp(slot0);
-            customer.GoTo(slot0, GameObject.Find("CounterLookAt").transform.position);
+            customer.GoTo(slot0, NearStand("CounterLookAt").position);
             for (int i = 0; i < 30 && !customers.CustomerAtCounter; i++) yield return null;
             Assert.IsTrue(customers.CustomerAtCounter, "El cliente no ha llegado al mostrador");
 
@@ -156,17 +174,17 @@ namespace Lemons.Tests.PlayMode
             yield return Tap(mouse.rightButton);
             Assert.IsFalse(stand.Working);
             boot.Ctx.Sim.State.Money += 1000;
-            var squeezer = GameObject.Find("Squeezer").transform.position + Vector3.up * 0.15f;
+            var squeezer = NearStand("Squeezer").position + Vector3.up * 0.15f;
             LookAt(player, stand.transform.position + new Vector3(-0.2f, 0.05f, 1.4f), squeezer);
             yield return null;
             yield return Tap(keyboard.rKey);
             Assert.AreEqual(TutorialStep.FirstHire, tutorial.Step, "No se ha comprado la mejora");
 
             // 8. Llega el primo: dos frases y a la tercera E queda contratado (M3).
-            var staff = Find<StaffPresenter>();
+            var staff = LemonadeStaff();
             yield return WaitFor(() => staff.Cousin.gameObject.activeSelf, 2f);
             Assert.IsTrue(staff.Cousin.gameObject.activeSelf, "El primo no ha aparecido");
-            var cousinSpot = GameObject.Find("CousinSpot").transform.position;
+            var cousinSpot = NearStand("CousinSpot").position;
             staff.Cousin.GetComponent<NavMeshAgent>().Warp(cousinSpot);
             Physics.SyncTransforms();
             yield return null;
@@ -202,7 +220,7 @@ namespace Lemons.Tests.PlayMode
             yield return LoadScene();
             var boot = Find<GameBootstrap>();
             var hud = Find<HudPresenter>();
-            var staff = Find<StaffPresenter>();
+            var staff = LemonadeStaff();
             var player = Find<FirstPersonController>();
             var sim = boot.Ctx.Sim;
             var st = sim.State.Businesses[boot.BusinessId];

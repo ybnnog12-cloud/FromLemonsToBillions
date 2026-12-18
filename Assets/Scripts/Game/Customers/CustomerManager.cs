@@ -14,6 +14,11 @@ namespace Lemons.Game.Customers
     public sealed class CustomerManager : MonoBehaviour
     {
         [SerializeField] private GameBootstrap boot;
+        /// <summary>Negocio al que sirve esta cola (vacío: el de la partida, el puesto de limonada).</summary>
+        [SerializeField] private string businessId;
+        /// <summary>Solo llegan clientes si el jugador anda cerca (ahorra CPU en una ciudad entera).</summary>
+        [SerializeField] private Transform player;
+        [SerializeField] private float activeRadius = 70f;
         [SerializeField] private Customer prefab;
         [SerializeField] private Transform[] spawnPoints;
         [SerializeField] private Transform[] queueSlots;
@@ -30,6 +35,7 @@ namespace Lemons.Game.Customers
         private System.Random rng;
         private int passersBy;
 
+        public string BusinessId => string.IsNullOrEmpty(businessId) ? boot.BusinessId : businessId;
         public int QueueLength => queue.Count;
         public int MaxQueue => Mathf.Min(queueSlots.Length, boot.Ctx.Data.Minigames.Customers.MaxQueue);
 
@@ -54,8 +60,9 @@ namespace Lemons.Game.Customers
         {
             if (boot.Paused) return;
             var ctx = boot.Ctx;
-            var def = ctx.Data.Business(boot.BusinessId);
-            if (!ctx.Sim.State.Businesses.TryGetValue(boot.BusinessId, out var st)) return;
+            if (!ctx.Sim.State.Businesses.TryGetValue(BusinessId, out var st)) return;
+            if (player != null && counterLookAt != null && (player.position - counterLookAt.position).sqrMagnitude > activeRadius * activeRadius) return;
+            var def = ctx.Data.Business(BusinessId);
             double demand = EconomyModel.Demand(ctx.Data, def, st, ctx.Sim.State);
             int arrivals = clock.Advance(Time.deltaTime, demand);
             for (int i = 0; i < arrivals; i++) Arrive();
@@ -85,7 +92,7 @@ namespace Lemons.Game.Customers
         private void OnSale(SaleEvent e)
         {
             // Las ventas automáticas (empleados, M3) también atienden a la cola; las manuales las sirve el puesto.
-            if (e.BusinessId != boot.BusinessId || e.Manual) return;
+            if (e.BusinessId != BusinessId || e.Manual) return;
             // Si el jugador atiende el mostrador, el primero de la cola es suyo: la plantilla sirve al siguiente.
             int index = PlayerServing ? 1 : 0;
             if (queue.Count > index && (index > 0 || queue[0].Arrived)) Serve(index);

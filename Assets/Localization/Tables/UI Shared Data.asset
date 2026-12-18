@@ -1035,6 +1035,658 @@ MonoBehaviour:
     m_Key: notif.cantAfford
     m_Metadata:
       m_Items: []
+  - m_Id: 107796444332032
+    m_Key: weather.after_rain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275072
+    m_Key: key.dpadUp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275073
+    m_Key: manager.tacos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275074
+    m_Key: manager.carwash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275075
+    m_Key: manager.cafe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275076
+    m_Key: manager.gym
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275077
+    m_Key: manager.hotel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275078
+    m_Key: stationName.tortilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275079
+    m_Key: station.tortilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275080
+    m_Key: stationName.fill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275081
+    m_Key: station.fill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275082
+    m_Key: stationName.soap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275083
+    m_Key: station.soap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275084
+    m_Key: stationName.rinse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275085
+    m_Key: station.rinse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275086
+    m_Key: stationName.dry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275087
+    m_Key: station.dry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275088
+    m_Key: stationName.grind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275089
+    m_Key: station.grind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275090
+    m_Key: stationName.brew
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275091
+    m_Key: station.brew
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275092
+    m_Key: stationName.latte_art
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275093
+    m_Key: station.latte_art
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275094
+    m_Key: stationName.reception
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275095
+    m_Key: station.reception
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275096
+    m_Key: stationName.sales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275097
+    m_Key: station.sales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275098
+    m_Key: stationName.cleaning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275099
+    m_Key: station.cleaning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275100
+    m_Key: stationName.housekeeping
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275101
+    m_Key: station.housekeeping
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275102
+    m_Key: stationName.minibar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275103
+    m_Key: station.minibar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275104
+    m_Key: stationName.concierge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275105
+    m_Key: station.concierge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275106
+    m_Key: district.calle_mayor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275107
+    m_Key: district.el_puerto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275108
+    m_Key: district.centro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275109
+    m_Key: district.poligono
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275110
+    m_Key: district.distrito_tech
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275111
+    m_Key: district.la_colina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275112
+    m_Key: fence.slogan.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275113
+    m_Key: fence.slogan.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275114
+    m_Key: fence.slogan.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275115
+    m_Key: fence.slogan.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275116
+    m_Key: fence.slogan.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275117
+    m_Key: fence.slogan.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275118
+    m_Key: prompt.permit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275119
+    m_Key: prompt.serve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275120
+    m_Key: prompt.openBusiness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275121
+    m_Key: prompt.needPermit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275122
+    m_Key: prompt.manage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275123
+    m_Key: notif.opened
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275124
+    m_Key: notif.needPermit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275125
+    m_Key: notif.district
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275126
+    m_Key: notif.districtBribe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275127
+    m_Key: notif.vehicle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275128
+    m_Key: panel.tab.city
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275129
+    m_Key: city.districts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275130
+    m_Key: city.districtsHelp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275131
+    m_Key: city.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275132
+    m_Key: city.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275133
+    m_Key: city.permit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275134
+    m_Key: tip.permit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275135
+    m_Key: city.bribe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275136
+    m_Key: tip.bribe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275137
+    m_Key: city.bizOpen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275138
+    m_Key: city.bizSoon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275139
+    m_Key: city.bizNeedsPermit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275140
+    m_Key: city.bizBuy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275141
+    m_Key: city.vehicles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275142
+    m_Key: vehicle.scooter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275143
+    m_Key: vehicle.car
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275144
+    m_Key: city.vehicleSpeed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275145
+    m_Key: city.vehicleOwned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275146
+    m_Key: city.vehicleNeeds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275147
+    m_Key: city.vehicleBuy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275148
+    m_Key: notif.closedNow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275149
+    m_Key: notif.arrived
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275150
+    m_Key: prompt.ride
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275151
+    m_Key: prompt.getOff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275152
+    m_Key: prompt.read
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275153
+    m_Key: npc.pedestrian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275154
+    m_Key: map.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275155
+    m_Key: map.legend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275156
+    m_Key: map.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275157
+    m_Key: map.distance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275158
+    m_Key: plot.forSale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275159
+    m_Key: plot.forSale.detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275160
+    m_Key: venue.soon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275161
+    m_Key: venue.soon.detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275162
+    m_Key: poi.fountain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275163
+    m_Key: poi.fountain.detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275164
+    m_Key: poi.tourist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275165
+    m_Key: poi.tourist.detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275166
+    m_Key: poi.founder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275167
+    m_Key: poi.founder.detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275168
+    m_Key: poi.gear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275169
+    m_Key: poi.gear.detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275170
+    m_Key: poi.hustle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275171
+    m_Key: poi.hustle.detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275172
+    m_Key: poi.golden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275173
+    m_Key: poi.golden.detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275174
+    m_Key: mg2.skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275175
+    m_Key: mg2.serveButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275176
+    m_Key: mg2.tacos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275177
+    m_Key: ingredient.tortilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275178
+    m_Key: ingredient.meat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275179
+    m_Key: ingredient.onion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275180
+    m_Key: ingredient.cilantro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275181
+    m_Key: ingredient.salsa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275182
+    m_Key: ingredient.cheese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275183
+    m_Key: tacos.wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275184
+    m_Key: tacos.combo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275185
+    m_Key: tacos.comboNow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275186
+    m_Key: mg2.soap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275187
+    m_Key: mg2.rinse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275188
+    m_Key: wash.rinseNow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275189
+    m_Key: mg2.latte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275190
+    m_Key: latte.shape.heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275191
+    m_Key: latte.shape.leaf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275192
+    m_Key: latte.shape.logo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275193
+    m_Key: latte.comment.perfect.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275194
+    m_Key: latte.comment.perfect.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275195
+    m_Key: latte.comment.perfect.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275196
+    m_Key: latte.comment.great.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275197
+    m_Key: latte.comment.great.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275198
+    m_Key: latte.comment.great.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275199
+    m_Key: latte.comment.good.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275200
+    m_Key: latte.comment.good.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275201
+    m_Key: latte.comment.good.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275202
+    m_Key: latte.comment.skipped.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275203
+    m_Key: latte.comment.skipped.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275204
+    m_Key: latte.comment.skipped.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275205
+    m_Key: mg2.gym
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275206
+    m_Key: gym.excuse.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275207
+    m_Key: gym.excuse.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275208
+    m_Key: gym.excuse.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796486275209
+    m_Key: gym.excuse.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469376
+    m_Key: gym.excuse.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469377
+    m_Key: gym.excuse.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469378
+    m_Key: gym.excuse.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469379
+    m_Key: gym.excuse.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469380
+    m_Key: gym.hit.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469381
+    m_Key: gym.hit.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469382
+    m_Key: gym.hit.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469383
+    m_Key: gym.hit.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469384
+    m_Key: gym.miss.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469385
+    m_Key: gym.miss.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469386
+    m_Key: gym.miss.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469387
+    m_Key: gym.retained
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469388
+    m_Key: gym.halfRetained
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469389
+    m_Key: gym.escaped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469390
+    m_Key: mg2.corners
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469391
+    m_Key: mg2.chocolate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469392
+    m_Key: shout.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469393
+    m_Key: shout.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469394
+    m_Key: shout.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469395
+    m_Key: shout.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469396
+    m_Key: shout.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469397
+    m_Key: shout.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469398
+    m_Key: shout.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107796490469399
+    m_Key: shout.7
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

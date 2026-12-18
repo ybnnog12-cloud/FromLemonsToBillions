@@ -12,7 +12,7 @@ namespace Lemons.Game
 {
     /// <summary>
     /// Herramienta de desarrollo: con el argumento <c>-lemons-shots &lt;carpeta&gt;</c> monta unas escenas fijas
-    /// (primo, plantilla, panel, huelga), guarda capturas y cierra el juego. Sin ese argumento no hace nada.
+    /// (locales, minijuegos, barrios, vehículos, mapa, noche y lluvia), guarda capturas y cierra el juego. Sin ese argumento no hace nada.
     /// </summary>
     public sealed class DevShots : MonoBehaviour
     {
@@ -20,6 +20,11 @@ namespace Lemons.Game
         [SerializeField] private HudPresenter hud;
         [SerializeField] private StaffPresenter staff;
         [SerializeField] private FirstPersonController player;
+        [SerializeField] private Lemons.Game.City.CityView city;
+        [SerializeField] private Lemons.Game.Vehicles.VehicleGarage garage;
+        [SerializeField] private Lemons.Game.Minigames.MinigameHost host;
+        [SerializeField] private Lemons.Game.City.MapPresenter map;
+        [SerializeField] private Lemons.Game.Rendering.DayNightCycle cycle;
 
         private string folder;
 
@@ -46,7 +51,8 @@ namespace Lemons.Game
             tex.ReadPixels(new Rect(0, 0, Screen.width, Screen.height), 0, 0);
             tex.Apply();
             File.WriteAllBytes(Path.Combine(folder, name + ".png"), tex.EncodeToPNG());
-            Debug.Log("[Lemons] Captura " + name);
+            var cam = Camera.main;
+            Debug.Log($"[Lemons] Captura {name} cam={(cam != null ? cam.transform.position.ToString() : "-")} rot={(cam != null ? cam.transform.eulerAngles.ToString() : "-")}");
             Destroy(tex);
         }
 
@@ -68,53 +74,90 @@ namespace Lemons.Game
             }
         }
 
+        private static Vector3 TileWorld(int x, int y) => new Vector3(20 * x - 260, 0.15f, 500 - 20 * y);
+
         private IEnumerator Run()
         {
-            yield return Wait(1f);
-            var sim = boot.Ctx.Sim;
-            var id = boot.BusinessId;
-            var st = sim.State.Businesses[id];
-            sim.State.Money += 3000;
-
-            boot.Ctx.Tutorial.TalkedToPaco();
-            sim.OfferCousin(id);
-            yield return Wait(0.5f);
-            var cousin = staff.Cousin;
-            cousin.GetComponent<NavMeshAgent>().Warp(GameObject.Find("CousinSpot").transform.position);
-            yield return Wait(0.8f);
-            Look(new Vector3(-0.4f, 0.15f, 5.2f), cousin.transform.position + Vector3.up * 0.9f);
-            staff.Say(cousin, Loc.T("cousin.name"), "cousin.2");
-            yield return Wait(0.4f);
-            yield return Shot("m3-cousin");
-
-            staff.HireCousin();
-            for (int i = 0; i < 2; i++) sim.Execute(new HireCandidateCommand { BusinessId = id, Candidate = 0, Station = i + 1 });
-            sim.Execute(new BuyMachineCommand { BusinessId = id, Station = 1 });
-            Place(st);
             yield return Wait(1.5f);
-            Look(new Vector3(0.8f, 0.15f, 5.0f), new Vector3(0, 1.1f, 9.2f));
-            yield return Wait(0.4f);
-            yield return Shot("m3-staff");
+            var sim = boot.Ctx.Sim;
+            sim.State.Money += 50_000_000;
+            boot.Ctx.Tutorial.TalkedToPaco();
+            foreach (var d in sim.Data.City.DistrictDefs) sim.Execute(new BuyPermitCommand { DistrictId = d.Id });
+            foreach (var id in sim.Data.City.PlayableBusinesses) sim.Execute(new UnlockBusinessCommand { BusinessId = id });
+            yield return Wait(0.5f);
 
-            hud.Management.Open(ManagementPanelView.Tab.Business);
-            yield return Wait(0.5f);
-            yield return Shot("m3-panel-business");
-            hud.Management.View.SetTab(ManagementPanelView.Tab.Staff);
-            yield return Wait(0.5f);
-            yield return Shot("m3-panel-staff");
+            // Calle Mayor desde la acera, mirando al puesto y a la ciudad.
+            Look(new Vector3(-9f, 0.15f, 2.5f), new Vector3(2f, 3.5f, 14f));
+            yield return Wait(1.5f);
+            yield return Shot("m4-street");
+
+            // Un local de cada negocio y su minijuego.
+            foreach (var id in new[] { "tacos", "carwash", "cafe", "gym", "hotel" })
+            {
+                var v = city.Venue(id);
+                var front = v.transform.position + v.transform.forward * 6.5f + v.transform.right * 3f;
+                Look(front, v.transform.position + Vector3.up * 2.6f - v.transform.right * 0.5f);
+                yield return Wait(1.2f);
+                yield return Shot("m4-venue-" + id);
+                host.Begin(v);
+                host.ForceRound();
+                yield return Wait(0.6f);
+                host.DemoProgress();
+                yield return Wait(0.8f);
+                yield return Shot("m4-mg-" + id);
+                host.End();
+                yield return Wait(0.3f);
+            }
+
+            // Barrios.
+            Look(TileWorld(7, 25) + new Vector3(4, 0, 3), TileWorld(4, 24) + new Vector3(0, 3, 0));
+            yield return Wait(1.2f);
+            yield return Shot("m4-puerto");
+            Look(TileWorld(22, 19) + new Vector3(-4, 0, 4), TileWorld(24, 17) + new Vector3(0, 8, 0));
+            yield return Wait(1.2f);
+            yield return Shot("m4-centro");
+            Look(TileWorld(7, 8) + new Vector3(6, 0, -6), TileWorld(4, 6) + new Vector3(0, 5, 0));
+            yield return Wait(1.2f);
+            yield return Shot("m4-poligono");
+            Look(TileWorld(12, 8) + new Vector3(6, 0, -6), TileWorld(15, 4) + new Vector3(0, 22, 0));
+            yield return Wait(1.2f);
+            yield return Shot("m4-tech");
+            Look(TileWorld(22, 3) + new Vector3(6, 0, -6), TileWorld(25, 1) + new Vector3(0, 30, 0));
+            yield return Wait(1.2f);
+            yield return Shot("m4-colina");
+
+            // Vehículos.
+            sim.Execute(new BuyVehicleCommand { VehicleId = "scooter" });
+            sim.Execute(new BuyVehicleCommand { VehicleId = "car" });
+            garage.Refresh();
+            var car = garage.Find("car");
+            car.Place(TileWorld(13, 19) + new Vector3(2, 0, 0), 0);
+            yield return Wait(0.3f);
+            garage.Mount(car);
+            yield return Wait(1.0f);
+            yield return Shot("m4-car");
+            garage.Dismount();
+
+            // Mapa y pestaña Ciudad.
+            map.Open();
+            yield return Wait(0.8f);
+            yield return Shot("m4-map");
+            map.Hide(true);
+            hud.Management.Open(ManagementPanelView.Tab.City);
+            yield return Wait(0.6f);
+            yield return Shot("m4-panel-city");
             hud.Management.Close();
 
-            sim.Execute(new SetStaffPolicyCommand { BusinessId = id, WageMult = 0.5 });
-            foreach (var w in st.AllWorkers()) w.Morale = 5;
-            for (int i = 0; i < 40 && st.Strike != StrikeStatus.Striking; i++) sim.Advance(boot.Ctx.Data.Economy.SecondsPerGameDay * 0.1);
-            Place(st);
-            yield return Wait(1.2f);
-            Look(new Vector3(-2.4f, 0.15f, 2.4f), new Vector3(-2.6f, 1.3f, 6.0f));
-            yield return Wait(0.4f);
-            yield return Shot("m3-strike");
-            hud.Management.Open(ManagementPanelView.Tab.Staff);
-            yield return Wait(0.5f);
-            yield return Shot("m3-panel-strike");
+            // Noche y lluvia en la calle del puesto.
+            Look(new Vector3(-12f, 0.15f, 1f), new Vector3(4f, 3f, 12f));
+            sim.State.Time = boot.Ctx.Data.Economy.SecondsPerGameDay * (16.5 / 24.0);
+            yield return Wait(2.5f);
+            yield return Shot("m4-night");
+            sim.State.Time = boot.Ctx.Data.Economy.SecondsPerGameDay * (1.0 + 6.0 / 24.0);
+            yield return Wait(0.3f);
+            sim.State.WeatherId = "rain";
+            yield return Wait(4f);
+            yield return Shot("m4-rain");
             Application.Quit();
         }
     }

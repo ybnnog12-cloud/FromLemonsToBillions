@@ -15,6 +15,8 @@ namespace Lemons.Game.Staff
     public sealed class StaffPresenter : MonoBehaviour
     {
         [SerializeField] private GameBootstrap boot;
+        /// <summary>Negocio que dibuja (vacío: el de la partida, el puesto de limonada).</summary>
+        [SerializeField] private string businessId;
         [SerializeField] private HudPresenter hud;
         [SerializeField] private SfxPlayer sfx;
         [SerializeField] private StaffFigure workerPrefab;
@@ -45,13 +47,22 @@ namespace Lemons.Game.Staff
         public CousinNpc Cousin => cousin;
         public StaffFigure FigureOf(string workerId) => figures.TryGetValue(workerId, out var f) ? f : null;
 
-        private BusinessState Business => boot.Ctx.Sim.State.Businesses[boot.BusinessId];
+        public string BusinessId => string.IsNullOrEmpty(businessId) ? boot.BusinessId : businessId;
+        private BusinessState Business => boot.Ctx.Sim.State.Businesses.TryGetValue(BusinessId, out var b) ? b : null;
+        /// <summary>Hacia dónde están los clientes (los empleados los miran; los huelguistas, a la calle).</summary>
+        private Vector3 Front
+        {
+            get { var d = lookFront.position - lookBack.position; d.y = 0; return d.sqrMagnitude > 0.001f ? d.normalized : Vector3.back; }
+        }
 
         private void Start()
         {
-            cousin.Owner = this;
-            cousin.Body.Dress(cousinShirt, cousinSkin, cousinHair);
-            cousin.gameObject.SetActive(false);
+            if (cousin != null)
+            {
+                cousin.Owner = this;
+                cousin.Body.Dress(cousinShirt, cousinSkin, cousinHair);
+                cousin.gameObject.SetActive(false);
+            }
             Sync();
         }
 
@@ -66,11 +77,12 @@ namespace Lemons.Game.Staff
         public void Sync()
         {
             var st = Business;
+            if (st == null) return;
             for (int i = 0; i < machines.Length && i < st.Stations.Count; i++)
                 if (machines[i] != null && machines[i].activeSelf != st.Stations[i].HasMachine) machines[i].SetActive(st.Stations[i].HasMachine);
 
             // El primo llega cuando hay una oferta suya y aún no está en escena.
-            if (cousin.WorkerId == null && !cousin.gameObject.activeSelf && st.Candidates.Exists(c => c.IsCousin))
+            if (cousin != null && cousin.WorkerId == null && !cousin.gameObject.activeSelf && st.Candidates.Exists(c => c.IsCousin))
             {
                 cousin.Talked = 0;
                 cousin.Body.Spawn(door.position, walkSpeed * 1.2f);
@@ -78,7 +90,7 @@ namespace Lemons.Game.Staff
                 cousin.Target = cousinSpot.position;
             }
             // Si la oferta desaparece sin contratarle (p. ej. partida nueva), se va.
-            if (cousin.WorkerId == null && cousin.gameObject.activeSelf && cousin.Target == cousinSpot.position
+            if (cousin != null && cousin.WorkerId == null && cousin.gameObject.activeSelf && cousin.Target == cousinSpot.position
                 && !st.Candidates.Exists(c => c.IsCousin))
             {
                 cousin.Target = door.position;
@@ -98,7 +110,7 @@ namespace Lemons.Game.Staff
                     var spot = spots[Mathf.Min(k, spots.Length - 1)].position;
                     if (k >= spots.Length) spot += new Vector3((k - spots.Length + 1) * 0.6f, 0, 0);
                     // Trabajando miran a los clientes; en huelga, a la calle (se les ve la cara y la pancarta).
-                    Send(f, spot, strike ? spot + Vector3.back * 3f : new Vector3(spot.x, spot.y, lookFront.position.z));
+                    Send(f, spot, spot + Front * 3f);
                     f.Body.Cheering = strike;
                     if (strike) striking.Add(f);
                     k++;
@@ -140,7 +152,7 @@ namespace Lemons.Game.Staff
                 if (f != cousin) f.Body.Dress(shirt, LookPalette.Skin(w.Look), LookPalette.Hair(w.Look));
                 return f;
             }
-            if (w.IsCousin)
+            if (w.IsCousin && cousin != null)
             {
                 f = cousin;
                 if (!cousin.gameObject.activeSelf) cousin.Body.Spawn(door.position, walkSpeed);
@@ -165,9 +177,13 @@ namespace Lemons.Game.Staff
             f.Body.GoTo(spot, face);
         }
 
+        // Las pancartas son del HUD y las comparten todos los negocios: se numeran por fotograma.
+        private static int placardFrame, placardCount;
+
         private void UpdatePlacards()
         {
-            int shown = 0;
+            if (placardFrame != Time.frameCount) { placardFrame = Time.frameCount; placardCount = 0; }
+            int shown = placardCount;
             if (!boot.Paused && !hud.Management.IsOpen)
                 for (int i = 0; i < striking.Count; i++)
                 {
@@ -176,6 +192,7 @@ namespace Lemons.Game.Staff
                     int slogan = (int)((uint)(f.WorkerId?.GetHashCode() ?? i) % 6u);
                     hud.Hud.SetPlacard(shown++, Loc.T("strike.slogan." + slogan), p);
                 }
+            placardCount = shown;
             hud.Hud.HidePlacardsFrom(shown);
         }
 
@@ -197,6 +214,7 @@ namespace Lemons.Game.Staff
         public void HireCousin()
         {
             var st = Business;
+            if (st == null || cousin == null) return;
             int index = st.Candidates.FindIndex(c => c.IsCousin);
             if (index < 0) return;
             int station = 0;
@@ -211,7 +229,9 @@ namespace Lemons.Game.Staff
         private WorkerState Find(string id)
         {
             if (id == null) return null;
-            foreach (var w in Business.AllWorkers()) if (w.Id == id) return w;
+            var st = Business;
+            if (st == null) return null;
+            foreach (var w in st.AllWorkers()) if (w.Id == id) return w;
             return null;
         }
     }

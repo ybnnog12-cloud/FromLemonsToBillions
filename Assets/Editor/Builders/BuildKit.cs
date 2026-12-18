@@ -54,7 +54,17 @@ namespace Lemons.Editor.Builders
             fresh.name = name;
             string path = $"{Generated}/Meshes/{name}.asset";
             mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path);
-            if (mesh == null) { mesh = fresh; AssetDatabase.CreateAsset(mesh, path); }
+            if (mesh == null)
+            {
+                string dir = System.IO.Path.GetDirectoryName(path).Replace('\\', '/');
+                if (!AssetDatabase.IsValidFolder(dir))
+                {
+                    System.IO.Directory.CreateDirectory(dir);
+                    AssetDatabase.ImportAsset(dir);
+                }
+                mesh = fresh;
+                AssetDatabase.CreateAsset(mesh, path);
+            }
             else { EditorUtility.CopySerialized(fresh, mesh); Object.DestroyImmediate(fresh); EditorUtility.SetDirty(mesh); }
             meshes[name] = mesh;
             return mesh;

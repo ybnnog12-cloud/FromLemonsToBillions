@@ -44,6 +44,8 @@ Shader "Lemons/Toon"
             half _OutlineWidth;
             half4 _EmissionColor;
         CBUFFER_END
+        // Global: 0 de día, 1 de noche (lo pone DayNightCycle). Las ventanas y farolas solo brillan de noche.
+        half _LemonsNight;
         ENDHLSL
 
         Pass
@@ -121,7 +123,7 @@ Shader "Lemons/Toon"
 
                 half rim = pow(1.0 - saturate(dot(n, v)), _RimPower) * toMid;
                 col += rim * _RimStrength * _RimColor.rgb;
-                col += _EmissionColor.rgb * i.color.rgb;
+                col += _EmissionColor.rgb * i.color.rgb * _LemonsNight;
 
                 col = MixFog(col, i.fog);
                 return half4(col, 1);

@@ -1274,6 +1274,821 @@
       "key": "notif.cantAfford",
       "en": "Not enough money for that. Yet.",
       "es": "No te llega el dinero. Todavía."
+    },
+    {
+      "key": "weather.after_rain",
+      "en": "After the rain",
+      "es": "Después de la lluvia"
+    },
+    {
+      "key": "key.dpadUp",
+      "en": "D-pad up",
+      "es": "Cruceta arriba"
+    },
+    {
+      "key": "manager.tacos",
+      "en": "Tattooed chef with a podcast",
+      "es": "Chef con tatuajes y pódcast"
+    },
+    {
+      "key": "manager.carwash",
+      "en": "Former Olympic swimmer",
+      "es": "Exnadador olímpico"
+    },
+    {
+      "key": "manager.cafe",
+      "en": "Barista who judges your order",
+      "es": "Barista que juzga tu pedido"
+    },
+    {
+      "key": "manager.gym",
+      "en": "Shark-mindset coach",
+      "es": "Coach de mentalidad de tiburón"
+    },
+    {
+      "key": "manager.hotel",
+      "en": "Concierge who knows everything",
+      "es": "Conserje que lo sabe todo"
+    },
+    {
+      "key": "stationName.tortilla",
+      "en": "Tortillas",
+      "es": "Tortillas"
+    },
+    {
+      "key": "station.tortilla",
+      "en": "tortilla press",
+      "es": "la prensa de tortillas"
+    },
+    {
+      "key": "stationName.fill",
+      "en": "Fillings",
+      "es": "Relleno"
+    },
+    {
+      "key": "station.fill",
+      "en": "filling station",
+      "es": "el relleno"
+    },
+    {
+      "key": "stationName.soap",
+      "en": "Soap",
+      "es": "Jabón"
+    },
+    {
+      "key": "station.soap",
+      "en": "soap bay",
+      "es": "el enjabonado"
+    },
+    {
+      "key": "stationName.rinse",
+      "en": "Rinse",
+      "es": "Aclarado"
+    },
+    {
+      "key": "station.rinse",
+      "en": "rinse hose",
+      "es": "el aclarado"
+    },
+    {
+      "key": "stationName.dry",
+      "en": "Drying",
+      "es": "Secado"
+    },
+    {
+      "key": "station.dry",
+      "en": "dryers",
+      "es": "el secado"
+    },
+    {
+      "key": "stationName.grind",
+      "en": "Grinder",
+      "es": "Molinillo"
+    },
+    {
+      "key": "station.grind",
+      "en": "grinder",
+      "es": "el molinillo"
+    },
+    {
+      "key": "stationName.brew",
+      "en": "Espresso",
+      "es": "Cafetera"
+    },
+    {
+      "key": "station.brew",
+      "en": "espresso machine",
+      "es": "la cafetera"
+    },
+    {
+      "key": "stationName.latte_art",
+      "en": "Latte art",
+      "es": "Arte latte"
+    },
+    {
+      "key": "station.latte_art",
+      "en": "latte art bar",
+      "es": "el arte latte"
+    },
+    {
+      "key": "stationName.reception",
+      "en": "Reception",
+      "es": "Recepción"
+    },
+    {
+      "key": "station.reception",
+      "en": "reception",
+      "es": "la recepción"
+    },
+    {
+      "key": "stationName.sales",
+      "en": "Memberships",
+      "es": "Cuotas"
+    },
+    {
+      "key": "station.sales",
+      "en": "membership desk",
+      "es": "las cuotas"
+    },
+    {
+      "key": "stationName.cleaning",
+      "en": "Cleaning",
+      "es": "Limpieza"
+    },
+    {
+      "key": "station.cleaning",
+      "en": "cleaning crew",
+      "es": "la limpieza"
+    },
+    {
+      "key": "stationName.housekeeping",
+      "en": "Housekeeping",
+      "es": "Pisos"
+    },
+    {
+      "key": "station.housekeeping",
+      "en": "housekeeping",
+      "es": "los pisos"
+    },
+    {
+      "key": "stationName.minibar",
+      "en": "Minibar",
+      "es": "Minibar"
+    },
+    {
+      "key": "station.minibar",
+      "en": "minibar",
+      "es": "el minibar"
+    },
+    {
+      "key": "stationName.concierge",
+      "en": "Concierge",
+      "es": "Conserjería"
+    },
+    {
+      "key": "station.concierge",
+      "en": "concierge desk",
+      "es": "la conserjería"
+    },
+    {
+      "key": "district.calle_mayor",
+      "en": "Main Street",
+      "es": "Calle Mayor"
+    },
+    {
+      "key": "district.el_puerto",
+      "en": "The Harbour",
+      "es": "El Puerto"
+    },
+    {
+      "key": "district.centro",
+      "en": "Downtown",
+      "es": "Centro"
+    },
+    {
+      "key": "district.poligono",
+      "en": "Industrial Park",
+      "es": "Polígono"
+    },
+    {
+      "key": "district.distrito_tech",
+      "en": "Tech District",
+      "es": "Distrito Tech"
+    },
+    {
+      "key": "district.la_colina",
+      "en": "The Hill",
+      "es": "La Colina"
+    },
+    {
+      "key": "fence.slogan.0",
+      "en": "COMING SOON: more opportunities for you",
+      "es": "PRÓXIMAMENTE: más oportunidades para ti"
+    },
+    {
+      "key": "fence.slogan.1",
+      "en": "Works funded by your future taxes",
+      "es": "Obras financiadas con tus impuestos futuros"
+    },
+    {
+      "key": "fence.slogan.2",
+      "en": "Sorry for the inconvenience. Not really.",
+      "es": "Disculpen las molestias. Bueno, no tanto."
+    },
+    {
+      "key": "fence.slogan.3",
+      "en": "Neighbourhood under synergy",
+      "es": "Barrio en proceso de sinergia"
+    },
+    {
+      "key": "fence.slogan.4",
+      "en": "Permit required. Smiles optional.",
+      "es": "Se requiere permiso. Sonrisa opcional."
+    },
+    {
+      "key": "fence.slogan.5",
+      "en": "Here will rise something you can't afford",
+      "es": "Aquí se levantará algo que no te puedes permitir"
+    },
+    {
+      "key": "prompt.permit",
+      "en": "[{0}] Permits for {1}",
+      "es": "[{0}] Permisos para {1}"
+    },
+    {
+      "key": "prompt.serve",
+      "en": "[{0}] Serve at the {1}",
+      "es": "[{0}] Atender en {1}"
+    },
+    {
+      "key": "prompt.openBusiness",
+      "en": "[{0}] Open {1} · {2}",
+      "es": "[{0}] Abrir {1} · {2}"
+    },
+    {
+      "key": "prompt.needPermit",
+      "en": "Closed: you need the permit for {0}",
+      "es": "Cerrado: necesitas el permiso de {0}"
+    },
+    {
+      "key": "prompt.manage",
+      "en": "[{0}] Manage",
+      "es": "[{0}] Gestionar"
+    },
+    {
+      "key": "notif.opened",
+      "en": "{0} is open! Customers incoming.",
+      "es": "¡{0} abierto! Ya llegan clientes."
+    },
+    {
+      "key": "notif.needPermit",
+      "en": "First you need the permit for that district.",
+      "es": "Primero necesitas el permiso de ese barrio."
+    },
+    {
+      "key": "notif.district",
+      "en": "Permit approved: {0} is open for business.",
+      "es": "Permiso concedido: {0} abre sus puertas."
+    },
+    {
+      "key": "notif.districtBribe",
+      "en": "{0} is open. Nobody saw anything.",
+      "es": "{0} está abierto. Aquí nadie ha visto nada."
+    },
+    {
+      "key": "notif.vehicle",
+      "en": "You bought: {0}. Press {1} next to it to ride.",
+      "es": "Has comprado: {0}. Pulsa {1} a su lado para subir."
+    },
+    {
+      "key": "panel.tab.city",
+      "en": "City",
+      "es": "Ciudad"
+    },
+    {
+      "key": "city.districts",
+      "en": "Districts",
+      "es": "Barrios"
+    },
+    {
+      "key": "city.districtsHelp",
+      "en": "Each district opens with a municipal permit. With a bad enough reputation, there's also the envelope.",
+      "es": "Cada barrio se abre con un permiso municipal. Con la reputación lo bastante mala, también existe el sobre."
+    },
+    {
+      "key": "city.open",
+      "en": "Open",
+      "es": "Abierto"
+    },
+    {
+      "key": "city.locked",
+      "en": "Fenced off",
+      "es": "Vallado"
+    },
+    {
+      "key": "city.permit",
+      "en": "Permit {0}",
+      "es": "Permiso {0}"
+    },
+    {
+      "key": "tip.permit",
+      "en": "Paperwork, stamps and a three-week wait that somehow takes three seconds.",
+      "es": "Papeles, sellos y una espera de tres semanas que, curiosamente, dura tres segundos."
+    },
+    {
+      "key": "city.bribe",
+      "en": "Envelope {0}",
+      "es": "Sobre {0}"
+    },
+    {
+      "key": "tip.bribe",
+      "en": "Cheaper and faster. Costs {0} reputation, and somebody always finds out.",
+      "es": "Más barato y más rápido. Cuesta {0} de reputación, y siempre se acaba sabiendo."
+    },
+    {
+      "key": "city.bizOpen",
+      "en": "Yours",
+      "es": "Tuyo"
+    },
+    {
+      "key": "city.bizSoon",
+      "en": "Coming in a later update",
+      "es": "Llega más adelante"
+    },
+    {
+      "key": "city.bizNeedsPermit",
+      "en": "Needs the permit",
+      "es": "Necesita el permiso"
+    },
+    {
+      "key": "city.bizBuy",
+      "en": "Open it {0}",
+      "es": "Abrirlo {0}"
+    },
+    {
+      "key": "city.vehicles",
+      "en": "Vehicles",
+      "es": "Vehículos"
+    },
+    {
+      "key": "vehicle.scooter",
+      "en": "Scootr electric scooter",
+      "es": "Patinete eléctrico Scootr"
+    },
+    {
+      "key": "vehicle.car",
+      "en": "Second-hand runabout",
+      "es": "Utilitario de segunda mano"
+    },
+    {
+      "key": "city.vehicleSpeed",
+      "en": "{0} m/s",
+      "es": "{0} m/s"
+    },
+    {
+      "key": "city.vehicleOwned",
+      "en": "Parked and yours",
+      "es": "Aparcado y tuyo"
+    },
+    {
+      "key": "city.vehicleNeeds",
+      "en": "Sold once {0} opens",
+      "es": "A la venta al abrir {0}"
+    },
+    {
+      "key": "city.vehicleBuy",
+      "en": "Buy {0}",
+      "es": "Comprar {0}"
+    },
+    {
+      "key": "notif.closedNow",
+      "en": "{0} is closed at this hour. Not even you work that late.",
+      "es": "{0} está cerrado a estas horas. Ni tú trabajas tan tarde."
+    },
+    {
+      "key": "notif.arrived",
+      "en": "You've arrived. The map takes all the credit.",
+      "es": "Has llegado. El mapa se lleva todo el mérito."
+    },
+    {
+      "key": "prompt.ride",
+      "en": "{0}: ride the {1}",
+      "es": "{0}: montar en {1}"
+    },
+    {
+      "key": "prompt.getOff",
+      "en": "{0}: get off",
+      "es": "{0}: bajarse"
+    },
+    {
+      "key": "prompt.read",
+      "en": "{0}: read",
+      "es": "{0}: leer"
+    },
+    {
+      "key": "npc.pedestrian",
+      "en": "Pedestrian",
+      "es": "Peatón"
+    },
+    {
+      "key": "map.title",
+      "en": "Villalimón",
+      "es": "Villalimón"
+    },
+    {
+      "key": "map.legend",
+      "en": "Yellow: your businesses\nGrey: businesses for sale\nBlue: your parked vehicles\nArrow: you\nDark areas: districts still fenced off",
+      "es": "Amarillo: tus negocios\nGris: negocios en venta\nAzul: tus vehículos aparcados\nFlecha: tú\nZonas oscuras: barrios aún vallados"
+    },
+    {
+      "key": "map.help",
+      "en": "{1} on the map: set a destination (again to remove it).\n{0}: close the map.",
+      "es": "{1} en el mapa: marcar destino (otra vez para quitarlo).\n{0}: cerrar el mapa."
+    },
+    {
+      "key": "map.distance",
+      "en": "{0} m",
+      "es": "{0} m"
+    },
+    {
+      "key": "plot.forSale",
+      "en": "Plot for sale",
+      "es": "Parcela en venta"
+    },
+    {
+      "key": "plot.forSale.detail",
+      "en": "\"Huge potential. Call now.\" Nobody has answered that phone since 2009.",
+      "es": "\"Gran potencial. Llame ya.\" Nadie contesta ese teléfono desde 2009."
+    },
+    {
+      "key": "venue.soon",
+      "en": "Coming soon: {0}",
+      "es": "Próximamente: {0}"
+    },
+    {
+      "key": "venue.soon.detail",
+      "en": "The paperwork for this one is still being \"streamlined\". Come back in a later update.",
+      "es": "Los papeles de este todavía se están \"agilizando\". Vuelve en una actualización futura."
+    },
+    {
+      "key": "poi.fountain",
+      "en": "Fountain of Endless Opportunity",
+      "es": "Fuente de la Oportunidad Infinita"
+    },
+    {
+      "key": "poi.fountain.detail",
+      "en": "Coins thrown in: thousands. Wishes granted: one, to the man who empties it.",
+      "es": "Monedas tiradas: miles. Deseos cumplidos: uno, el del señor que la vacía."
+    },
+    {
+      "key": "poi.tourist",
+      "en": "Statue of the First Tourist",
+      "es": "Estatua del Primer Turista"
+    },
+    {
+      "key": "poi.tourist.detail",
+      "en": "He came for one weekend in 1963 and complained about the prices. The town has never forgotten.",
+      "es": "Vino un fin de semana de 1963 y se quejó de los precios. El pueblo nunca lo olvidó."
+    },
+    {
+      "key": "poi.founder",
+      "en": "The Bank Founder",
+      "es": "El Fundador del Banco"
+    },
+    {
+      "key": "poi.founder.detail",
+      "en": "\"He lent to everyone who didn't need it.\" Inscription paid for by the bank.",
+      "es": "\"Prestó a todo el que no lo necesitaba.\" Inscripción pagada por el banco."
+    },
+    {
+      "key": "poi.gear",
+      "en": "Monument to Productivity",
+      "es": "Monumento a la Productividad"
+    },
+    {
+      "key": "poi.gear.detail",
+      "en": "A giant gear that turns nothing. Very fitting for the industrial estate.",
+      "es": "Un engranaje gigante que no mueve nada. Muy apropiado para el polígono."
+    },
+    {
+      "key": "poi.hustle",
+      "en": "The Hustle Mural",
+      "es": "El mural del Hustle"
+    },
+    {
+      "key": "poi.hustle.detail",
+      "en": "\"Sleep is for the unfunded.\" Painted overnight by an intern, unpaid.",
+      "es": "\"Dormir es para los que no tienen inversores.\" Lo pintó un becario de noche, sin cobrar."
+    },
+    {
+      "key": "poi.golden",
+      "en": "Golden Self-Portrait",
+      "es": "Autorretrato dorado"
+    },
+    {
+      "key": "poi.golden.detail",
+      "en": "Commissioned by your rival. Of himself. In gold. Facing his own tower.",
+      "es": "Encargado por tu rival. De sí mismo. En oro. Mirando a su propia torre."
+    },
+    {
+      "key": "mg2.skip",
+      "en": "{0}: quick sale (no tip)",
+      "es": "{0}: venta rápida (sin propina)"
+    },
+    {
+      "key": "mg2.serveButton",
+      "en": "Serve",
+      "es": "Servir"
+    },
+    {
+      "key": "mg2.tacos",
+      "en": "{0} on the ingredients in the order on the ticket.",
+      "es": "{0} en los ingredientes en el orden de la comanda."
+    },
+    {
+      "key": "ingredient.tortilla",
+      "en": "Tortilla",
+      "es": "Tortilla"
+    },
+    {
+      "key": "ingredient.meat",
+      "en": "Meat",
+      "es": "Carne"
+    },
+    {
+      "key": "ingredient.onion",
+      "en": "Onion",
+      "es": "Cebolla"
+    },
+    {
+      "key": "ingredient.cilantro",
+      "en": "Cilantro",
+      "es": "Cilantro"
+    },
+    {
+      "key": "ingredient.salsa",
+      "en": "Salsa",
+      "es": "Salsa"
+    },
+    {
+      "key": "ingredient.cheese",
+      "en": "Cheese",
+      "es": "Queso"
+    },
+    {
+      "key": "tacos.wrong",
+      "en": "That's not what's on the ticket.",
+      "es": "Eso no pone en la comanda."
+    },
+    {
+      "key": "tacos.combo",
+      "en": "Combo ×{0}!",
+      "es": "¡Combo ×{0}!"
+    },
+    {
+      "key": "tacos.comboNow",
+      "en": "Combo ×{0}",
+      "es": "Combo ×{0}"
+    },
+    {
+      "key": "mg2.soap",
+      "en": "Hold {0} and scrub the dirt off.",
+      "es": "Mantén {0} y frota la suciedad."
+    },
+    {
+      "key": "mg2.rinse",
+      "en": "Hold {0} and rinse off the soap.",
+      "es": "Mantén {0} y aclara el jabón."
+    },
+    {
+      "key": "wash.rinseNow",
+      "en": "Spotless. Now rinse!",
+      "es": "Impecable. ¡Ahora aclara!"
+    },
+    {
+      "key": "mg2.latte",
+      "en": "Hold {0} and trace the {1} on the foam. Then serve.",
+      "es": "Mantén {0} y dibuja {1} sobre la espuma. Luego sirve."
+    },
+    {
+      "key": "latte.shape.heart",
+      "en": "a heart",
+      "es": "un corazón"
+    },
+    {
+      "key": "latte.shape.leaf",
+      "en": "a leaf",
+      "es": "una hoja"
+    },
+    {
+      "key": "latte.shape.logo",
+      "en": "the company logo",
+      "es": "el logo de la empresa"
+    },
+    {
+      "key": "latte.comment.perfect.0",
+      "en": "\"Mwah! Artisanal flow state!\"",
+      "es": "\"¡Muac! ¡Estado de flujo artesanal!\""
+    },
+    {
+      "key": "latte.comment.perfect.1",
+      "en": "\"Very synergy. Much foam.\"",
+      "es": "\"Muy sinergia. Mucha espuma.\""
+    },
+    {
+      "key": "latte.comment.perfect.2",
+      "en": "\"I'm posting this before I drink it.\"",
+      "es": "\"Esto lo subo antes de bebérmelo.\""
+    },
+    {
+      "key": "latte.comment.great.0",
+      "en": "\"Ooh, giving vibes.\"",
+      "es": "\"Uy, transmite vibras.\""
+    },
+    {
+      "key": "latte.comment.great.1",
+      "en": "\"Is that... minimalism?\"",
+      "es": "\"¿Eso es... minimalismo?\""
+    },
+    {
+      "key": "latte.comment.great.2",
+      "en": "\"Foam-forward. Bold.\"",
+      "es": "\"Espuma con personalidad. Valiente.\""
+    },
+    {
+      "key": "latte.comment.good.0",
+      "en": "\"Brrr... modern art, I guess.\"",
+      "es": "\"Brrr... arte moderno, supongo.\""
+    },
+    {
+      "key": "latte.comment.good.1",
+      "en": "\"Hm. A cloud? A potato?\"",
+      "es": "\"Mmm. ¿Una nube? ¿Una patata?\""
+    },
+    {
+      "key": "latte.comment.good.2",
+      "en": "\"It's the thought that counts. Right?\"",
+      "es": "\"Lo que cuenta es la intención. ¿No?\""
+    },
+    {
+      "key": "latte.comment.skipped.0",
+      "en": "\"Just... coffee. Okay.\"",
+      "es": "\"Café... sin más. Vale.\""
+    },
+    {
+      "key": "latte.comment.skipped.1",
+      "en": "\"No art? In this economy?\"",
+      "es": "\"¿Sin dibujo? ¿Con lo que cuesta?\""
+    },
+    {
+      "key": "latte.comment.skipped.2",
+      "en": "\"Blblbl. Fine.\"",
+      "es": "\"Blblbl. Vale.\""
+    },
+    {
+      "key": "mg2.gym",
+      "en": "The client wants to cancel. Press {0} when the needle is on green.",
+      "es": "El cliente quiere darse de baja. Pulsa {0} cuando la aguja esté en verde."
+    },
+    {
+      "key": "gym.excuse.0",
+      "en": "\"I'm moving to another city.\"",
+      "es": "\"Me mudo a otra ciudad.\""
+    },
+    {
+      "key": "gym.excuse.1",
+      "en": "\"I haven't come once in eight months.\"",
+      "es": "\"No he venido ni una vez en ocho meses.\""
+    },
+    {
+      "key": "gym.excuse.2",
+      "en": "\"My doctor says I should rest.\"",
+      "es": "\"Mi médico dice que descanse.\""
+    },
+    {
+      "key": "gym.excuse.3",
+      "en": "\"I bought a bike. A real one, outdoors.\"",
+      "es": "\"Me he comprado una bici. De las de verdad, al aire libre.\""
+    },
+    {
+      "key": "gym.excuse.4",
+      "en": "\"I can't afford it anymore.\"",
+      "es": "\"Ya no me lo puedo permitir.\""
+    },
+    {
+      "key": "gym.excuse.5",
+      "en": "\"The showers are cold.\"",
+      "es": "\"Las duchas están frías.\""
+    },
+    {
+      "key": "gym.excuse.6",
+      "en": "\"I only signed up for the free towel.\"",
+      "es": "\"Solo me apunté por la toalla gratis.\""
+    },
+    {
+      "key": "gym.excuse.7",
+      "en": "\"My cat doesn't like the smell.\"",
+      "es": "\"A mi gato no le gusta el olor.\""
+    },
+    {
+      "key": "gym.hit.0",
+      "en": "\"Cancelling now would ruin your streak!\"",
+      "es": "\"¡Si te das de baja ahora pierdes la racha!\""
+    },
+    {
+      "key": "gym.hit.1",
+      "en": "\"There's a 12-page form. In person. Tuesdays.\"",
+      "es": "\"Hay un formulario de 12 páginas. En persona. Los martes.\""
+    },
+    {
+      "key": "gym.hit.2",
+      "en": "\"Your future self will thank you. Monthly.\"",
+      "es": "\"Tu yo del futuro te lo agradecerá. Cada mes.\""
+    },
+    {
+      "key": "gym.hit.3",
+      "en": "\"Downgrading to Premium Gold is free!\"",
+      "es": "\"¡Bajar a Premium Oro es gratis!\""
+    },
+    {
+      "key": "gym.miss.0",
+      "en": "\"...Okay, er, have you tried yoga?\"",
+      "es": "\"...Vale, eh, ¿has probado el yoga?\""
+    },
+    {
+      "key": "gym.miss.1",
+      "en": "\"Wait, wait, there's a smoothie bar now!\"",
+      "es": "\"¡Espera, espera, ahora hay barra de batidos!\""
+    },
+    {
+      "key": "gym.miss.2",
+      "en": "\"We'll miss you. Your card won't.\"",
+      "es": "\"Te echaremos de menos. A tu tarjeta, no.\""
+    },
+    {
+      "key": "gym.retained",
+      "en": "Membership retained! (They're not happy.)",
+      "es": "¡Cuota retenida! (No está contento.)"
+    },
+    {
+      "key": "gym.halfRetained",
+      "en": "They'll \"think about it\" for another month.",
+      "es": "Se lo va a \"pensar\" otro mes más."
+    },
+    {
+      "key": "gym.escaped",
+      "en": "They got away. Freedom!",
+      "es": "Se ha escapado. ¡Libertad!"
+    },
+    {
+      "key": "mg2.corners",
+      "en": "Hold {0} on each corner and pull it outward to make the bed.",
+      "es": "Mantén {0} en cada esquina y tira hacia fuera para hacer la cama."
+    },
+    {
+      "key": "mg2.chocolate",
+      "en": "Press {0} when the chocolate is above the pillow.",
+      "es": "Pulsa {0} cuando la chocolatina esté sobre la almohada."
+    },
+    {
+      "key": "shout.0",
+      "en": "Hey! Sidewalk's for people!",
+      "es": "¡Eh! ¡Que la acera es para la gente!"
+    },
+    {
+      "key": "shout.1",
+      "en": "Whoa! Watch it, tycoon!",
+      "es": "¡Uy! ¡Cuidado, magnate!"
+    },
+    {
+      "key": "shout.2",
+      "en": "I'm walking here!",
+      "es": "¡Que voy andando!"
+    },
+    {
+      "key": "shout.3",
+      "en": "My new shoes!",
+      "es": "¡Mis zapatos nuevos!"
+    },
+    {
+      "key": "shout.4",
+      "en": "Do you even have a licence?",
+      "es": "¿Tú tienes carné?"
+    },
+    {
+      "key": "shout.5",
+      "en": "I'll write a bad review!",
+      "es": "¡Te pongo una reseña mala!"
+    },
+    {
+      "key": "shout.6",
+      "en": "Aaah! Not the lemonade!",
+      "es": "¡Aaah! ¡La limonada no!"
+    },
+    {
+      "key": "shout.7",
+      "en": "Slow down, it's not a startup!",
+      "es": "¡Frena, que esto no es una startup!"
     }
   ]
 }
