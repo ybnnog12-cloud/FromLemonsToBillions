@@ -7,7 +7,7 @@ namespace Lemons.Game.Input
 {
     /// <summary>
     /// Acciones del juego definidas en código (§4): teclado y ratón + mando completo desde el primer hito.
-    /// Mapas: Player (andar), Minigame (trabajar en una estación) y Global (pausa).
+    /// Mapas: Player (andar), Minigame (trabajar en una estación) y Global (pausa y panel de gestión).
     /// </summary>
     public sealed class LemonsInput : IDisposable
     {
@@ -16,7 +16,7 @@ namespace Lemons.Game.Input
 
         public readonly InputAction Move, Look, Sprint, Jump, Interact, Upgrade;
         public readonly InputAction Squeeze, Stir, StirStick, Confirm, Skip, Leave;
-        public readonly InputAction Pause;
+        public readonly InputAction Pause, Panel;
 
         /// <summary>Último dispositivo usado: cambia los rótulos de botones.</summary>
         public bool UsingGamepad { get; private set; }
@@ -64,6 +64,8 @@ namespace Lemons.Game.Input
 
             Pause = Global.AddAction("Pause", InputActionType.Button, "<Keyboard>/escape");
             Pause.AddBinding("<Gamepad>/start");
+            Panel = Global.AddAction("Panel", InputActionType.Button, "<Keyboard>/tab");
+            Panel.AddBinding("<Gamepad>/select");
 
             foreach (var map in Asset.actionMaps) map.actionTriggered += OnAnyAction;
             Global.Enable();
@@ -99,6 +101,7 @@ namespace Lemons.Game.Input
         public string StirKey => UsingGamepad ? Loc.T("key.stick") : Loc.T("key.wheel");
         public string SkipKey => UsingGamepad ? "X" : "E";
         public string LeaveKey => UsingGamepad ? "B" : Loc.T("key.mouseRight");
+        public string PanelKey => UsingGamepad ? "Select" : Loc.T("key.panel");
 
         public void Dispose()
         {

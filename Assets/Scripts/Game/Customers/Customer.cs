@@ -13,6 +13,7 @@ namespace Lemons.Game.Customers
         [SerializeField] private Renderer[] skinRenderers;
         [SerializeField] private Renderer[] hairRenderers;
         [SerializeField] private Transform cup;
+        [SerializeField] private float headHeight = 2.1f;
 
         private NavMeshAgent agent;
         private Vector3 target;
@@ -23,7 +24,9 @@ namespace Lemons.Game.Customers
         private bool leaving;
 
         public bool Arrived { get; private set; }
-        public Vector3 HeadPosition => transform.position + Vector3.up * 2.1f;
+        /// <summary>Da saltitos en el sitio (huelguistas coreando).</summary>
+        public bool Cheering { get; set; }
+        public Vector3 HeadPosition => transform.position + Vector3.up * headHeight;
 
         private void Awake()
         {
@@ -51,6 +54,7 @@ namespace Lemons.Game.Customers
         public void Spawn(Vector3 position, float speed)
         {
             leaving = false;
+            Cheering = false;
             Arrived = false;
             onArrivedAtExit = null;
             faceTowards = null;
@@ -100,7 +104,9 @@ namespace Lemons.Game.Customers
             if (visual != null)
             {
                 bobPhase += moving ? Time.deltaTime * 11f : Time.deltaTime * 2f;
-                float bob = moving ? Mathf.Abs(Mathf.Sin(bobPhase)) * 0.08f : Mathf.Sin(bobPhase) * 0.015f;
+                if (Cheering && !moving) bobPhase += Time.deltaTime * 4f;
+                float bob = moving ? Mathf.Abs(Mathf.Sin(bobPhase)) * 0.08f
+                    : Cheering ? Mathf.Abs(Mathf.Sin(bobPhase)) * 0.12f : Mathf.Sin(bobPhase) * 0.015f;
                 visual.localPosition = new Vector3(0, bob, 0);
                 visual.localRotation = Quaternion.Euler(0, 0, moving ? Mathf.Sin(bobPhase) * 4f : 0);
             }

@@ -85,15 +85,23 @@ namespace Lemons.Game.Customers
         private void OnSale(SaleEvent e)
         {
             // Las ventas automáticas (empleados, M3) también atienden a la cola; las manuales las sirve el puesto.
-            if (e.BusinessId == boot.BusinessId && !e.Manual && CustomerAtCounter) ServeFront();
+            if (e.BusinessId != boot.BusinessId || e.Manual) return;
+            // Si el jugador atiende el mostrador, el primero de la cola es suyo: la plantilla sirve al siguiente.
+            int index = PlayerServing ? 1 : 0;
+            if (queue.Count > index && (index > 0 || queue[0].Arrived)) Serve(index);
         }
 
+        /// <summary>El jugador está trabajando en el mostrador (lo marca el puesto).</summary>
+        public bool PlayerServing { get; set; }
+
         /// <summary>Atiende al primero de la cola: se va con su vaso y el resto avanza.</summary>
-        public void ServeFront()
+        public void ServeFront() => Serve(0);
+
+        private void Serve(int index)
         {
-            if (queue.Count == 0) return;
-            var c = queue[0];
-            queue.RemoveAt(0);
+            if (queue.Count <= index) return;
+            var c = queue[index];
+            queue.RemoveAt(index);
             Served?.Invoke(c, c.HeadPosition);
             c.Leave(Pick(spawnPoints).position, true, Release);
             Reposition();

@@ -200,6 +200,34 @@ namespace Lemons.UI
             speech.style.top = p.y;
         }
 
+        private readonly List<Label> placards = new List<Label>();
+
+        /// <summary>
+        /// Pancarta de huelguista sobre una cabeza (índice estable por huelguista). Las que no se pidan este
+        /// fotograma se ocultan con <see cref="HidePlacardsFrom"/>.
+        /// </summary>
+        public void SetPlacard(int index, string text, Vector2 panelPos)
+        {
+            while (placards.Count <= index)
+            {
+                var l = new Label { pickingMode = PickingMode.Ignore };
+                l.AddToClassList("placard");
+                floaters.Add(l);
+                placards.Add(l);
+            }
+            var p = placards[index];
+            p.style.display = DisplayStyle.Flex;
+            p.text = text;
+            p.style.left = panelPos.x;
+            p.style.top = panelPos.y;
+            p.style.rotate = new Rotate(new Angle(index % 2 == 0 ? -4 : 3));
+        }
+
+        public void HidePlacardsFrom(int index)
+        {
+            for (int i = index; i < placards.Count; i++) placards[i].style.display = DisplayStyle.None;
+        }
+
         /// <summary>Número flotante que sube y se desvanece (§16.4).</summary>
         public void Float(Vector2 panelPos, string text, string cssClass)
         {

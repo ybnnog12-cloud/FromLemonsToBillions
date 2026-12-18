@@ -14,7 +14,7 @@ namespace Lemons.Game.Npc
     /// presenta el minijuego y luego se sienta en su banco a comentar tus progresos.
     /// </summary>
     [RequireComponent(typeof(NavMeshAgent))]
-    public sealed class DonPaco : Interactable
+    public sealed class DonPaco : Interactable, ISpeaker
     {
         [SerializeField] private GameBootstrap boot;
         [SerializeField] private SfxPlayer sfx;
@@ -61,7 +61,8 @@ namespace Lemons.Game.Npc
         private void OnStep(TutorialStepEvent e)
         {
             if (e.Step == TutorialStep.FirstUpgrade) Say("paco.afterSale");
-            else if (e.Step == TutorialStep.SaveGoal) Say("paco.afterUpgrade");
+            else if (e.Step == TutorialStep.FirstHire) Say("paco.afterUpgrade");
+            else if (e.Step == TutorialStep.SaveGoal) Say("paco.afterHire");
         }
 
         private void Say(string key)

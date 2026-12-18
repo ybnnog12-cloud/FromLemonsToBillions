@@ -6,6 +6,7 @@ using Lemons.Game.Npc;
 using Lemons.Game.Player;
 using Lemons.Game.Rendering;
 using Lemons.Game.Stand;
+using Lemons.Game.Staff;
 using Unity.AI.Navigation;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -31,6 +32,7 @@ namespace Lemons.Editor.Builders
         private const string SkyPath = BuildKit.Generated + "/Materials/Sky.mat";
         private const string PanelPath = "Assets/UI/LemonsPanel.asset";
         private const string CustomerPrefabPath = BuildKit.Generated + "/Prefabs/Customer.prefab";
+        private const string WorkerPrefabPath = BuildKit.Generated + "/Prefabs/Worker.prefab";
         private const string NavMeshPath = "Assets/Scenes/Villalimon/NavMesh.asset";
 
         // Las alturas: la calzada está a 0 y las aceras a 0,15.
@@ -45,7 +47,7 @@ namespace Lemons.Editor.Builders
 
             var world = new GameObject("World").transform;
             Street(kit, world);
-            Buildings(kit, world);
+            var doors = Buildings(kit, world);
             Props(kit, world);
             var bench = Bench(kit, world);
             Bounds(world);
@@ -70,7 +72,7 @@ namespace Lemons.Editor.Builders
             var interactor = player.gameObject.AddComponent<Interactor>();
             Wire.Set(interactor, ("boot", boot), ("controller", player));
 
-            var stand = Stand(kit, world, boot, player, customers, hands, sfx, hud);
+            var stand = Stand(kit, world, boot, player, customers, hands, sfx, hud, out var machines);
 
             var counterLook = BuildKit.Empty("CounterLookAt", world, new Vector3(0, 1f, 8.5f)).transform;
             var queue = new[]
@@ -92,6 +94,8 @@ namespace Lemons.Editor.Builders
                 ("hairs", new[] { new Color(0.15f, 0.12f, 0.1f), new Color(0.45f, 0.28f, 0.15f), new Color(0.9f, 0.78f, 0.45f), new Color(0.75f, 0.75f, 0.75f), new Color(0.7f, 0.25f, 0.12f) }));
 
             Paco(kit, boot, sfx, hud, bench, player.transform);
+            var staff = Staff(kit, world, game, boot, hud, sfx, doors, machines);
+            Wire.Set(game.AddComponent<DevShots>(), ("boot", boot), ("hud", hud), ("staff", staff), ("player", player));
 
             Wire.Set(hud, ("boot", boot), ("document", doc), ("styleSheet", Load<StyleSheet>("Assets/UI/Lemons.uss")),
                 ("player", player), ("interactor", interactor), ("stand", stand), ("sfx", sfx));
@@ -138,8 +142,9 @@ namespace Lemons.Editor.Builders
             kit.Part("Hill", street, kit.Box(new Vector3(140, 1, 60), 0.2f), kit.Mat("Grass", p.grass, 0.1f, 0), new Vector3(0, -0.4f, 42));
         }
 
-        private static void Buildings(BuildKit kit, Transform world)
+        private static System.Collections.Generic.List<Vector3> Buildings(BuildKit kit, Transform world)
         {
+            var doors = new System.Collections.Generic.List<Vector3>();
             var p = kit.Palette;
             var root = BuildKit.Empty("Buildings", world, Vector3.zero).transform;
             var rng = new System.Random(7); // fija: la ciudad sale igual cada vez
@@ -161,6 +166,7 @@ namespace Lemons.Editor.Builders
                 kit.Part("Body", b, kit.Box(new Vector3(w - 0.2f, h, 8), 0.12f), facade, new Vector3(0, h / 2, 0), collider: true);
                 kit.Part("Cornice", b, kit.Box(new Vector3(w, 0.35f, 8.4f), 0.06f), accent, new Vector3(0, h, 0));
                 kit.Part("Door", b, doorMesh, accent, new Vector3(((n % 3) - 1) * 1.5f, 1.15f, -4.02f));
+                doors.Add(b.position + new Vector3(((n % 3) - 1) * 1.5f, 0, -4.6f));
                 kit.Part("Awning", b, kit.Box(new Vector3(2.2f, 0.12f, 1.1f), 0.04f), accent, new Vector3(((n % 3) - 1) * 1.5f, 2.6f, -4.5f), new Vector3(-12, 0, 0));
                 int cols = Mathf.Max(2, Mathf.FloorToInt((w - 1) / 2f));
                 for (float y = 3.6f; y < h - 1.2f; y += 2.6f)
@@ -173,6 +179,7 @@ namespace Lemons.Editor.Builders
                 x += w;
                 n++;
             }
+            return doors;
         }
 
         private static void Props(BuildKit kit, Transform world)
@@ -245,7 +252,7 @@ namespace Lemons.Editor.Builders
         // ---------------------------------------------------------------- puesto
 
         private static LemonadeStand Stand(BuildKit kit, Transform world, GameBootstrap boot, FirstPersonController player,
-            CustomerManager customers, FirstPersonHands hands, SfxPlayer sfx, HudPresenter hud)
+            CustomerManager customers, FirstPersonHands hands, SfxPlayer sfx, HudPresenter hud, out GameObject[] machines)
         {
             var p = kit.Palette;
             // El puesto mira a la calle (-z); su +z local apunta hacia los clientes.
@@ -301,6 +308,22 @@ namespace Lemons.Editor.Builders
             kit.Part("GlassBase", glass, kit.Cyl(0.07f, 0.015f, 16), glassMat, new Vector3(0, 0.0075f, 0));
             var juice = BuildKit.Empty("JuicePivot", glass, new Vector3(0, 0.015f, 0)).transform;
             var juiceMesh = kit.Part("Juice", juice, kit.Cyl(0.065f, 0.17f, 16), kit.Mat("Juice", new Color(1f, 0.86f, 0.2f), 0.3f, 0.4f), new Vector3(0, 0.085f, 0));
+
+            // Máquinas (§8): aparecen en el lado de los clientes cuando se compran en el panel.
+            var steel = kit.Mat("MachineSteel", new Color(0.78f, 0.82f, 0.86f), 0.5f, 0.7f);
+            var light = kit.Mat("MachineLight", new Color(0.4f, 1f, 0.5f), 0.6f, 0.2f);
+            machines = new GameObject[3];
+            var machinePos = new[] { new Vector3(-0.78f, top, 0.22f), new Vector3(0.78f, top, 0.22f), new Vector3(0, top, 0.25f) };
+            for (int i = 0; i < 3; i++)
+            {
+                var m = BuildKit.Empty("Machine" + i, root, machinePos[i]);
+                kit.Part("Body", m.transform, kit.Box(new Vector3(0.28f, 0.3f, 0.22f), 0.04f), steel, new Vector3(0, 0.15f, 0));
+                kit.Part("Top", m.transform, kit.Box(new Vector3(0.3f, 0.05f, 0.24f), 0.02f), i == 1 ? teal : yellow, new Vector3(0, 0.32f, 0));
+                kit.Part("Light", m.transform, kit.Ball(0.03f), light, new Vector3(0.08f, 0.24f, 0.115f));
+                kit.Part("Spout", m.transform, kit.Cyl(0.02f, 0.08f, 8), steel, new Vector3(-0.05f, 0.08f, 0.12f), new Vector3(90, 0, 0));
+                m.SetActive(false);
+                machines[i] = m;
+            }
 
             var workPose = BuildKit.Empty("WorkPose", root, new Vector3(0, 1.72f, -0.72f), new Vector3(42, 0, 0)).transform;
             // Rotación local con el puesto girado 180°: mira hacia los clientes e inclinado hacia el mostrador.
@@ -454,10 +477,20 @@ namespace Lemons.Editor.Builders
 
         private static Customer CustomerPrefab(BuildKit kit)
         {
-            var root = new GameObject("Customer");
+            var root = Figure(kit, "Customer", false, 1f);
+            root.SetActive(false);
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, CustomerPrefabPath);
+            Object.DestroyImmediate(root);
+            return prefab.GetComponent<Customer>();
+        }
+
+        /// <summary>Cuerpo cabezón compartido por clientes y empleados; los empleados llevan delantal y gorra.</summary>
+        private static GameObject Figure(BuildKit kit, string name, bool staff, float scale)
+        {
+            var root = new GameObject(name);
             var agent = root.AddComponent<NavMeshAgent>();
             agent.radius = 0.3f;
-            agent.height = 1.8f;
+            agent.height = 1.8f * scale;
             agent.stoppingDistance = 0.1f;
             agent.angularSpeed = 540;
             agent.acceleration = 10;
@@ -466,17 +499,36 @@ namespace Lemons.Editor.Builders
             var trousers = kit.Mat("CustomerTrousers", new Color(0.25f, 0.27f, 0.35f), 0.1f, 0);
             var dark = kit.Mat("Eyes", new Color(0.1f, 0.1f, 0.12f), 0, 0.5f);
             var visual = BuildKit.Empty("Visual", root.transform, Vector3.zero).transform;
+            var shape = BuildKit.Empty("Shape", visual, Vector3.zero).transform;
+            shape.localScale = Vector3.one * scale;
             foreach (float lx in new[] { -0.1f, 0.1f })
-                kit.Part("Leg", visual, kit.Cyl(0.08f, 0.7f, 8), trousers, new Vector3(lx, 0.35f, 0));
-            var body = kit.Part("Body", visual, kit.Cyl(0.24f, 0.65f, 12, 0.2f), white, new Vector3(0, 1.0f, 0));
-            var armL = kit.Part("ArmL", visual, kit.Cyl(0.06f, 0.5f, 8), white, new Vector3(-0.3f, 1.0f, 0), new Vector3(0, 0, -10));
-            var armR = kit.Part("ArmR", visual, kit.Cyl(0.06f, 0.5f, 8), white, new Vector3(0.3f, 1.0f, 0), new Vector3(0, 0, 10));
+                kit.Part("Leg", shape, kit.Cyl(0.08f, 0.7f, 8), trousers, new Vector3(lx, 0.35f, 0));
+            var body = kit.Part("Body", shape, kit.Cyl(0.24f, 0.65f, 12, 0.2f), white, new Vector3(0, 1.0f, 0));
+            var armL = kit.Part("ArmL", shape, kit.Cyl(0.06f, 0.5f, 8), white, new Vector3(-0.3f, 1.0f, 0), new Vector3(0, 0, -10));
+            var armR = kit.Part("ArmR", shape, kit.Cyl(0.06f, 0.5f, 8), white, new Vector3(0.3f, 1.0f, 0), new Vector3(0, 0, 10));
             // Cabezones (§16.3): la cabeza mide casi un tercio del cuerpo.
-            var head = kit.Part("Head", visual, kit.Ball(0.3f), white, new Vector3(0, 1.62f, 0));
-            var hair = kit.Part("Hair", visual, kit.Ball(0.31f, new Vector3(1, 0.6f, 1)), white, new Vector3(0, 1.78f, -0.03f));
+            var head = kit.Part("Head", shape, kit.Ball(0.3f), white, new Vector3(0, 1.62f, 0));
+            var hair = kit.Part("Hair", shape, kit.Ball(0.31f, new Vector3(1, 0.6f, 1)), white, new Vector3(0, 1.78f, -0.03f));
             foreach (float ex in new[] { -0.1f, 0.1f })
                 kit.Part("Eye", head.transform, kit.Ball(0.035f), dark, new Vector3(ex, 0.03f, 0.27f));
-            var cup = BuildKit.Empty("Cup", visual, new Vector3(0.36f, 0.85f, 0.15f)).transform;
+            if (staff)
+            {
+                // Delantal blanco con limón y gorra amarilla: se distinguen de los clientes de un vistazo.
+                var apron = kit.Mat("Apron", new Color(0.99f, 0.98f, 0.94f), 0.1f, 0.05f);
+                var lemonMat = kit.Mat("Lemon", new Color(1f, 0.88f, 0.15f), 0.35f, 0.3f);
+                var capMat = kit.Mat("StaffCap", new Color(1f, 0.82f, 0.1f), 0.2f, 0.1f);
+                var a = kit.Part("Apron", shape, kit.Box(new Vector3(0.36f, 0.55f, 0.04f), 0.02f), apron, new Vector3(0, 0.92f, 0.235f));
+                kit.Part("ApronLemon", a.transform, kit.Ball(0.06f, new Vector3(1.3f, 1, 0.5f)), lemonMat, new Vector3(0, 0.08f, 0.03f));
+                kit.Part("Cap", shape, kit.Cyl(0.325f, 0.13f, 16, 0.27f), capMat, new Vector3(0, 1.92f, -0.02f));
+                kit.Part("Peak", shape, kit.Box(new Vector3(0.36f, 0.03f, 0.22f), 0.01f), capMat, new Vector3(0, 1.87f, 0.33f));
+                // Disparador para poder mirarle y hablarle (portavoz, primo); no estorba al andar.
+                var col = root.AddComponent<CapsuleCollider>();
+                col.isTrigger = true;
+                col.center = new Vector3(0, 1.0f * scale, 0);
+                col.height = 2.0f * scale;
+                col.radius = 0.4f;
+            }
+            var cup = BuildKit.Empty("Cup", shape, new Vector3(0.36f, 0.85f, 0.15f)).transform;
             kit.Part("CupBody", cup, kit.Cyl(0.06f, 0.16f, 10, 0.07f), kit.Mat("Lemon", new Color(1f, 0.88f, 0.15f), 0.35f, 0.3f), Vector3.zero);
             kit.Part("Straw", cup, kit.Cyl(0.01f, 0.15f, 6), kit.Mat("Straw", new Color(0.95f, 0.45f, 0.3f)), new Vector3(0.02f, 0.12f, 0), new Vector3(0, 0, 12));
             cup.gameObject.SetActive(false);
@@ -485,11 +537,60 @@ namespace Lemons.Editor.Builders
                 ("shirtRenderers", new Renderer[] { body.GetComponent<MeshRenderer>(), armL.GetComponent<MeshRenderer>(), armR.GetComponent<MeshRenderer>() }),
                 ("skinRenderers", new Renderer[] { head.GetComponent<MeshRenderer>() }),
                 ("hairRenderers", new Renderer[] { hair.GetComponent<MeshRenderer>() }),
-                ("cup", cup));
-            root.SetActive(false);
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, CustomerPrefabPath);
-            Object.DestroyImmediate(root);
-            return prefab.GetComponent<Customer>();
+                ("cup", cup), ("headHeight", 2.1f * scale));
+            return root;
+        }
+
+        // ---------------------------------------------------------------- plantilla (M3)
+
+        private static StaffPresenter Staff(BuildKit kit, Transform world, GameObject game, GameBootstrap boot, HudPresenter hud, SfxPlayer sfx,
+            System.Collections.Generic.List<Vector3> doors, GameObject[] machines)
+        {
+            var root = BuildKit.Empty("Staff", world, Vector3.zero).transform;
+            // Puerta de personal: la del edificio más cercano al puesto por el lado este.
+            var door = doors[0];
+            foreach (var d in doors) if (d.x > 2f && (door.x <= 2f || d.x < door.x)) door = d;
+            var doorT = BuildKit.Empty("StaffDoor", root, door).transform;
+
+            var behind = new[]
+            {
+                new Vector3(-1.35f, Curb, 9.35f), new Vector3(1.35f, Curb, 9.35f), new Vector3(-1.9f, Curb, 10.0f), new Vector3(1.9f, Curb, 10.0f),
+                new Vector3(-0.65f, Curb, 10.2f), new Vector3(0.65f, Curb, 10.2f), new Vector3(-2.6f, Curb, 10.6f), new Vector3(2.6f, Curb, 10.6f),
+            };
+            var strike = new[]
+            {
+                new Vector3(-1.5f, Curb, 6.3f), new Vector3(-2.5f, Curb, 5.9f), new Vector3(-3.5f, Curb, 6.3f), new Vector3(-2.0f, Curb, 5.0f),
+                new Vector3(-3.0f, Curb, 4.8f), new Vector3(-4.0f, Curb, 5.2f), new Vector3(-1.0f, Curb, 5.3f), new Vector3(-4.5f, Curb, 6.2f),
+            };
+            Transform[] Marks(string prefix, Vector3[] at)
+            {
+                var t = new Transform[at.Length];
+                for (int i = 0; i < at.Length; i++) t[i] = BuildKit.Empty(prefix + i, root, at[i]).transform;
+                return t;
+            }
+
+            var workerRoot = Figure(kit, "Worker", true, 1f);
+            workerRoot.AddComponent<StaffFigure>();
+            workerRoot.SetActive(false);
+            var workerPrefab = PrefabUtility.SaveAsPrefabAsset(workerRoot, WorkerPrefabPath).GetComponent<StaffFigure>();
+            Object.DestroyImmediate(workerRoot);
+
+            // El primo: el mismo cuerpo, más bajito (en la escena, no como prefab).
+            var cousinGo = Figure(kit, "Cousin", true, 0.74f);
+            cousinGo.transform.SetParent(root, false);
+            cousinGo.transform.position = door;
+            var cousin = cousinGo.AddComponent<CousinNpc>();
+            cousinGo.SetActive(false);
+
+            var presenter = game.AddComponent<StaffPresenter>();
+            Wire.Set(presenter, ("boot", boot), ("hud", hud), ("sfx", sfx), ("workerPrefab", workerPrefab), ("cousin", cousin),
+                ("door", doorT), ("cousinSpot", BuildKit.Empty("CousinSpot", root, new Vector3(-1.3f, Curb, 7.3f)).transform),
+                ("behindSlots", Marks("BehindSlot", behind)), ("strikeSpots", Marks("StrikeSpot", strike)),
+                ("managerSpot", BuildKit.Empty("ManagerSpot", root, new Vector3(2.9f, Curb, 9.1f)).transform),
+                ("lookFront", BuildKit.Empty("StaffLookFront", root, new Vector3(0, 1f, 7f)).transform),
+                ("lookBack", BuildKit.Empty("StaffLookBack", root, new Vector3(0, 1f, 9.3f)).transform),
+                ("machines", machines));
+            return presenter;
         }
 
         // ---------------------------------------------------------------- luz, cielo, UI y NavMesh

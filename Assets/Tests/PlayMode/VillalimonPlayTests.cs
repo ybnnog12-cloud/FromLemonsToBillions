@@ -7,6 +7,8 @@ using Lemons.Game.Customers;
 using Lemons.Game.Npc;
 using Lemons.Game.Player;
 using Lemons.Game.Stand;
+using Lemons.Game.Staff;
+using Lemons.UI;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.AI;
@@ -14,6 +16,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 
 namespace Lemons.Tests.PlayMode
 {
@@ -157,7 +160,100 @@ namespace Lemons.Tests.PlayMode
             LookAt(player, stand.transform.position + new Vector3(-0.2f, 0.05f, 1.4f), squeezer);
             yield return null;
             yield return Tap(keyboard.rKey);
-            Assert.AreEqual(TutorialStep.SaveGoal, tutorial.Step, "No se ha comprado la mejora");
+            Assert.AreEqual(TutorialStep.FirstHire, tutorial.Step, "No se ha comprado la mejora");
+
+            // 8. Llega el primo: dos frases y a la tercera E queda contratado (M3).
+            var staff = Find<StaffPresenter>();
+            yield return WaitFor(() => staff.Cousin.gameObject.activeSelf, 2f);
+            Assert.IsTrue(staff.Cousin.gameObject.activeSelf, "El primo no ha aparecido");
+            var cousinSpot = GameObject.Find("CousinSpot").transform.position;
+            staff.Cousin.GetComponent<NavMeshAgent>().Warp(cousinSpot);
+            Physics.SyncTransforms();
+            yield return null;
+            LookAt(player, cousinSpot + new Vector3(0.2f, 0, -1.6f), staff.Cousin.transform.position + Vector3.up * 0.8f);
+            yield return null;
+            for (int i = 0; i < 3; i++) yield return Tap(keyboard.eKey);
+            Assert.AreEqual(TutorialStep.SaveGoal, tutorial.Step, "No se ha contratado al primo");
+            var lemonade = boot.Ctx.Sim.State.Businesses[boot.BusinessId];
+            Assert.AreEqual(1, lemonade.CountWorkers());
+            Assert.IsTrue(staff.Cousin.WorkerId != null, "El primo no se ha convertido en empleado");
+        }
+
+        private static IEnumerator WaitFor(System.Func<bool> condition, float seconds)
+        {
+            for (float t = 0; t < seconds && !condition(); t += Time.deltaTime) yield return null;
+        }
+
+        private static void Submit(Button b)
+        {
+            Assert.NotNull(b, "Falta el botón en el panel");
+            using (var e = NavigationSubmitEvent.GetPooled())
+            {
+                e.target = b;
+                b.SendEvent(e);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator PanelHiresAndStrikeIsProvokedAndResolved()
+        {
+            // Criterio de M3 con la interfaz: Tab abre la gestión, se contrata, se provoca una huelga,
+            // se habla con el portavoz y se resuelve subiendo sueldos.
+            yield return LoadScene();
+            var boot = Find<GameBootstrap>();
+            var hud = Find<HudPresenter>();
+            var staff = Find<StaffPresenter>();
+            var player = Find<FirstPersonController>();
+            var sim = boot.Ctx.Sim;
+            var st = sim.State.Businesses[boot.BusinessId];
+            sim.State.Money += 5000;
+
+            yield return Tap(keyboard.tabKey);
+            Assert.IsTrue(hud.Management.IsOpen, "Tab no abre el panel de gestión");
+            Assert.AreEqual(CursorLockMode.None, UnityEngine.Cursor.lockState, "Con el panel abierto el ratón debe quedar libre");
+            var root = hud.Management.View.Root;
+            Submit(root.Q<Button>("tab-Staff"));
+            yield return null;
+            yield return null;
+            Submit(root.Q<Button>("hire-0"));
+            yield return null;
+            Assert.AreEqual(1, st.CountWorkers(), "No se ha contratado desde el panel");
+            yield return WaitFor(() => staff.FigureCount == 1, 1f);
+            Assert.AreEqual(1, staff.FigureCount, "El empleado no aparece en la calle");
+
+            // Provocar la huelga: sueldo al mínimo y moral por los suelos durante dos días de juego.
+            sim.Execute(new SetStaffPolicyCommand { BusinessId = boot.BusinessId, WageMult = 0.5 });
+            foreach (var w in st.AllWorkers()) w.Morale = 10;
+            for (int i = 0; i < 40 && st.Strike != StrikeStatus.Striking; i++) sim.Advance(boot.Ctx.Data.Economy.SecondsPerGameDay * 0.1);
+            Assert.AreEqual(StrikeStatus.Striking, st.Strike, "No ha empezado la huelga");
+
+            yield return Tap(keyboard.escapeKey);
+            Assert.IsFalse(hud.Management.IsOpen, "Esc debe cerrar el panel");
+            Assert.IsFalse(boot.Paused, "Esc con el panel abierto no debe pausar");
+            yield return WaitFor(() => false, 0.4f);
+            StaffFigure speaker = null;
+            foreach (var w in st.AllWorkers()) speaker = staff.FigureOf(w.Id);
+            Assert.NotNull(speaker);
+            Assert.IsTrue(speaker.Spokesperson, "El huelguista no hace de portavoz");
+            var spot = speaker.Target.Value;
+            speaker.GetComponent<NavMeshAgent>().Warp(spot);
+            Physics.SyncTransforms();
+            yield return null;
+            int placards = hud.Hud.Root.Query<Label>(className: "placard").Where(l => l.resolvedStyle.display == DisplayStyle.Flex).ToList().Count;
+            Assert.Greater(placards, 0, "Los huelguistas no llevan pancarta");
+
+            LookAt(player, spot + new Vector3(0.3f, 0, -1.6f), speaker.transform.position + Vector3.up * 1.0f);
+            yield return null;
+            yield return null;
+            yield return Tap(keyboard.eKey);
+            Assert.IsTrue(hud.Management.IsOpen, "Hablar con el portavoz debe abrir la gestión");
+            Assert.AreEqual(ManagementPanelView.Tab.Staff, hud.Management.View.Current);
+            yield return null;
+            Submit(root.Q<Button>("strike-raise"));
+            yield return null;
+            Assert.AreEqual(StrikeStatus.None, st.Strike, "Subir sueldos no ha acabado con la huelga");
+            yield return Tap(keyboard.tabKey);
+            Assert.IsFalse(hud.Management.IsOpen);
         }
     }
 }

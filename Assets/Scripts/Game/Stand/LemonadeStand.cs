@@ -67,6 +67,7 @@ namespace Lemons.Game.Stand
             if (Working) return true;
             if (!IsOpen && !customers.CustomerAtCounter) return false;
             Working = true;
+            customers.PlayerServing = true;
             camBlend = 0;
             cooldown = 0;
             skipFirstFrame = true;
@@ -80,6 +81,7 @@ namespace Lemons.Game.Stand
         {
             if (!Working) return;
             Working = false;
+            customers.PlayerServing = false;
             Round = null;
             ShowGlass(0, 0);
             hands.SetMode(HandsMode.Idle);

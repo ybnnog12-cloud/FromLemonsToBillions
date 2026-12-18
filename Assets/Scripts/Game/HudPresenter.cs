@@ -29,8 +29,9 @@ namespace Lemons.Game
 
         public HudView Hud { get; private set; }
         public PauseMenuView PauseMenu { get; private set; }
+        public ManagementController Management { get; private set; }
 
-        private DonPaco speaker;
+        private ISpeaker speaker;
         private string speechName, speechText;
         private float speechUntil;
         private bool goalNotified;
@@ -45,6 +46,7 @@ namespace Lemons.Game
             PauseMenu.Changed += s => boot.ApplySettings(s);
             PauseMenu.Resume += () => SetPaused(false);
             PauseMenu.Quit += Application.Quit;
+            Management = new ManagementController(boot, this, stand, sfx, root);
         }
 
         private void OnEnable()
@@ -65,6 +67,7 @@ namespace Lemons.Game
         {
             boot.Ctx.Sim.Events.Subscribe<SaleEvent>(OnSale);
             boot.Ctx.Sim.Events.Subscribe<TutorialStepEvent>(OnStep);
+            Management.Subscribe();
             settings = boot.Ctx.Settings;
             Debug.Log("[Lemons] Arranque correcto: Villalimón lista");
         }
@@ -74,6 +77,7 @@ namespace Lemons.Game
             if (boot == null || boot.Ctx == null) return;
             boot.Ctx.Sim.Events.Unsubscribe<SaleEvent>(OnSale);
             boot.Ctx.Sim.Events.Unsubscribe<TutorialStepEvent>(OnStep);
+            Management.Unsubscribe();
         }
 
         private void OnSettings(GameSettings s) => settings = s;
@@ -81,7 +85,7 @@ namespace Lemons.Game
         public void Notify(string text) => Hud.Notify(text);
 
         /// <summary>Bocadillo sobre la cabeza de un personaje durante unos segundos.</summary>
-        public void Speak(string who, string text, DonPaco from, float seconds)
+        public void Speak(string who, string text, ISpeaker from, float seconds)
         {
             speaker = from;
             speechName = who;
@@ -89,7 +93,7 @@ namespace Lemons.Game
             speechUntil = Time.time + seconds;
         }
 
-        public bool IsSpeaking(DonPaco who) => speaker == who && Time.time < speechUntil;
+        public bool IsSpeaking(ISpeaker who) => speaker == who && Time.time < speechUntil;
 
         public void SetPaused(bool paused)
         {
@@ -97,6 +101,7 @@ namespace Lemons.Game
             boot.SetPaused(paused);
             if (paused)
             {
+                Management.View.Hide();
                 boot.Input.UseMenu();
                 PauseMenu.Show(boot.Ctx.Settings);
                 FirstPersonController.LockCursor(false);
@@ -144,7 +149,8 @@ namespace Lemons.Game
         private void OnStep(TutorialStepEvent e)
         {
             if (e.Step == TutorialStep.FirstUpgrade) Hud.ShowHint(Loc.T("hint.upgrade", boot.Input.UpgradeKey), 12f);
-            else if (e.Step == TutorialStep.SaveGoal) Hud.ShowHint(Loc.T("hint.save"), 8f);
+            else if (e.Step == TutorialStep.FirstHire) Hud.ShowHint(Loc.T("hint.firstHire"), 10f);
+            else if (e.Step == TutorialStep.SaveGoal) Hud.ShowHint(Loc.T("hint.panel", boot.Input.PanelKey), 12f);
         }
 
         private void FloatAt(Vector3 world, string text, string cls)
@@ -152,7 +158,7 @@ namespace Lemons.Game
             if (TryPanel(world, out var p)) Hud.Float(p, text, cls);
         }
 
-        private bool TryPanel(Vector3 world, out Vector2 panelPos)
+        public bool TryPanel(Vector3 world, out Vector2 panelPos)
         {
             panelPos = default;
             var cam = player.Camera;
@@ -165,7 +171,13 @@ namespace Lemons.Game
         private void Update()
         {
             var input = boot.Input;
-            if (input.Pause.WasPressedThisFrame()) SetPaused(!boot.Paused);
+            if (input.Pause.WasPressedThisFrame())
+            {
+                // Esc cierra primero el panel de gestión; si no hay panel, pausa.
+                if (Management.IsOpen) Management.Close(); else SetPaused(!boot.Paused);
+            }
+            else if (input.Panel.WasPressedThisFrame() && !boot.Paused) Management.Toggle();
+            Management.Tick();
 
             var ctx = boot.Ctx;
             var state = ctx.Sim.State;
@@ -189,7 +201,7 @@ namespace Lemons.Game
             if (speaker != null && Time.time < speechUntil && TryPanel(speaker.HeadPosition, out var sp)) Hud.SetSpeech(speechName, speechText, sp);
             else Hud.SetSpeech(null, null, null);
 
-            Hud.SetCrosshair(settings.Crosshair, settings.CrosshairSize, !stand.Working && !boot.Paused);
+            Hud.SetCrosshair(settings.Crosshair, settings.CrosshairSize, !stand.Working && !boot.Paused && !Management.IsOpen);
             Hud.Tick();
         }
 
@@ -200,6 +212,7 @@ namespace Lemons.Game
                 case TutorialStep.MeetPaco: Hud.SetObjective(Loc.T("obj.meetPaco"), -1); break;
                 case TutorialStep.FirstLemonade: Hud.SetObjective(Loc.T("obj.firstLemonade"), -1); break;
                 case TutorialStep.FirstUpgrade: Hud.SetObjective(Loc.T("obj.firstUpgrade"), -1); break;
+                case TutorialStep.FirstHire: Hud.SetObjective(Loc.T("obj.firstHire"), -1); break;
                 default:
                     Hud.SetObjective(Loc.T("obj.save", Loc.Money(t.SaveGoal)), (float)t.Progress);
                     if (t.Progress >= 1 && !goalNotified) { goalNotified = true; Hud.Notify(Loc.T("notif.goal"), 8f); sfx.Play(Sfx.CashBig); }
@@ -210,7 +223,7 @@ namespace Lemons.Game
         private void UpdatePrompt()
         {
             var cur = interactor.Current;
-            if (cur == null || stand.Working || boot.Paused) { Hud.SetPrompt(null, null); return; }
+            if (cur == null || stand.Working || boot.Paused || Management.IsOpen) { Hud.SetPrompt(null, null); return; }
             Hud.SetPrompt(cur.Prompt(boot.Input), cur.UpgradePrompt(boot.Input));
         }
 

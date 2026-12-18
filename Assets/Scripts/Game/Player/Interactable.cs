@@ -13,6 +13,9 @@ namespace Lemons.Game.Player
 
         /// <summary>Rótulo de la acción principal ("[E] Hacer limonada") o null si no hay.</summary>
         public abstract string Prompt(LemonsInput input);
+
+        /// <summary>False si ahora mismo no se puede usar (p. ej. un empleado que no es portavoz).</summary>
+        public virtual bool Available => true;
         public abstract void Interact();
 
         /// <summary>Rótulo de mejora ("[R] Mejorar...") o null si no se puede mejorar.</summary>

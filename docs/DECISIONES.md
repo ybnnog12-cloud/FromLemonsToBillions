@@ -29,3 +29,18 @@ Registro de decisiones no especificadas en el prompt maestro (regla 1).
 | 2026-12-18 | Tipografía del HUD: la que trae el tema por defecto de UI Toolkit, incluida en el motor. | No es un asset externo; se cambiará por una fuente CC0 propia en el pulido si hace falta. |
 | 2026-12-18 | El idioma sigue el del sistema (español si el sistema está en español, inglés si no) hasta que se elige otro en la pausa. | Lo más simple para la persona, cuyo sistema está en español. |
 | 2026-12-18 | Herramienta `Lemons/Dev/Capturas de Villalimón` para revisar la escena desde puntos fijos sin abrir el editor (se guardan en `Logs/shots`, que no se sube). | En la nube no hay pantalla; sirve para revisar el aspecto. |
+| 2026-12-18 | Las máquinas trabajan solas: una estación sin empleados pero con máquina rinde como 2 empleados (`MachineSoloWorkforce`). | El prompt pide máquinas pero no dice cuánto rinden sin nadie; 2 hace que comprarla se note. |
+| 2026-12-18 | Una estación vacía la cubren los compañeros al 35 % de la plantilla del resto (`CoverShare`). | Que un negocio con un solo empleado funcione (más lento) sin que el jugador tenga que llenar cada puesto. |
+| 2026-12-18 | Huelga: si la moral media pasa un día entero por debajo de 20 hay aviso; si sigue otro día, huelga. Esperar recupera 15 de moral al día y la huelga acaba al llegar a 35. | Da tiempo a reaccionar al aviso y hace que esperar sea posible pero lento. |
+| 2026-12-18 | A los huelguistas no se les paga y el negocio se para. | Lo más simple y lo que el jugador entiende sin explicación. |
+| 2026-12-18 | "Cambiar por máquinas" compra las máquinas que falten y despide a toda la plantilla (−20 de reputación). | Es la salida cara y cínica; el coste se ve en el botón. |
+| 2026-12-18 | Los gerentes rellenan solos estaciones vacías con el candidato más rápido, suben el sueldo un escalón ante un aviso de huelga y dan +8 de moral. Su precio por negocio está en `employees.json`. | Que un negocio pueda funcionar solo, que es el criterio de M3. |
+| 2026-12-18 | Los candidatos se renuevan cada día (3 por negocio); el cazatalentos cuesta 40 $ y los renueva al momento. La oferta del primo no caduca. | Variedad sin tener que gestionar una bolsa de trabajo. |
+| 2026-12-18 | Honradez: cada punto por debajo de 5 pierde un 1 % de la caja; amabilidad: cada punto por encima de 3 sube un 3 % las propinas. | Los atributos tienen que notarse en el dinero sin ser decisivos. |
+| 2026-12-18 | La política de sueldo, horas extra y ventajas es por negocio, no por empleado. | Menos clics; la diferencia entre empleados la ponen los rasgos. |
+| 2026-12-18 | Los nombres de los empleados son inventados y no se traducen. | Son nombres propios. |
+| 2026-12-18 | Tutorial: tras la primera mejora llega el primo Nico (rasgo "de la familia", cobra la mitad) y hay que contratarle antes del objetivo de ahorro. | Enseña a contratar dentro del propio juego. |
+| 2026-12-18 | El panel de gestión se abre con Tab (Select en mando) y Esc lo cierra antes de pausar. Se pinta con UI Toolkit desde código, sin UXML. | Coherente con el HUD de M2; todo reproducible por código. |
+| 2026-12-18 | Mientras el jugador atiende el mostrador, la plantilla sirve al segundo de la cola. | Evita que un empleado "robe" el cliente del minijuego. |
+| 2026-12-18 | Los empleados en 3D reutilizan el cuerpo de los clientes con delantal y gorra; salen de la puerta del edificio más cercano por el este. | Mismo estilo, sin modelos nuevos. |
+| 2026-12-18 | El juego acepta `-lemons-shots <carpeta>` para montar escenas fijas, guardar capturas y cerrarse (solo herramienta de revisión; sin el argumento no hace nada). | En la nube no hay pantalla ni editor con ventana para revisar el aspecto. |

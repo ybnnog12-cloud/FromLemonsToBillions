@@ -116,3 +116,117 @@
 #pause-panel Label { color: rgb(43, 38, 51); }
 #pause-panel .unity-base-field { margin: 6px 0; }
 #readout { min-width: 50px; -unity-text-align: middle-right; }
+
+/* ---------------- Panel de gestión (§14.2): carpeta de oficina, máx. ~65 % de la pantalla ---------------- */
+#mgmt { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(30, 26, 38, 0.35); }
+#mgmt-window {
+    position: absolute; left: 12%; right: 12%; top: 7%; bottom: 7%;
+    background-color: rgb(250, 240, 210); border-width: 3px; border-color: rgb(43, 38, 51);
+    border-radius: 6px 18px 18px 18px; color: rgb(43, 38, 51);
+}
+#mgmt-header { flex-direction: row; align-items: center; padding: 10px 16px 0 16px; border-bottom-width: 3px; border-color: rgb(43, 38, 51); background-color: rgb(240, 200, 110); border-radius: 6px 16px 0 0; }
+#mgmt-title { font-size: 30px; -unity-font-style: bold; margin-right: 24px; padding-bottom: 8px; }
+#mgmt-tabs { flex-direction: row; flex-grow: 1; align-self: flex-end; }
+.mgmt-tab {
+    font-size: 20px; padding: 6px 18px; margin: 0 4px -3px 0; border-width: 3px 3px 0 3px; border-color: rgb(43, 38, 51);
+    border-radius: 10px 10px 0 0; background-color: rgb(225, 185, 95); color: rgb(43, 38, 51);
+}
+.mgmt-tab.active { background-color: rgb(250, 240, 210); -unity-font-style: bold; }
+#mgmt-close { font-size: 18px; margin-bottom: 8px; border-radius: 8px; background-color: rgb(255, 251, 235); border-color: rgb(43, 38, 51); border-width: 2px; color: rgb(43, 38, 51); }
+#mgmt-body { flex-grow: 1; padding: 12px 18px; }
+#mgmt Label { color: rgb(43, 38, 51); }
+#mgmt Button { border-radius: 8px; border-width: 2px; border-color: rgb(43, 38, 51); background-color: rgb(255, 232, 115); color: rgb(43, 38, 51); font-size: 17px; padding: 4px 10px; }
+#mgmt Button:hover, #mgmt Button:focus { background-color: rgb(255, 210, 60); }
+#mgmt Button:disabled { background-color: rgb(225, 220, 205); color: rgb(140, 135, 145); }
+#mgmt .mgmt-tab { font-size: 20px; }
+#mgmt .mgmt-tab.active { background-color: rgb(250, 240, 210); }
+#mgmt .row { flex-direction: row; align-items: center; }
+#mgmt .grow { flex-grow: 1; }
+#mgmt .label { -unity-font-style: bold; margin-right: 10px; }
+#mgmt .readout { min-width: 210px; -unity-text-align: middle-right; }
+#mgmt .small { font-size: 15px; color: rgb(95, 88, 105); }
+#mgmt .muted { font-size: 16px; color: rgb(120, 112, 128); white-space: normal; margin: 4px 0; }
+#mgmt .wrap { white-space: normal; flex-shrink: 1; }
+#mgmt .section { margin-top: 14px; }
+#mgmt .section-title { font-size: 20px; -unity-font-style: bold; color: rgb(150, 90, 30); border-bottom-width: 2px; border-color: rgba(43, 38, 51, 0.25); margin-bottom: 6px; }
+#mgmt .card-title { font-size: 26px; -unity-font-style: bold; margin-bottom: 8px; }
+#mgmt .has-tip { border-bottom-width: 1px; border-color: rgba(43, 38, 51, 0.35); }
+
+.biz-layout { align-items: flex-start; }
+#biz-list { width: 230px; margin-right: 16px; }
+.biz-item { background-color: rgb(255, 251, 235); border-width: 2px; border-color: rgba(43, 38, 51, 0.4); border-radius: 8px; padding: 8px; margin-bottom: 6px; }
+.biz-item.selected { border-color: rgb(43, 38, 51); background-color: rgb(255, 232, 115); }
+#mgmt .biz-name { -unity-font-style: bold; font-size: 18px; }
+#mgmt .biz-status { font-size: 15px; }
+#mgmt .biz-income { font-size: 16px; color: rgb(30, 120, 60); }
+.status-dot { width: 12px; height: 12px; border-radius: 6px; margin-right: 6px; background-color: rgb(60, 170, 80); }
+.status-dot.warn { background-color: rgb(240, 170, 30); }
+.status-dot.bad { background-color: rgb(220, 60, 50); }
+#biz-card { flex-grow: 1; flex-shrink: 1; }
+#mgmt .stats { margin-bottom: 10px; }
+.stat { background-color: rgb(255, 251, 235); border-width: 2px; border-color: rgba(43, 38, 51, 0.4); border-radius: 8px; padding: 6px 10px; margin-right: 8px; flex-grow: 1; }
+#mgmt .stat-name { font-size: 14px; color: rgb(110, 100, 120); }
+#mgmt .stat-value { font-size: 22px; -unity-font-style: bold; }
+#mgmt .amounts { margin-bottom: 6px; }
+#mgmt .amount { min-width: 56px; }
+#mgmt .amount.active { background-color: rgb(43, 38, 51); color: rgb(255, 251, 235); }
+.station { background-color: rgb(255, 251, 235); border-width: 2px; border-color: rgba(43, 38, 51, 0.4); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; }
+.station.is-bottleneck { border-color: rgb(220, 60, 50); }
+.station.blink { background-color: rgb(255, 225, 215); }
+.station-info { flex-grow: 1; }
+#mgmt .station-name { font-size: 20px; -unity-font-style: bold; margin-right: 8px; }
+#mgmt .station-level { font-size: 18px; margin-right: 8px; }
+#mgmt .bottleneck-flag { background-color: rgb(220, 60, 50); color: rgb(255, 251, 235); font-size: 14px; padding: 1px 8px; border-radius: 6px; }
+#mgmt .machine { min-width: 220px; }
+#mgmt .buy { min-width: 200px; background-color: rgb(150, 220, 120); }
+#mgmt .buy:hover, #mgmt .buy:focus { background-color: rgb(120, 200, 90); }
+#mgmt .buy:disabled { background-color: rgb(225, 220, 205); }
+#mgmt .price-row { margin-top: 8px; }
+
+#mgmt .policy { margin-bottom: 4px; }
+#mgmt .policy Toggle { margin-right: 24px; }
+#mgmt .worker { background-color: rgb(255, 251, 235); border-radius: 10px; padding: 6px 10px; margin-bottom: 6px; border-width: 2px; border-color: rgba(43, 38, 51, 0.3); }
+.face { margin-right: 10px; }
+#mgmt .who { width: 250px; }
+#mgmt .person-name { font-size: 19px; -unity-font-style: bold; }
+#mgmt .trait { font-size: 15px; color: rgb(150, 90, 30); align-self: flex-start; }
+#mgmt .pips { margin-top: 2px; }
+.pip-group { margin-right: 10px; }
+#mgmt .pip-name { font-size: 12px; color: rgb(110, 100, 120); }
+.pip-dots { flex-direction: row; }
+.pip { width: 9px; height: 9px; border-radius: 5px; margin-right: 2px; background-color: rgb(220, 214, 200); }
+.pip.on { background-color: rgb(43, 38, 51); }
+#mgmt .morale { width: 170px; margin-right: 10px; }
+.bar { height: 10px; border-radius: 5px; background-color: rgb(220, 214, 200); overflow: hidden; margin: 2px 0; }
+.bar-fill { height: 100%; background-color: rgb(60, 170, 80); }
+.bar-fill.low { background-color: rgb(220, 60, 50); }
+#mgmt .station-pick { width: 240px; }
+#mgmt .station-pick > .unity-base-popup-field__input, #cand-station > .unity-base-popup-field__input { flex-grow: 1; }
+#mgmt .actions { margin-left: 8px; }
+#mgmt .danger { background-color: rgb(250, 190, 170); }
+#mgmt .promote { margin-top: 4px; }
+.cand-grid { flex-wrap: wrap; align-items: flex-start; }
+.cand { width: 300px; background-color: rgb(255, 251, 235); border-width: 2px; border-color: rgba(43, 38, 51, 0.4); border-radius: 4px; padding: 10px; margin: 0 10px 10px 0; rotate: 0.6deg; }
+.cand.cousin { background-color: rgb(255, 232, 115); rotate: -1deg; border-color: rgb(43, 38, 51); }
+#mgmt .quote { white-space: normal; font-size: 15px; -unity-font-style: italic; margin: 6px 0; }
+#mgmt .hire { margin-top: 6px; background-color: rgb(150, 220, 120); font-size: 19px; -unity-font-style: bold; }
+#mgmt .headhunter { align-self: flex-start; }
+#strike-banner { background-color: rgb(255, 225, 150); border-width: 3px; border-color: rgb(43, 38, 51); border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+#strike-banner.striking { background-color: rgb(250, 175, 160); }
+#mgmt .strike-title { font-size: 21px; -unity-font-style: bold; white-space: normal; }
+#mgmt .strike-options { margin: 8px 0 4px 0; flex-wrap: wrap; }
+#mgmt .strike-btn { margin-right: 8px; margin-bottom: 4px; }
+
+#tooltip {
+    position: absolute; max-width: 360px; white-space: normal; font-size: 16px;
+    background-color: rgb(43, 38, 51); color: rgb(255, 251, 235); padding: 8px 10px; border-radius: 8px;
+}
+#mgmt #tooltip { color: rgb(255, 251, 235); }
+
+/* Pancartas de los huelguistas, sobre sus cabezas. */
+.placard {
+    position: absolute; translate: -50% -100%; background-color: rgb(255, 251, 235);
+    border-width: 3px; border-color: rgb(43, 38, 51); padding: 4px 10px; font-size: 18px; -unity-font-style: bold;
+    rotate: -3deg; color: rgb(200, 40, 40);
+}
+

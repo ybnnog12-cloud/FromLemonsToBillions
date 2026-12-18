@@ -312,6 +312,763 @@ MonoBehaviour:
     m_Localized: el stick derecho
     m_Metadata:
       m_Items: []
+  - m_Id: 63051839946752
+    m_Localized: "Gesti\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051873501184
+    m_Localized: Negocios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051873501185
+    m_Localized: Empleados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051873501186
+    m_Localized: 'Cerrar [{0}]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051873501187
+    m_Localized: Puesto de limonada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051873501188
+    m_Localized: Food truck de tacos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051873501189
+    m_Localized: Lavado de coches
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051873501190
+    m_Localized: "Cafeter\xEDa de especialidad"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051873501191
+    m_Localized: Gimnasio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051873501192
+    m_Localized: Hotel boutique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051873501193
+    m_Localized: "F\xE1brica de refrescos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051873501194
+    m_Localized: App de reparto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051873501195
+    m_Localized: Synergy.ai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051873501196
+    m_Localized: Lemon Orbital
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695488
+    m_Localized: Funcionando
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695489
+    m_Localized: "Sin plantilla: solo t\xFA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695490
+    m_Localized: Pierde dinero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695491
+    m_Localized: Aviso de huelga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695492
+    m_Localized: En huelga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695493
+    m_Localized: Cerrado por la noche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695494
+    m_Localized: Ventas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695495
+    m_Localized: Clientes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695496
+    m_Localized: Capacidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695497
+    m_Localized: Beneficio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695498
+    m_Localized: '{0}/s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695499
+    m_Localized: 'Lo que vendes de verdad: lo menor entre clientes y capacidad.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695500
+    m_Localized: "Clientes que quieren comprar ahora: hora, clima, reputaci\xF3n,
+      precio y las man\xEDas de tu plantilla."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695501
+    m_Localized: "Lo que da de s\xED tu estaci\xF3n m\xE1s lenta. Esa estaci\xF3n
+      es el cuello de botella."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695502
+    m_Localized: "Ingresos menos sueldos, gerente, ventajas y mantenimiento de m\xE1quinas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695503
+    m_Localized: Comprar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695504
+    m_Localized: "M\xE1x"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695505
+    m_Localized: Nv. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695506
+    m_Localized: '{0} por segundo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695507
+    m_Localized: 'Personal: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695508
+    m_Localized: "La cubren los compa\xF1eros"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695509
+    m_Localized: "Comprar m\xE1quina \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695510
+    m_Localized: "M\xE1quina instalada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695511
+    m_Localized: "\xD7{0} de velocidad. Trabaja sola si no hay nadie en esta estaci\xF3n.
+      Mantenimiento {1} al d\xEDa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695512
+    m_Localized: Cuello de botella
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695513
+    m_Localized: "Esta estaci\xF3n frena todo el negocio. Mej\xF3rala, ponle gente
+      o dale una m\xE1quina."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695514
+    m_Localized: "+{0} niveles \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695515
+    m_Localized: "+1 nivel \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695516
+    m_Localized: Precio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695517
+    m_Localized: "\xD7{0} \xB7 {1} por vaso"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695518
+    m_Localized: "M\xE1s caro: m\xE1s por vaso, menos clientes. Hay un punto dulce
+      en alg\xFAn sitio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695519
+    m_Localized: Gerente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695520
+    m_Localized: Sin gerente. Asciende a alguien desde Empleados ({0}).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695521
+    m_Localized: '{0}, {1}. Cubre huecos y frena las huelgas.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695522
+    m_Localized: Director de Zumo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695523
+    m_Localized: "Pol\xEDticas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695524
+    m_Localized: Sueldos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695525
+    m_Localized: '{0} % del mercado'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695526
+    m_Localized: "Lo que m\xE1s pesa en la moral. Cada 10 % por encima del mercado
+      son +10 de moral."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695527
+    m_Localized: Horas extra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695528
+    m_Localized: "+{0} % de capacidad, \u2212{1} de moral. No le gusta a nadie. Ni
+      a ti."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695529
+    m_Localized: Cultura de empresa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695530
+    m_Localized: "Mesa de pimp\xF3n y fruta los lunes: +{0} de moral, {1} por persona
+      y d\xEDa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695531
+    m_Localized: Tu plantilla ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695532
+    m_Localized: "Aqu\xED no trabaja nadie todav\xEDa. Contrata abajo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695533
+    m_Localized: Moral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695534
+    m_Localized: Velocidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695535
+    m_Localized: "Simpat\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695536
+    m_Localized: Honradez
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695537
+    m_Localized: "Lo r\xE1pido que trabaja. La moral lo multiplica."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695538
+    m_Localized: "La gente simp\xE1tica saca propinas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695539
+    m_Localized: Poca honradez significa que la caja a veces pesa... menos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695540
+    m_Localized: "Por debajo de 20 un d\xEDa entero: aviso de huelga. Otro d\xEDa
+      igual: huelga."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695541
+    m_Localized: "{0}/d\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695542
+    m_Localized: Despedir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695543
+    m_Localized: "Ascender a gerente \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695544
+    m_Localized: "Estaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695545
+    m_Localized: Candidatos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695546
+    m_Localized: Contratar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695547
+    m_Localized: "Headhunter: perfiles nuevos \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695548
+    m_Localized: "Perfiles nuevos cada ma\xF1ana."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695549
+    m_Localized: Hoy no quedan candidatos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695550
+    m_Localized: "Pide {0}/d\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695551
+    m_Localized: "La moral est\xE1 por los suelos. Si ma\xF1ana sigue as\xED, habr\xE1
+      huelga."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695552
+    m_Localized: "\xA1Huelga! El negocio est\xE1 parado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695553
+    m_Localized: Subir sueldos (+{0} %)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695554
+    m_Localized: "Pizza party \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695555
+    m_Localized: "Sustituirlos por m\xE1quinas \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695556
+    m_Localized: 'O esperar: pierdes ingresos mientras se calman.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695557
+    m_Localized: LIMONES JUSTOS YA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695558
+    m_Localized: NO SOMOS EXPRIMIBLES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695559
+    m_Localized: "AZ\xDACAR PARA EL PUEBLO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695560
+    m_Localized: LA PIZZA NO ES UN SUELDO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695561
+    m_Localized: ZUMO DIGNO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695562
+    m_Localized: "MENOS PULPA, M\xC1S PASTA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695563
+    m_Localized: '[{0}] Hablar con el portavoz'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695564
+    m_Localized: Queremos mejores sueldos. O pizza. Sobre todo sueldos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695565
+    m_Localized: '{0}: aviso de huelga'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695566
+    m_Localized: "\xA1Huelga en {0}!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695567
+    m_Localized: "Se acab\xF3 la huelga en {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695568
+    m_Localized: "La pizza no ha convencido a nadie. Era de pi\xF1a."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695569
+    m_Localized: "Titular: \"Empresario local sustituye a su plantilla por m\xE1quinas\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695570
+    m_Localized: Tu gerente ha subido los sueldos para evitar una huelga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695571
+    m_Localized: '{0} empieza a trabajar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695572
+    m_Localized: Tu gerente ha contratado a {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695573
+    m_Localized: '{0} es el nuevo gerente'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695574
+    m_Localized: Despedido. Se ha llevado un boli.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695575
+    m_Localized: '{0} pierde dinero: revisa sueldos y precios'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695576
+    m_Localized: "Tu primo est\xE1 en el puesto pidiendo trabajo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695577
+    m_Localized: "M\xE1quina instalada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695578
+    m_Localized: "El headhunter ha tra\xEDdo perfiles nuevos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695579
+    m_Localized: Tu primo Nico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695580
+    m_Localized: "\xA1Primo! Dice mi madre que ahora tienes un negocio. \xBFMe das
+      trabajo?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695581
+    m_Localized: "Tengo doce a\xF1os, cobro poco y soy de la familia. \xBFQu\xE9
+      podr\xEDa salir mal?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695582
+    m_Localized: "\xA1Gracias, jefe! Digo... \xA1primo!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695583
+    m_Localized: '[{0}] Contratar a tu primo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695584
+    m_Localized: '[{0}] Hablar con tu primo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695585
+    m_Localized: Contrata a tu primo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695586
+    m_Localized: "Tu primo quiere trabajo. La plantilla sigue vendiendo aunque t\xFA
+      no est\xE9s en el mostrador."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695587
+    m_Localized: "Pulsa {0} para abrir la gesti\xF3n: plantilla, mejoras, m\xE1quinas
+      y precio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695588
+    m_Localized: "\xBFEmpleados? \xBFA tu edad? Yo tard\xE9 cuarenta a\xF1os en contratar
+      a mi perro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695589
+    m_Localized: Tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695590
+    m_Localized: Soy muy de gente. Sobre todo de gente que compra.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695591
+    m_Localized: "\xBFMi mayor defecto? Trabajo demasiado. Y miento en las entrevistas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695592
+    m_Localized: He exprimido limones profesionalmente. Bueno, en casa. Mucho.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695593
+    m_Localized: "\xBFD\xF3nde me veo en cinco a\xF1os? En tu silla."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695594
+    m_Localized: "Puedo empezar ahora mismo. O despu\xE9s de comer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695595
+    m_Localized: "Mi \xFAltimo trabajo fue en cripto. No preguntes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695596
+    m_Localized: Traigo buen rollo y mi propia cuchara.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695597
+    m_Localized: "Le\xED un libro de liderazgo. La portada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695598
+    m_Localized: "Soy puntual, honrado y humilde. El m\xE1s humilde."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051877695599
+    m_Localized: Solo quiero formar parte de algo. A ser posible, pagado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889792
+    m_Localized: Influencer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889793
+    m_Localized: "+15 % clientes, \u221220 % velocidad. Est\xE1 grabando stories."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889794
+    m_Localized: Becario eterno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889795
+    m_Localized: Trabaja gratis. Su moral no pasa de 40.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889796
+    m_Localized: Sobrino del alcalde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889797
+    m_Localized: Lento, pero a los inspectores de repente les surgen otros planes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889798
+    m_Localized: Coach motivacional
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889799
+    m_Localized: +10 de moral al resto. Nadie soporta su voz.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889800
+    m_Localized: "Ex-tibur\xF3n arrepentido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889801
+    m_Localized: "+1 de reputaci\xF3n cada d\xEDa. A\xFAn mira mal a la competencia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889802
+    m_Localized: Ninja del Excel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889803
+    m_Localized: "\u221210 % en todos los sueldos del negocio. Nadie sabe c\xF3mo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889804
+    m_Localized: Fan del gimnasio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889805
+    m_Localized: "+15 % velocidad. Habla de prote\xEDnas. \u22123 de moral al equipo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889806
+    m_Localized: "Fil\xF3sofo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889807
+    m_Localized: "\u221210 % velocidad, +5 de moral al equipo. Pregunta si la limonada
+      existe de verdad."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889808
+    m_Localized: Quejica profesional
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889809
+    m_Localized: "+10 % velocidad, \u22128 de moral al equipo. Se queja m\xE1s r\xE1pido
+      que nadie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889810
+    m_Localized: Perfeccionista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889811
+    m_Localized: "\u221215 % velocidad, +8 % clientes. Cada vaso es una obra de arte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889812
+    m_Localized: "Charlat\xE1n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889813
+    m_Localized: "+5 % clientes, \u221210 % velocidad. Se sabe la vida de todo el
+      mundo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889814
+    m_Localized: "Dormil\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889815
+    m_Localized: "\u221215 % velocidad, \u221210 % sueldo. La siesta no se negocia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889816
+    m_Localized: Sobrecualificado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889817
+    m_Localized: "+20 % velocidad, +30 % sueldo. Tiene dos doctorados y un lim\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889818
+    m_Localized: Fan de las cripto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889819
+    m_Localized: +5 % velocidad, un punto menos de honradez. La caja se va a la luna.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889820
+    m_Localized: Estrella del karaoke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889821
+    m_Localized: +6 de moral al equipo, +3 % clientes. Canta la carta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889822
+    m_Localized: Minimalista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889823
+    m_Localized: "\u221215 % sueldo. Tiene una camiseta. Esta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889824
+    m_Localized: Multitarea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889825
+    m_Localized: "+20 % velocidad. Su moral no pasa de 80: demasiadas pesta\xF1as
+      abiertas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889826
+    m_Localized: Madre de plantas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889827
+    m_Localized: "+4 de moral al equipo. Ha tra\xEDdo un helecho. Al helecho le va
+      genial."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889828
+    m_Localized: DJ aficionado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889829
+    m_Localized: "+8 % clientes, \u22125 % velocidad. Cada turno es una sesi\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889830
+    m_Localized: "Puntual\xEDsimo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889831
+    m_Localized: +5 % velocidad. Llega antes que el sol.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889832
+    m_Localized: La abuela de todos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889833
+    m_Localized: "+10 % clientes, \u221220 % velocidad, +3 de moral al equipo. Da
+      de comer a todos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889834
+    m_Localized: Buscavidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889835
+    m_Localized: "+10 % velocidad, te cuesta reputaci\xF3n poco a poco. Vende limonada
+      a los limoneros."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889836
+    m_Localized: Delegado sindical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889837
+    m_Localized: "+5 de moral al equipo, +10 % sueldo. Se ha le\xEDdo el contrato.
+      Entero."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889838
+    m_Localized: Exbanquero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889839
+    m_Localized: "\u22125 % en todos los sueldos, te cuesta reputaci\xF3n poco a
+      poco. Llama \"activos\" a los clientes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889840
+    m_Localized: Conspiranoico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889841
+    m_Localized: "Un punto m\xE1s de honradez, \u22125 % velocidad. Cree que los
+      limones le vigilan."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889842
+    m_Localized: Familia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889843
+    m_Localized: Cobra la mitad y es muy leal. Sobre todo a la merienda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889844
+    m_Localized: Exprimidor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889845
+    m_Localized: Azucarero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889846
+    m_Localized: Mostrador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889847
+    m_Localized: Gerente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63051881889848
+    m_Localized: "No te llega el dinero. Todav\xEDa."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

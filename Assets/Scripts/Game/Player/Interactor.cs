@@ -19,6 +19,7 @@ namespace Lemons.Game.Player
                 var cam = controller.Camera.transform;
                 if (Physics.SphereCast(cam.position, 0.12f, cam.forward, out var hit, reach, ~0, QueryTriggerInteraction.Collide))
                     found = hit.collider.GetComponentInParent<Interactable>();
+                if (found != null && !found.Available) found = null;
             }
             if (found != Current)
             {

@@ -54,5 +54,9 @@ namespace Lemons.UI
         }
 
         public static string Money(double value) => NumberFormatter.Money(value, Current);
+
+        /// <summary>Número con la coma o el punto decimal del idioma actual.</summary>
+        public static string Num(double value, string format) =>
+            value.ToString(format, Current == Language.Spanish ? CultureInfo.GetCultureInfo("es-ES") : CultureInfo.InvariantCulture);
     }
 }
