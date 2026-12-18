@@ -34,6 +34,8 @@ namespace Lemons.Game
         [SerializeField] private VehicleGarage garage;
         [SerializeField] private MapPresenter map;
         [SerializeField] private float floatRange = 40f;
+        [SerializeField] private Lemons.Game.Shop.Confetti confetti;
+        [SerializeField] private FirstPersonHands hands;
 
         public HudView Hud { get; private set; }
         public PauseMenuView PauseMenu { get; private set; }
@@ -49,6 +51,9 @@ namespace Lemons.Game
         private float speechUntil;
         private bool goalNotified;
         private GameSettings settings;
+        /// <summary>Dinero que enseña el contador: corre hacia el real en vez de saltar.</summary>
+        private double shownMoney = double.NaN;
+        private readonly System.Collections.Generic.Dictionary<(string, int), int> knownLevels = new System.Collections.Generic.Dictionary<(string, int), int>();
 
         private void Awake()
         {
@@ -85,6 +90,7 @@ namespace Lemons.Game
         {
             boot.Ctx.Sim.Events.Subscribe<SaleEvent>(OnSale);
             boot.Ctx.Sim.Events.Subscribe<TutorialStepEvent>(OnStep);
+            boot.Ctx.Sim.Events.Subscribe<LevelBoughtEvent>(OnLevel);
             Management.Subscribe();
             settings = boot.Ctx.Settings;
             Debug.Log("[Lemons] Arranque correcto: Villalimón lista");
@@ -95,6 +101,7 @@ namespace Lemons.Game
             if (boot == null || boot.Ctx == null) return;
             boot.Ctx.Sim.Events.Unsubscribe<SaleEvent>(OnSale);
             boot.Ctx.Sim.Events.Unsubscribe<TutorialStepEvent>(OnStep);
+            boot.Ctx.Sim.Events.Unsubscribe<LevelBoughtEvent>(OnLevel);
             Management.Unsubscribe();
         }
 
@@ -160,6 +167,30 @@ namespace Lemons.Game
             };
             var at = CounterOf(e.BusinessId);
             if (at.HasValue) FloatAt(at.Value + Vector3.up * 0.4f, "+" + Loc.Money(e.Amount), cls);
+            // Monedas hacia el contador: más cuanto mejor ha salido.
+            int n = e.Quality switch { ManualQuality.Perfect => 9, ManualQuality.Great => 6, ManualQuality.Good => 4, _ => 2 };
+            if (at.HasValue && TryPanel(at.Value + Vector3.up * 0.4f, out var p)) Hud.Coins(p, n);
+        }
+
+        /// <summary>Hitos de nivel (§6.2): cartel, confeti y fanfarria al cruzar 10, 25, 50...</summary>
+        private void OnLevel(LevelBoughtEvent e)
+        {
+            var key = (e.BusinessId, e.Station);
+            int before = knownLevels.TryGetValue(key, out var k) ? k : e.NewLevel - 1;
+            knownLevels[key] = e.NewLevel;
+            var def = boot.Ctx.Data.Business(e.BusinessId);
+            foreach (var m in boot.Ctx.Data.Economy.LevelMilestones)
+            {
+                if (m.Level <= before || m.Level > e.NewLevel) continue;
+                string station = Loc.T("station." + def.Stations[e.Station].Id);
+                Hud.Celebrate(Loc.T("milestone.title"), Loc.T(m.Kind == "speed" ? "milestone.speed" : "milestone.ticket",
+                    char.ToUpperInvariant(station[0]) + station.Substring(1), m.Level, m.Multiplier.ToString("0.#")));
+                sfx.Play(Sfx.CashBig);
+                if (hands != null) hands.Celebrate();
+                var at = CounterOf(e.BusinessId);
+                if (confetti != null && at.HasValue) confetti.Burst(at.Value + Vector3.up * 0.8f, 120);
+                break;
+            }
         }
 
         private Vector3? CounterOf(string businessId)
@@ -259,7 +290,11 @@ namespace Lemons.Game
             int h = (int)hour, m = (int)((hour - h) * 60);
             string clock = Loc.T("hud.day", EconomyModel.Day(econ, state.Time) + 1, $"{h:00}:{m:00}");
             // Patrimonio = dinero + parte de lo invertido en negocios (economy.json, BusinessBookValue).
-            Hud.SetTopBar(Loc.Money(state.Money), Loc.T("hud.perSecond", Loc.Money(profit)),
+            // El contador corre hacia el dinero real: subir se nota (y bajar también).
+            if (double.IsNaN(shownMoney)) shownMoney = state.Money;
+            shownMoney += (state.Money - shownMoney) * System.Math.Min(1.0, Time.unscaledDeltaTime * 7.0);
+            if (System.Math.Abs(state.Money - shownMoney) < System.Math.Max(0.005, System.Math.Abs(state.Money) * 1e-4)) shownMoney = state.Money;
+            Hud.SetTopBar(Loc.Money(shownMoney), Loc.T("hud.perSecond", Loc.Money(profit)),
                 Loc.T("hud.netWorth", Loc.Money(ctx.Sim.NetWorth())), state.Reputation, clock, Loc.T("weather." + state.WeatherId));
             Hud.SetBossTouch(st.BossTouch > 0 ? Loc.T("hud.bossTouch", $"{(int)st.BossTouch / 60}:{(int)st.BossTouch % 60:00}") : null);
 

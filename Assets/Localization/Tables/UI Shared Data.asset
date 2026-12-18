@@ -1975,6 +1975,18 @@ MonoBehaviour:
     m_Key: shop.hint
     m_Metadata:
       m_Items: []
+  - m_Id: 130778474594304
+    m_Key: milestone.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130778508148736
+    m_Key: milestone.speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130778508148737
+    m_Key: milestone.ticket
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

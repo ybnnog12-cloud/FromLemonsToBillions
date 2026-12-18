@@ -117,6 +117,17 @@ namespace Lemons.Game
             yield return Wait(0.8f);
             yield return Shot("m45-hands");
 
+            // Hito de nivel: cartel, confeti y el limón gigante del puesto.
+            var lem = sim.State.Businesses[boot.BusinessId];
+            foreach (var stn in lem.Stations) stn.Level = Mathf.Max(stn.Level, 24);
+            sim.State.Money += 1e7;
+            sim.Execute(new BuyLevelCommand { BusinessId = boot.BusinessId, Station = 0 });
+            Look(new Vector3(-2.5f, 0.15f, 1.0f), new Vector3(0, 2.0f, 8.5f));
+            yield return Wait(0.6f);
+            yield return Shot("m45-milestone");
+            yield return Wait(1.6f);
+            yield return Shot("m45-milestone-after");
+
             // Los demás locales con sus artículos.
             sim.State.Money += 50_000_000;
             foreach (var d in sim.Data.City.DistrictDefs) sim.Execute(new BuyPermitCommand { DistrictId = d.Id });

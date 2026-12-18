@@ -232,6 +232,7 @@ namespace Lemons.UI
                 int k = IngredientIndex(t.Order[i]);
                 Color col = k >= 0 ? IngredientColors[k % IngredientColors.Length] : Color.gray;
                 if (i < t.Next) col = Color.Lerp(col, Good, 0.6f);
+                if (i == t.Next) r.y -= Mathf.Abs(Mathf.Sin(Time.unscaledTime * 7f)) * 5f; // el siguiente da saltitos
                 RoundRect(p, r, 8, col, Ink, i == t.Next ? 4 : 2);
             }
             // El taco que se va montando: capas de colores.
@@ -250,6 +251,7 @@ namespace Lemons.UI
                 var r = Scale(TacoBin(i), w, h);
                 bool hover = TacoBin(i).Contains(cursor);
                 var col = IngredientColors[i % IngredientColors.Length];
+                if (hover) { float g = 3f + Mathf.Sin(Time.unscaledTime * 10f) * 2f; r = new Rect(r.x - g, r.y - g, r.width + 2 * g, r.height + 2 * g); }
                 RoundRect(p, r, 12, hover ? Color.Lerp(col, Color.white, 0.3f) : col, Ink, hover ? 4 : 2);
             }
         }
@@ -279,6 +281,8 @@ namespace Lemons.UI
                 }
             // Herramienta: esponja amarilla o chorro de agua.
             var tool = new Vector2(cursor.x * w, cursor.y * h);
+            float wob = Mathf.Sin(Time.unscaledTime * 18f) * 3f;
+            tool.x += wob;
             if (c.Phase == WashPhase.Soap) RoundRect(p, new Rect(tool.x - 16, tool.y - 11, 32, 22), 6, new Color(1f, 0.86f, 0.3f, 0.9f), Ink, 2);
             else Circle(p, tool, 16, new Color(0.5f, 0.8f, 1f, 0.6f), new Color(0.2f, 0.5f, 0.9f), 2);
         }
@@ -289,6 +293,13 @@ namespace Lemons.UI
             Circle(p, center, w * 0.46f, new Color(0.95f, 0.95f, 0.97f), Ink, 3);
             Circle(p, center, w * 0.4f, new Color(0.55f, 0.36f, 0.22f), Ink, 2);
             Circle(p, center, w * 0.36f, new Color(0.84f, 0.68f, 0.5f), null, 0);
+            // Vapor que sube del café.
+            for (int i = 0; i < 3; i++)
+            {
+                float k = Mathf.Repeat(Time.unscaledTime * 0.5f + i / 3f, 1f);
+                var at = center + new Vector2((i - 1) * w * 0.12f + Mathf.Sin(k * 6f + i) * 6f, -w * 0.42f - k * h * 0.06f);
+                Circle(p, at, 5 + k * 6, new Color(1, 1, 1, 0.35f * (1 - k)), null, 0);
+            }
             // Plantilla: puntos tenues.
             foreach (var pt in l.Template) Circle(p, new Vector2((float)pt.x * w, (float)pt.y * h), 2.5f, new Color(0.45f, 0.28f, 0.16f, 0.45f), null, 0);
             // Lo dibujado: leche blanca.

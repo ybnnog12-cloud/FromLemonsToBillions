@@ -2027,6 +2027,18 @@ MonoBehaviour:
       de cosas que dan dinero. Supuestamente."
     m_Metadata:
       m_Items: []
+  - m_Id: 130778474594304
+    m_Localized: "\xA1HITO!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130778508148736
+    m_Localized: "{0} nivel {1}: \xA1\xD7{2} de velocidad!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130778508148737
+    m_Localized: "{0} nivel {1}: \xA1\xD7{2} por venta!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

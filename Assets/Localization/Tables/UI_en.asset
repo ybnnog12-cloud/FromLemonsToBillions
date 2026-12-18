@@ -2019,6 +2019,18 @@ MonoBehaviour:
       that make you money. Allegedly.'
     m_Metadata:
       m_Items: []
+  - m_Id: 130778474594304
+    m_Localized: MILESTONE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130778508148736
+    m_Localized: "{0} level {1}: \xD7{2} speed!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130778508148737
+    m_Localized: "{0} level {1}: \xD7{2} per sale!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

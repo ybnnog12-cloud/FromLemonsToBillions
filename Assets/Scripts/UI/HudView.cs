@@ -30,6 +30,11 @@ namespace Lemons.UI
         private float hintUntil;
         private readonly List<(VisualElement el, float until)> notes = new List<(VisualElement, float)>();
         private readonly List<(Label el, float born, Vector2 pos)> floating = new List<(Label, float, Vector2)>();
+        private readonly List<(VisualElement el, float born, float dur, Vector2 from, Vector2 ctrl)> coins = new List<(VisualElement, float, float, Vector2, Vector2)>();
+        private readonly VisualElement banner;
+        private readonly Label bannerTitle, bannerText;
+        private float bannerBorn = -10, moneyPulse;
+        private const float BannerSeconds = 3.2f;
 
         public HudView(VisualElement root)
         {
@@ -49,6 +54,10 @@ namespace Lemons.UI
             clock = AddLabel(top, "clock");
             weather = AddLabel(top, "weather");
             bossTouch = AddLabel(root, "boss-touch");
+            banner = Add(root, "milestone");
+            bannerTitle = AddLabel(banner, "milestone-title");
+            bannerText = AddLabel(banner, "milestone-text");
+            banner.style.display = DisplayStyle.None;
 
             objective = Add(root, "objective");
             objectiveText = AddLabel(objective, "objective-text");
@@ -240,9 +249,68 @@ namespace Lemons.UI
             floating.Add((l, Time.unscaledTime, panelPos));
         }
 
+        /// <summary>Monedas que salen de <paramref name="from"/> y vuelan en curva hasta el contador de dinero (§16.4).</summary>
+        public void Coins(Vector2 from, int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                var c = new VisualElement { pickingMode = PickingMode.Ignore };
+                c.AddToClassList("coin");
+                c.style.left = from.x;
+                c.style.top = from.y;
+                floaters.Add(c);
+                var ctrl = from + new Vector2(Random.Range(-160f, 160f), Random.Range(-220f, -60f));
+                coins.Add((c, Time.unscaledTime + i * 0.05f, Random.Range(0.55f, 0.8f), from, ctrl));
+            }
+        }
+
+        /// <summary>Cartel grande en el centro: hitos de nivel y momentos importantes.</summary>
+        public void Celebrate(string title, string text)
+        {
+            bannerTitle.text = title;
+            bannerText.text = text;
+            banner.style.display = DisplayStyle.Flex;
+            bannerBorn = Time.unscaledTime;
+        }
+
         public void Tick()
         {
             float now = Time.unscaledTime;
+            // Monedas: curva hacia el contador y, al llegar, el contador da un saltito.
+            if (coins.Count > 0)
+            {
+                var target = Root.WorldToLocal(money.worldBound.center);
+                for (int i = coins.Count - 1; i >= 0; i--)
+                {
+                    var (el, born, dur, from, ctrl) = coins[i];
+                    float t = (now - born) / dur;
+                    if (t < 0) { el.style.opacity = 0; continue; }
+                    if (t >= 1) { el.RemoveFromHierarchy(); coins.RemoveAt(i); moneyPulse = 1; continue; }
+                    float e = t * t * (3 - 2 * t);
+                    var p = (1 - e) * (1 - e) * from + 2 * (1 - e) * e * ctrl + e * e * target;
+                    el.style.opacity = 1;
+                    el.style.left = p.x;
+                    el.style.top = p.y;
+                    float s = 1 + Mathf.Sin(t * Mathf.PI) * 0.5f;
+                    el.style.scale = new Scale(new Vector3(s * Mathf.Abs(Mathf.Cos(now * 12f + i)), s, 1));
+                }
+            }
+            moneyPulse = Mathf.Max(0, moneyPulse - Time.unscaledDeltaTime * 4f);
+            float ms = 1 + moneyPulse * 0.22f;
+            money.style.scale = new Scale(new Vector3(ms, ms, 1));
+            // Cartel de hito: entra pasándose de tamaño, se queda y se desvanece.
+            if (banner.style.display == DisplayStyle.Flex)
+            {
+                float bt = now - bannerBorn;
+                if (bt > BannerSeconds) banner.style.display = DisplayStyle.None;
+                else
+                {
+                    float pop = bt < 0.35f ? Mathf.SmoothStep(0.2f, 1.15f, bt / 0.35f) : 1 + 0.15f * Mathf.Exp(-(bt - 0.35f) * 8f);
+                    banner.style.scale = new Scale(new Vector3(pop, pop, 1));
+                    banner.style.opacity = bt > BannerSeconds - 0.5f ? (BannerSeconds - bt) / 0.5f : 1;
+                    banner.style.rotate = new Rotate(Mathf.Sin(bt * 6f) * 2f * Mathf.Exp(-bt));
+                }
+            }
             if (hint.style.display == DisplayStyle.Flex && now > hintUntil) hint.style.display = DisplayStyle.None;
             for (int i = notes.Count - 1; i >= 0; i--)
                 if (now > notes[i].until) { notes[i].el.RemoveFromHierarchy(); notes.RemoveAt(i); }

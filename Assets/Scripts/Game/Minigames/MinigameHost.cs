@@ -222,7 +222,14 @@ namespace Lemons.Game.Minigames
             var names = new string[m.Tacos.Ingredients.Count];
             for (int i = 0; i < names.Length; i++) names[i] = Loc.T("ingredient." + m.Tacos.Ingredients[i]);
             Overlay.SetGame(BusinessId, Round, names, Loc.T("mg2.serveButton"));
-            hands.SetMode(HandsMode.Serve);
+            hands.SetMode(Round switch
+            {
+                TacosMinigame _ => HandsMode.Tap,
+                CarWashMinigame _ => HandsMode.Scrub,
+                LatteMinigame _ => HandsMode.Draw,
+                HotelMinigame _ => HandsMode.Pull,
+                _ => HandsMode.Serve,
+            });
             if (Round is GymMinigame g) Feedback(Loc.T("gym.excuse." + g.Excuse), false, 99f);
         }
 
@@ -237,11 +244,13 @@ namespace Lemons.Game.Minigames
                     int bin = MinigameOverlayView.TacoBinAt(cursor, boot.Ctx.Data.Minigames.Tacos.Ingredients.Count);
                     if (bin < 0) break;
                     bool ok = t.Add(boot.Ctx.Data.Minigames.Tacos.Ingredients[bin]);
+                    hands.Poke();
                     sfx.Play(ok ? Sfx.Click : Sfx.Error);
                     if (!ok) Feedback(Loc.T("tacos.wrong"), false);
                     Overlay.SetGame(BusinessId, Round);
                     break;
                 case CarWashMinigame c:
+                    hands.SetMode(held ? HandsMode.Scrubbing : HandsMode.Scrub);
                     if (!held) break;
                     var before = c.Phase;
                     c.Brush(cursor.x, cursor.y);
@@ -249,12 +258,14 @@ namespace Lemons.Game.Minigames
                     if (before == WashPhase.Soap && c.Phase == WashPhase.Rinse) { Feedback(Loc.T("wash.rinseNow"), true); sfx.Play(Sfx.Stir); }
                     break;
                 case LatteMinigame l:
+                    hands.SetMode(held ? HandsMode.Drawing : HandsMode.Draw);
                     if (down && MinigameOverlayView.LatteServeButton.Contains(cursor)) { l.Serve(); break; }
                     if (held && !MinigameOverlayView.LatteServeButton.Contains(cursor)) l.AddPoint(cursor.x, cursor.y);
                     break;
                 case GymMinigame g:
                     if (!down && !input.Confirm.WasPressedThisFrame()) break;
                     bool hit = g.Stop();
+                    hands.Poke();
                     gymAttempt++;
                     sfx.Play(hit ? Sfx.Cash : Sfx.Error);
                     string line = Loc.T(hit ? "gym.hit." + (gymAttempt % 4) : "gym.miss." + (gymAttempt % 3));
@@ -264,7 +275,7 @@ namespace Lemons.Game.Minigames
                 case HotelMinigame ho:
                     if (ho.Phase == HotelPhase.Chocolate)
                     {
-                        if (down) { ho.Place(); sfx.Play(Sfx.Serve); }
+                        if (down) { ho.Place(); hands.Poke(); sfx.Play(Sfx.Serve); }
                         break;
                     }
                     if (down)
@@ -274,6 +285,7 @@ namespace Lemons.Game.Minigames
                             if (!ho.CornerDone(i) && (MinigameOverlayView.HotelCorner(i) - cursor).magnitude < 0.12f) dragCorner = i;
                         dragFrom = cursor;
                     }
+                    hands.SetMode(held && dragCorner >= 0 ? HandsMode.Pulling : HandsMode.Pull);
                     if (!held) { dragCorner = -1; break; }
                     if (dragCorner >= 0)
                     {

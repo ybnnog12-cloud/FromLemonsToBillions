@@ -112,6 +112,7 @@ namespace Lemons.Game.Staff
                     // Trabajando miran a los clientes; en huelga, a la calle (se les ve la cara y la pancarta).
                     Send(f, spot, spot + Front * 3f);
                     f.Body.Cheering = strike;
+                    f.Body.Working = !strike;
                     if (strike) striking.Add(f);
                     k++;
                 }
@@ -120,6 +121,7 @@ namespace Lemons.Game.Staff
                 alive.Add(st.Manager.Id);
                 var f = Ensure(st.Manager, suit);
                 f.Body.Cheering = false;
+                f.Body.Working = false;
                 Send(f, managerSpot.position, lookFront.position);
             }
             for (int i = 0; i < striking.Count; i++) striking[i].Spokesperson = i == 0;
@@ -136,6 +138,7 @@ namespace Lemons.Game.Staff
                     f.WorkerId = null;
                     f.Spokesperson = false;
                     f.Body.Cheering = false;
+                    f.Body.Working = false;
                     f.Target = door.position;
                     f.Body.Leave(door.position, false, c =>
                     {

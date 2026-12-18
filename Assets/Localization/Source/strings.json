@@ -2449,6 +2449,21 @@
       "key": "shop.hint",
       "en": "Psst: further down Main Street there's a bazaar full of things that make you money. Allegedly.",
       "es": "Psst: un poco más allá en la Calle Mayor hay un bazar lleno de cosas que dan dinero. Supuestamente."
+    },
+    {
+      "key": "milestone.title",
+      "en": "MILESTONE!",
+      "es": "¡HITO!"
+    },
+    {
+      "key": "milestone.speed",
+      "en": "{0} level {1}: ×{2} speed!",
+      "es": "{0} nivel {1}: ¡×{2} de velocidad!"
+    },
+    {
+      "key": "milestone.ticket",
+      "en": "{0} level {1}: ×{2} per sale!",
+      "es": "{0} nivel {1}: ¡×{2} por venta!"
     }
   ]
 }

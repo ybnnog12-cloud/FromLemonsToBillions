@@ -29,11 +29,15 @@ namespace Lemons.Game.Customers
         public bool Cheering { get; set; }
         /// <summary>Se ha cansado de esperar: se va pisando fuerte.</summary>
         public bool Angry { get; set; }
+        /// <summary>Empleado en su puesto: mueve los brazos sobre el mostrador.</summary>
+        public bool Working { get; set; }
+        private LimbAnimator limbs;
         public Vector3 HeadPosition => transform.position + Vector3.up * headHeight;
 
         private void Awake()
         {
             agent = GetComponent<NavMeshAgent>();
+            limbs = GetComponent<LimbAnimator>();
             block ??= new MaterialPropertyBlock();
         }
 
@@ -90,6 +94,7 @@ namespace Lemons.Game.Customers
 
         private void Update()
         {
+            if (limbs != null) limbs.Pose = Angry ? LimbPose.Angry : Cheering ? LimbPose.Cheer : Working ? LimbPose.Work : LimbPose.Idle;
             if (!agent.isOnNavMesh) return;
             bool moving = agent.velocity.sqrMagnitude > 0.05f;
             if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.05f)

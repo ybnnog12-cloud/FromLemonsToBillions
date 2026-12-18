@@ -280,3 +280,10 @@
 #mgmt .bribe { background-color: rgb(235, 215, 170); margin-left: 6px; -unity-font-style: italic; }
 #mgmt .vehicle { background-color: rgb(255, 251, 235); border-radius: 8px; padding: 6px 10px; margin-bottom: 6px; border-width: 2px; border-color: rgba(43, 38, 51, 0.3); }
 #mgmt .permit:disabled, #mgmt .unlock:disabled, #mgmt .vehicle-buy:disabled, #mgmt .bribe:disabled { background-color: rgb(225, 220, 205); }
+
+/* M4.5: monedas que vuelan al contador y cartel de hito */
+.coin { position: absolute; width: 20px; height: 20px; translate: -50% -50%; border-radius: 10px; background-color: rgb(255, 208, 40); border-width: 3px; border-color: rgb(210, 140, 20); }
+#money { transform-origin: left center; }
+#milestone { position: absolute; top: 20%; left: 25%; right: 25%; align-items: center; padding: 14px 24px; border-radius: 18px; background-color: rgba(255, 250, 230, 0.95); border-width: 4px; border-color: rgb(255, 196, 30); transform-origin: center; }
+#milestone-title { font-size: 46px; -unity-font-style: bold; color: rgb(235, 120, 20); -unity-text-align: middle-center; }
+#milestone-text { font-size: 24px; color: rgb(43, 38, 51); -unity-text-align: middle-center; white-space: normal; }

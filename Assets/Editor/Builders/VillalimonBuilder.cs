@@ -155,6 +155,7 @@ namespace Lemons.Editor.Builders
                 foreach (var r in h.GetComponentsInChildren<Renderer>())
                     if (r.name == "Mitt" || r.name == "Thumb") mittens.Add(r);
             shopBuilder.Placements(world, frames, leftHand, rightHand, mittens.ToArray());
+            StandDecor(kit, stand.transform, boot, shopBuilder.Confetti);
 
             Paco(kit, boot, sfx, hud, bench, player.transform);
             var staff = Staff(kit, world, game, boot, hud, sfx, staffDoor, machines, workerPrefab);
@@ -176,7 +177,7 @@ namespace Lemons.Editor.Builders
 
             Wire.Set(hud, ("boot", boot), ("document", doc), ("styleSheet", Load<StyleSheet>("Assets/UI/Lemons.uss")),
                 ("player", player), ("interactor", interactor), ("stand", stand), ("sfx", sfx),
-                ("host", host), ("city", cityView), ("garage", garage), ("map", map));
+                ("host", host), ("city", cityView), ("garage", garage), ("map", map), ("confetti", shopBuilder.Confetti), ("hands", hands));
 
             var volume = new GameObject("PostFx").AddComponent<Volume>();
             volume.isGlobal = true;
@@ -194,6 +195,55 @@ namespace Lemons.Editor.Builders
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.SaveAssets();
             Debug.Log("[Lemons] Escena generada: " + ScenePath);
+        }
+
+        /// <summary>El puesto crece con los hitos de nivel: luces (10), limón gigante (25), alfombra roja (50), mostrador de oro (100).</summary>
+        private static void StandDecor(BuildKit kit, Transform stand, GameBootstrap boot, Lemons.Game.Shop.Confetti confetti)
+        {
+            GameObject Tier(string name, int level)
+            {
+                var host = BuildKit.Empty("Decor_" + name, stand, Vector3.zero);
+                var visual = BuildKit.Empty("Visual", host.transform, Vector3.zero);
+                Wire.Set(host.AddComponent<LevelDecor>(), ("boot", boot), ("minLevel", level), ("visual", visual), ("confetti", confetti));
+                return visual;
+            }
+            var p = kit.Palette;
+            var bulbs = new[] { kit.Mat("BulbRed", new Color(0.95f, 0.3f, 0.3f), 0.5f, 0.4f), kit.Mat("BulbYellow", new Color(1f, 0.88f, 0.3f), 0.5f, 0.4f),
+                kit.Mat("BulbGreen", new Color(0.4f, 0.85f, 0.4f), 0.5f, 0.4f), kit.Mat("BulbBlue", new Color(0.35f, 0.65f, 0.98f), 0.5f, 0.4f) };
+            var dark = kit.Mat("Eyes", new Color(0.1f, 0.1f, 0.12f), 0, 0.5f);
+            var gold = kit.Mat("Shop_Gold", new Color(0.95f, 0.75f, 0.25f), 0.4f, 0.7f);
+
+            var lights = Tier("Lights", 10).transform;
+            lights.localPosition = new Vector3(0, 2.02f, 0.78f);
+            kit.Part("Wire", lights, kit.Box(new Vector3(2.3f, 0.012f, 0.012f), 0.004f), dark, Vector3.zero);
+            for (int i = 0; i < 10; i++)
+            {
+                float x = -1.08f + i * 0.24f;
+                kit.Part("Bulb", lights, kit.Ball(0.045f, new Vector3(1, 1.3f, 1)), bulbs[i % bulbs.Length], new Vector3(x, -0.04f - Mathf.Sin((i % 5) / 4f * Mathf.PI) * 0.05f, 0));
+            }
+
+            var lemon = Tier("GiantLemon", 25).transform;
+            lemon.localPosition = new Vector3(0, 3.2f, 0.4f);
+            kit.Part("Stick", lemon, kit.Cyl(0.03f, 0.4f, 8), dark, new Vector3(0, -0.2f, 0));
+            var spin = BuildKit.Empty("Spin", lemon, new Vector3(0, 0.25f, 0));
+            kit.Part("Lemon", spin.transform, kit.Ball(0.32f, new Vector3(1.35f, 1, 1)), kit.Mat("Lemon", new Color(1f, 0.88f, 0.15f), 0.35f, 0.3f), Vector3.zero);
+            kit.Part("Leaf", spin.transform, kit.Ball(0.12f, new Vector3(1.6f, 0.4f, 0.6f)), kit.Mat("LemonLeaf", new Color(0.35f, 0.7f, 0.3f), 0.2f, 0.1f), new Vector3(0.25f, 0.28f, 0), new Vector3(0, 0, 30));
+            spin.AddComponent<Spinner>();
+
+            var carpet = Tier("RedCarpet", 50).transform;
+            kit.Part("Carpet", carpet, kit.Box(new Vector3(1.3f, 0.02f, 2.6f), 0.005f), kit.Mat("Carpet", new Color(0.8f, 0.12f, 0.15f), 0.1f, 0.05f), new Vector3(0, 0.012f, 1.9f));
+            foreach (int k in new[] { -1, 1 })
+                foreach (float z in new[] { 1.0f, 2.3f })
+                {
+                    kit.Part("Post", carpet, kit.Cyl(0.035f, 0.85f, 10), gold, new Vector3(k * 0.75f, 0.43f, z));
+                    kit.Part("PostTop", carpet, kit.Ball(0.06f), gold, new Vector3(k * 0.75f, 0.88f, z));
+                }
+            foreach (int k in new[] { -1, 1 })
+                kit.Part("Rope", carpet, kit.Box(new Vector3(0.03f, 0.03f, 1.3f), 0.01f), kit.Mat("Rope", new Color(0.6f, 0.08f, 0.12f), 0.2f, 0.1f), new Vector3(k * 0.75f, 0.72f, 1.65f));
+
+            var counterGold = Tier("GoldCounter", 100).transform;
+            kit.Part("GoldTop", counterGold, kit.Box(new Vector3(2.38f, 0.03f, 0.83f), 0.01f), gold, new Vector3(0, 1.075f, 0));
+            kit.Part("GoldStripe", counterGold, kit.Box(new Vector3(2.23f, 0.05f, 0.73f), 0.01f), gold, new Vector3(0, 0.78f, 0));
         }
 
         // ---------------------------------------------------------------- detalles del puesto
@@ -427,13 +477,23 @@ namespace Lemons.Editor.Builders
             var cap = kit.Mat("PacoCap", new Color(0.35f, 0.32f, 0.28f), 0.1f, 0.05f);
             var dark = kit.Mat("Eyes", new Color(0.1f, 0.1f, 0.12f), 0, 0.5f);
             var v = BuildKit.Empty("Visual", root.transform, Vector3.zero).transform;
-            foreach (float lx in new[] { -0.13f, 0.13f })
-                kit.Part("Leg", v, kit.Cyl(0.09f, 0.75f, 10), trousers, new Vector3(lx, 0.38f, 0));
+            var pacoHips = new Transform[2];
+            for (int i = 0; i < 2; i++)
+            {
+                pacoHips[i] = BuildKit.Empty(i == 0 ? "HipL" : "HipR", v, new Vector3(i == 0 ? -0.13f : 0.13f, 0.75f, 0)).transform;
+                kit.Part("Leg", pacoHips[i], kit.Cyl(0.09f, 0.75f, 10), trousers, new Vector3(0, -0.37f, 0));
+            }
             kit.Part("Belly", v, kit.Ball(0.38f, new Vector3(1, 1.15f, 0.95f)), shirt, new Vector3(0, 1.05f, 0.03f));
             foreach (float sx in new[] { -0.17f, 0.17f })
                 kit.Part("Strap", v, kit.Box(new Vector3(0.06f, 0.75f, 0.84f), 0.02f), cap, new Vector3(sx, 1.12f, 0.03f));
-            foreach (float ax in new[] { -0.4f, 0.4f })
-                kit.Part("Arm", v, kit.Cyl(0.07f, 0.55f, 8), skin, new Vector3(ax, 1.05f, 0), new Vector3(0, 0, ax > 0 ? 12 : -12));
+            var pacoShoulders = new Transform[2];
+            for (int i = 0; i < 2; i++)
+            {
+                float ax = i == 0 ? -0.37f : 0.37f;
+                pacoShoulders[i] = BuildKit.Empty(i == 0 ? "ShoulderL" : "ShoulderR", v, new Vector3(ax, 1.32f, 0), new Vector3(0, 0, ax > 0 ? 12 : -12)).transform;
+                kit.Part("Arm", pacoShoulders[i], kit.Cyl(0.07f, 0.55f, 8), skin, new Vector3(0, -0.27f, 0));
+            }
+            Wire.Set(root.AddComponent<LimbAnimator>(), ("hipL", pacoHips[0]), ("hipR", pacoHips[1]), ("shoulderL", pacoShoulders[0]), ("shoulderR", pacoShoulders[1]), ("armSpread", 12f));
             var head = BuildKit.Empty("Head", v, new Vector3(0, 1.62f, 0)).transform;
             kit.Part("Face", head, kit.Ball(0.27f, new Vector3(1, 1.05f, 1)), skin, Vector3.zero);
             kit.Part("Nose", head, kit.Ball(0.07f), skin, new Vector3(0, -0.02f, 0.27f));
@@ -478,11 +538,19 @@ namespace Lemons.Editor.Builders
             var visual = BuildKit.Empty("Visual", root.transform, Vector3.zero).transform;
             var shape = BuildKit.Empty("Shape", visual, Vector3.zero).transform;
             shape.localScale = Vector3.one * scale;
-            foreach (float lx in new[] { -0.1f, 0.1f })
-                kit.Part("Leg", shape, kit.Cyl(0.08f, 0.7f, 8), trousers, new Vector3(lx, 0.35f, 0));
+            // Piernas y brazos cuelgan de caderas y hombros para poder balancearse (LimbAnimator).
+            var hips = new Transform[2];
+            for (int i = 0; i < 2; i++)
+            {
+                hips[i] = BuildKit.Empty(i == 0 ? "HipL" : "HipR", shape, new Vector3(i == 0 ? -0.1f : 0.1f, 0.7f, 0)).transform;
+                kit.Part("Leg", hips[i], kit.Cyl(0.08f, 0.7f, 8), trousers, new Vector3(0, -0.35f, 0));
+            }
             var body = kit.Part("Body", shape, kit.Cyl(0.24f, 0.65f, 12, 0.2f), white, new Vector3(0, 1.0f, 0));
-            var armL = kit.Part("ArmL", shape, kit.Cyl(0.06f, 0.5f, 8), white, new Vector3(-0.3f, 1.0f, 0), new Vector3(0, 0, -10));
-            var armR = kit.Part("ArmR", shape, kit.Cyl(0.06f, 0.5f, 8), white, new Vector3(0.3f, 1.0f, 0), new Vector3(0, 0, 10));
+            var shoulderL = BuildKit.Empty("ShoulderL", shape, new Vector3(-0.27f, 1.24f, 0), new Vector3(0, 0, -10)).transform;
+            var shoulderR = BuildKit.Empty("ShoulderR", shape, new Vector3(0.27f, 1.24f, 0), new Vector3(0, 0, 10)).transform;
+            var armL = kit.Part("ArmL", shoulderL, kit.Cyl(0.06f, 0.5f, 8), white, new Vector3(0, -0.24f, 0));
+            var armR = kit.Part("ArmR", shoulderR, kit.Cyl(0.06f, 0.5f, 8), white, new Vector3(0, -0.24f, 0));
+            Wire.Set(root.AddComponent<LimbAnimator>(), ("hipL", hips[0]), ("hipR", hips[1]), ("shoulderL", shoulderL), ("shoulderR", shoulderR));
             // Cabezones (§16.3): la cabeza mide casi un tercio del cuerpo.
             var head = kit.Part("Head", shape, kit.Ball(0.3f), white, new Vector3(0, 1.62f, 0));
             var hair = kit.Part("Hair", shape, kit.Ball(0.31f, new Vector3(1, 0.6f, 1)), white, new Vector3(0, 1.78f, -0.03f));
@@ -760,7 +828,7 @@ namespace Lemons.Editor.Builders
             var p = root.AddComponent<Pedestrian>();
             Renderer R(string n) => shape.Find(n).GetComponent<MeshRenderer>();
             Wire.Set(p, ("visual", root.transform.Find("Visual")),
-                ("shirtRenderers", new[] { R("Body"), R("ArmL"), R("ArmR") }), ("skinRenderers", new[] { R("Head") }), ("hairRenderers", new[] { R("Hair") }));
+                ("shirtRenderers", new[] { R("Body"), R("ShoulderL/ArmL"), R("ShoulderR/ArmR") }), ("skinRenderers", new[] { R("Head") }), ("hairRenderers", new[] { R("Hair") }));
             root.SetActive(false);
             return p;
         }

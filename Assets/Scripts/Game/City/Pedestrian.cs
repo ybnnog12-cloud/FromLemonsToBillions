@@ -35,8 +35,12 @@ namespace Lemons.Game.City
 
         public void Hop() => hop = 0.5f;
 
+        private LimbAnimator limbs;
+
         private void Update()
         {
+            if (limbs == null) limbs = GetComponent<LimbAnimator>();
+            if (limbs != null) limbs.Pose = hop > 0 ? LimbPose.Cheer : LimbPose.Idle;
             var moved = transform.position - last;
             last = transform.position;
             bool moving = moved.sqrMagnitude > 0.00002f;
