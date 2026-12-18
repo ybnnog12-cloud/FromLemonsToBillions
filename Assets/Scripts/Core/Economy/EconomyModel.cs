@@ -1,6 +1,7 @@
 using System;
 using Lemons.Core.Data;
 using Lemons.Core.Simulation;
+using Lemons.Core.Staff;
 
 namespace Lemons.Core.Economy
 {
@@ -53,6 +54,35 @@ namespace Lemons.Core.Economy
             return min == double.MaxValue ? 0 : min;
         }
 
+        /// <summary>
+        /// Capacidad del negocio con todas las reglas de plantilla (§8): rasgos, máquinas que trabajan solas,
+        /// estaciones vacías cubiertas por los compañeros, horas extra y huelga.
+        /// </summary>
+        public static double BusinessCapacity(GameData d, BusinessDef def, BusinessState st, out int bottleneckIndex)
+        {
+            bottleneckIndex = -1;
+            var c = d.Economy;
+            var work = d.Staff?.Work;
+            if (st.Strike == StrikeStatus.Striking) { bottleneckIndex = 0; return 0; }
+            double staffed = 0;
+            foreach (var s in st.Stations) staffed += StaffModel.StationWorkforce(d, s);
+            double min = double.MaxValue;
+            for (int i = 0; i < def.Stations.Count; i++)
+            {
+                var sdef = def.Stations[i];
+                var sst = st.Stations[i];
+                double workforce = StaffModel.StationWorkforce(d, sst);
+                if (workforce <= 0 && work != null)
+                    workforce = sst.HasMachine ? work.MachineSoloWorkforce : work.CoverShare * staffed;
+                double machine = sst.HasMachine ? sdef.MachineMult : 1.0;
+                double cap = workforce <= 0 ? 0 : LevelSpeedMult(c, sdef, sst.Level) * machine * workforce / sdef.BaseTime;
+                if (cap < min) { min = cap; bottleneckIndex = i; }
+            }
+            if (min == double.MaxValue) return 0;
+            if (st.Overtime && work != null) min *= work.OvertimeCapacityMult;
+            return min;
+        }
+
         public static double ReputationMult(EconomyConfig c, int reputation)
         {
             foreach (var t in c.ReputationTiers)
@@ -84,7 +114,8 @@ namespace Lemons.Core.Economy
             double price = ClampPrice(c, st.Price);
             double rival = Math.Min(c.MaxRivalShare, Math.Max(0, st.RivalShare));
             return def.BaseCustomersPerSecond * hourMult * weather * ReputationMult(c, g.Reputation)
-                   * st.NeighbourhoodMult * Math.Pow(price, -def.Elasticity) * (1.0 - rival);
+                   * st.NeighbourhoodMult * Math.Pow(price, -def.Elasticity) * (1.0 - rival)
+                   * StaffModel.CustomerMult(d.Staff, st);
         }
 
         /// <summary>Dinero por venta, sin el Toque del Jefe.</summary>
@@ -116,11 +147,11 @@ namespace Lemons.Core.Economy
         public static BusinessFlow Flow(GameData d, BusinessDef def, BusinessState st, GameState g)
         {
             var c = d.Economy;
-            double capacity = BusinessCapacity(c, def, st, out int bottleneck);
+            double capacity = d.Staff != null ? BusinessCapacity(d, def, st, out int bottleneck) : BusinessCapacity(c, def, st, out bottleneck);
             double demand = Demand(d, def, st, g);
             double sales = Math.Min(demand, capacity);
-            double revenue = sales * RevenuePerSale(d, def, st, g) * BossTouchMult(c, st);
-            double salaries = SalariesPerSecond(c, st);
+            double revenue = sales * RevenuePerSale(d, def, st, g) * BossTouchMult(c, st) * StaffModel.CashMult(d.Staff, st);
+            double salaries = d.Staff != null ? StaffModel.CostsPerDay(d.Staff, st) / c.SecondsPerGameDay : SalariesPerSecond(c, st);
             double upkeep = UpkeepPerSecond(c, def, st);
             return new BusinessFlow(demand, capacity, sales, revenue, salaries, upkeep, bottleneck);
         }

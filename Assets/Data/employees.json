@@ -1,0 +1,234 @@
+{
+  "Candidates": {
+    "PerBusiness": 3,
+    "HeadhunterCost": 40,
+    "AskBase": 0.7,
+    "AskPerStatPoint": 0.1,
+    "AskJitter": 0.1,
+    "StartMorale": 70
+  },
+  "Morale": {
+    "Base": 60,
+    "PerWagePercent": 1.0,
+    "OvertimePenalty": 20,
+    "CulturePerkBonus": 12,
+    "CulturePerkCostPerWorkerPerDay": 10,
+    "ReputationFactor": 0.15,
+    "ManagerBonus": 8,
+    "ApproachPerDay": 1.5,
+    "WageMultMin": 0.5,
+    "WageMultMax": 2.0
+  },
+  "Strike": {
+    "Threshold": 20,
+    "WarningDays": 1,
+    "StrikeDays": 1,
+    "WaitRecoveryPerDay": 15,
+    "EndMorale": 35,
+    "RaiseWageStep": 0.25,
+    "RaiseMoraleBoost": 30,
+    "RaiseReputation": 5,
+    "PizzaCost": 30,
+    "PizzaSuccessChance": 0.3,
+    "PizzaMoraleBoost": 25,
+    "ReplaceReputation": -20
+  },
+  "Manager": {
+    "CostByBusiness": {
+      "lemonade": 1500,
+      "tacos": 15000,
+      "carwash": 120000,
+      "cafe": 900000,
+      "gym": 7000000,
+      "hotel": 50000000,
+      "factory": 300000000,
+      "delivery": 1000000000,
+      "ai_startup": 3000000000,
+      "space": 8000000000
+    },
+    "SalaryMult": 2.0
+  },
+  "Work": {
+    "OvertimeCapacityMult": 1.25,
+    "CoverShare": 0.35,
+    "MachineSoloWorkforce": 2.0,
+    "LossPerDishonestPoint": 0.01,
+    "TipPerKindPoint": 0.03
+  },
+  "Names": [
+    "Adela",
+    "Bruno",
+    "Carmela",
+    "Dario",
+    "Elvira",
+    "Fermin",
+    "Gala",
+    "Horacio",
+    "Inés",
+    "Julian",
+    "Kira",
+    "Leandro",
+    "Marisa",
+    "Nicanor",
+    "Olga",
+    "Paulino",
+    "Quima",
+    "Remedios",
+    "Saturnino",
+    "Tomasa",
+    "Ulises",
+    "Valeria",
+    "Wenceslao",
+    "Ximena",
+    "Yago",
+    "Zoila",
+    "Anselmo",
+    "Berta",
+    "Ciriaco",
+    "Dolores",
+    "Evaristo",
+    "Filomena",
+    "Genaro",
+    "Hortensia",
+    "Isidro",
+    "Jacinta",
+    "Lorenzo",
+    "Maripaz",
+    "Nemesio",
+    "Oriol"
+  ],
+  "Traits": [
+    {
+      "Id": "influencer",
+      "CustomerMult": 1.15,
+      "SpeedMult": 0.8
+    },
+    {
+      "Id": "eternal_intern",
+      "SalaryMult": 0.0,
+      "MoraleCap": 40
+    },
+    {
+      "Id": "mayors_nephew",
+      "SpeedMult": 0.7
+    },
+    {
+      "Id": "motivational_coach",
+      "TeamMorale": 10
+    },
+    {
+      "Id": "reformed_shark",
+      "ReputationPerDay": 1
+    },
+    {
+      "Id": "excel_ninja",
+      "BusinessSalaryMult": 0.9
+    },
+    {
+      "Id": "gym_bro",
+      "SpeedMult": 1.15,
+      "TeamMorale": -3
+    },
+    {
+      "Id": "philosopher",
+      "SpeedMult": 0.9,
+      "TeamMorale": 5
+    },
+    {
+      "Id": "complainer",
+      "SpeedMult": 1.1,
+      "TeamMorale": -8
+    },
+    {
+      "Id": "perfectionist",
+      "SpeedMult": 0.85,
+      "CustomerMult": 1.08
+    },
+    {
+      "Id": "chatterbox",
+      "SpeedMult": 0.9,
+      "CustomerMult": 1.05
+    },
+    {
+      "Id": "sleepy",
+      "SpeedMult": 0.85,
+      "SalaryMult": 0.9
+    },
+    {
+      "Id": "overqualified",
+      "SpeedMult": 1.2,
+      "SalaryMult": 1.3
+    },
+    {
+      "Id": "crypto_fan",
+      "HonestyDelta": -1,
+      "SpeedMult": 1.05
+    },
+    {
+      "Id": "karaoke_star",
+      "TeamMorale": 6,
+      "CustomerMult": 1.03
+    },
+    {
+      "Id": "minimalist",
+      "SalaryMult": 0.85
+    },
+    {
+      "Id": "multitasker",
+      "SpeedMult": 1.2,
+      "MoraleCap": 80
+    },
+    {
+      "Id": "plant_parent",
+      "TeamMorale": 4
+    },
+    {
+      "Id": "amateur_dj",
+      "CustomerMult": 1.08,
+      "SpeedMult": 0.95
+    },
+    {
+      "Id": "always_punctual",
+      "SpeedMult": 1.05
+    },
+    {
+      "Id": "everyones_grandma",
+      "CustomerMult": 1.1,
+      "SpeedMult": 0.8,
+      "TeamMorale": 3
+    },
+    {
+      "Id": "hustler",
+      "SpeedMult": 1.1,
+      "ReputationPerDay": -0.5
+    },
+    {
+      "Id": "union_delegate",
+      "TeamMorale": 5,
+      "SalaryMult": 1.1
+    },
+    {
+      "Id": "former_banker",
+      "BusinessSalaryMult": 0.95,
+      "ReputationPerDay": -0.3
+    },
+    {
+      "Id": "conspiracy_buff",
+      "HonestyDelta": 1,
+      "SpeedMult": 0.95
+    },
+    {
+      "Id": "family",
+      "SalaryMult": 1.0,
+      "SpeedMult": 0.9,
+      "Weight": 0
+    }
+  ],
+  "Cousin": {
+    "Speed": 2,
+    "Kindness": 5,
+    "Honesty": 4,
+    "Trait": "family",
+    "AskMult": 0.5
+  }
+}

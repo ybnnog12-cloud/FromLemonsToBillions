@@ -13,20 +13,29 @@ namespace Lemons.Core.Simulation
         /// <summary>Avisos para la presentación (ventas, compras, tutorial).</summary>
         public EventBus Events { get; } = new EventBus();
         private double accumulator;
+        private readonly StaffSystem staff;
 
         public GameSimulation(GameData data, GameState state)
         {
             Data = data ?? throw new ArgumentNullException(nameof(data));
             State = state ?? throw new ArgumentNullException(nameof(state));
+            staff = new StaffSystem(this);
         }
 
         public static GameState NewGame(GameData data, ulong seed)
         {
-            var g = new GameState { Seed = seed, Money = data.Economy.StartingMoney };
+            var g = new GameState { Seed = seed, Money = data.Economy.StartingMoney, RngState = seed ^ 0x5DEECE66DUL };
             var first = data.Businesses.Find(b => b.UnlockCost <= 0);
-            if (first != null) g.Businesses[first.Id] = CreateBusinessState(first);
+            if (first != null)
+            {
+                g.Businesses[first.Id] = CreateBusinessState(first);
+                StaffSystem.FillCandidates(data, g, first, g.Businesses[first.Id]);
+            }
             return g;
         }
+
+        /// <summary>El primo pide trabajo en este negocio (lo llama el tutorial).</summary>
+        public void OfferCousin(string businessId) => staff.OfferCousin(businessId);
 
         public static BusinessState CreateBusinessState(BusinessDef def)
         {
@@ -80,6 +89,7 @@ namespace Lemons.Core.Simulation
                     if (st.BossTouch < dt * 0.5) st.BossTouch = 0;
                 }
             }
+            staff.Tick(dt);
             State.Time += dt;
             ApplyDailyTax();
         }
@@ -105,11 +115,18 @@ namespace Lemons.Core.Simulation
                 case BuyMachineCommand m: return BuyMachine(m);
                 case ManualSaleCommand s: return ManualSale(s);
                 case HireWorkerCommand h: return Hire(h);
+                case HireCandidateCommand hc: return staff.Hire(hc);
+                case FireWorkerCommand f: return staff.Fire(f);
+                case MoveWorkerCommand mv: return staff.Move(mv);
+                case PromoteManagerCommand pm: return staff.Promote(pm);
+                case RefreshCandidatesCommand rc: return staff.Refresh(rc);
+                case SetStaffPolicyCommand sp: return staff.SetPolicy(sp);
+                case ResolveStrikeCommand rs: return staff.ResolveStrike(rs);
                 default: return CommandResult.InvalidTarget;
             }
         }
 
-        private bool TryGet(string id, out BusinessDef def, out BusinessState st)
+        public bool TryGetBusiness(string id, out BusinessDef def, out BusinessState st)
         {
             def = Data.Business(id);
             st = null;
@@ -124,6 +141,7 @@ namespace Lemons.Core.Simulation
             if (State.Money < def.UnlockCost) return CommandResult.NotEnoughMoney;
             State.Money -= def.UnlockCost;
             State.Businesses[def.Id] = CreateBusinessState(def);
+            StaffSystem.FillCandidates(Data, State, def, State.Businesses[def.Id]);
             return CommandResult.Ok;
         }
 
@@ -132,7 +150,7 @@ namespace Lemons.Core.Simulation
 
         private CommandResult BuyLevel(BuyLevelCommand cmd)
         {
-            if (!TryGet(cmd.BusinessId, out var def, out var st)) return CommandResult.InvalidTarget;
+            if (!TryGetBusiness(cmd.BusinessId, out var def, out var st)) return CommandResult.InvalidTarget;
             if (cmd.Station < 0 || cmd.Station >= st.Stations.Count) return CommandResult.InvalidTarget;
             var station = st.Stations[cmd.Station];
             var sdef = def.Stations[cmd.Station];
@@ -150,7 +168,7 @@ namespace Lemons.Core.Simulation
 
         private CommandResult SetPrice(SetPriceCommand cmd)
         {
-            if (!TryGet(cmd.BusinessId, out _, out var st)) return CommandResult.InvalidTarget;
+            if (!TryGetBusiness(cmd.BusinessId, out _, out var st)) return CommandResult.InvalidTarget;
             if (double.IsNaN(cmd.Price)) return CommandResult.InvalidTarget;
             st.Price = EconomyModel.ClampPrice(Data.Economy, cmd.Price);
             return CommandResult.Ok;
@@ -158,7 +176,7 @@ namespace Lemons.Core.Simulation
 
         private CommandResult BuyMachine(BuyMachineCommand cmd)
         {
-            if (!TryGet(cmd.BusinessId, out var def, out var st)) return CommandResult.InvalidTarget;
+            if (!TryGetBusiness(cmd.BusinessId, out var def, out var st)) return CommandResult.InvalidTarget;
             if (cmd.Station < 0 || cmd.Station >= st.Stations.Count) return CommandResult.InvalidTarget;
             var station = st.Stations[cmd.Station];
             if (station.HasMachine) return CommandResult.AlreadyDone;
@@ -171,7 +189,7 @@ namespace Lemons.Core.Simulation
 
         private CommandResult ManualSale(ManualSaleCommand cmd)
         {
-            if (!TryGet(cmd.BusinessId, out var def, out var st)) return CommandResult.InvalidTarget;
+            if (!TryGetBusiness(cmd.BusinessId, out var def, out var st)) return CommandResult.InvalidTarget;
             var c = Data.Economy;
             double tip = c.ManualQualityTips[(int)cmd.Quality];
             double amount = EconomyModel.RevenuePerSale(Data, def, st, State) * (1.0 + tip) * EconomyModel.BossTouchMult(c, st);
@@ -188,17 +206,19 @@ namespace Lemons.Core.Simulation
 
         private CommandResult Hire(HireWorkerCommand cmd)
         {
-            if (!TryGet(cmd.BusinessId, out var def, out var st)) return CommandResult.InvalidTarget;
+            if (!TryGetBusiness(cmd.BusinessId, out var def, out var st)) return CommandResult.InvalidTarget;
             if (cmd.Station < 0 || cmd.Station >= st.Stations.Count) return CommandResult.InvalidTarget;
             if (cmd.Speed < 1 || cmd.Speed > 5) return CommandResult.InvalidTarget;
             var station = st.Stations[cmd.Station];
             station.Workers.Add(new WorkerState
             {
-                Id = $"{def.Id}.{station.Id}.{station.Workers.Count}",
+                Id = $"w{State.NextWorkerId++}",
+                Name = "?",
                 Speed = cmd.Speed,
                 Morale = Math.Max(0, Math.Min(100, cmd.Morale)),
                 SalaryPerDay = def.Stations[cmd.Station].WorkerSalaryPerDay,
             });
+            Events.Publish(new WorkerHiredEvent(def.Id, station.Workers[station.Workers.Count - 1].Id, cmd.Station, false));
             return CommandResult.Ok;
         }
     }

@@ -58,7 +58,8 @@ namespace Lemons.Editor.Builders
                 ("economyJson", Load<TextAsset>("Assets/Data/economy.json")),
                 ("businessesJson", Load<TextAsset>("Assets/Data/businesses.json")),
                 ("weatherJson", Load<TextAsset>("Assets/Data/weather.json")),
-                ("minigamesJson", Load<TextAsset>("Assets/Data/minigames.json")));
+                ("minigamesJson", Load<TextAsset>("Assets/Data/minigames.json")),
+                ("employeesJson", Load<TextAsset>("Assets/Data/employees.json")));
             var sfx = game.AddComponent<SfxPlayer>();
             var customers = game.AddComponent<CustomerManager>();
             var doc = game.AddComponent<UIDocument>();

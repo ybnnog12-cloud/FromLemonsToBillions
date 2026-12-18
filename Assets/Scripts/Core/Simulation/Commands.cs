@@ -13,5 +13,20 @@ namespace Lemons.Core.Simulation
     public sealed class ManualSaleCommand : ICommand { public string BusinessId; public ManualQuality Quality; }
     public sealed class HireWorkerCommand : ICommand { public string BusinessId; public int Station; public int Speed = 3; public double Morale = 70; }
 
-    public enum CommandResult { Ok, NotEnoughMoney, InvalidTarget, AlreadyDone }
+    // --- Plantilla (§8) ---
+    /// <summary>Contratar al candidato número <c>Candidate</c> para la estación <c>Station</c>.</summary>
+    public sealed class HireCandidateCommand : ICommand { public string BusinessId; public int Candidate; public int Station; }
+    public sealed class FireWorkerCommand : ICommand { public string BusinessId; public string WorkerId; }
+    public sealed class MoveWorkerCommand : ICommand { public string BusinessId; public string WorkerId; public int Station; }
+    public sealed class PromoteManagerCommand : ICommand { public string BusinessId; public string WorkerId; }
+    /// <summary>Pagar al headhunter para tener candidatos nuevos ya.</summary>
+    public sealed class RefreshCandidatesCommand : ICommand { public string BusinessId; }
+    /// <summary>Políticas del negocio; lo que vaya a null no cambia.</summary>
+    public sealed class SetStaffPolicyCommand : ICommand { public string BusinessId; public double? WageMult; public bool? Overtime; public bool? CulturePerk; }
+
+    public enum StrikeOption { RaiseWages, PizzaParty, ReplaceWithMachines }
+    public sealed class ResolveStrikeCommand : ICommand { public string BusinessId; public StrikeOption Option; }
+
+    /// <summary>Failed: se intentó y salió mal (la pizza no convenció), pero el coste se paga.</summary>
+    public enum CommandResult { Ok, NotEnoughMoney, InvalidTarget, AlreadyDone, Failed }
 }

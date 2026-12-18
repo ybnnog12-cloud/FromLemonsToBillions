@@ -12,7 +12,7 @@ namespace Lemons.Core.Data
             MissingMemberHandling = MissingMemberHandling.Error,
         };
 
-        public static GameData Load(string economyJson, string businessesJson, string weatherJson, string minigamesJson = null)
+        public static GameData Load(string economyJson, string businessesJson, string weatherJson, string minigamesJson = null, string employeesJson = null)
         {
             var data = new GameData
             {
@@ -20,6 +20,7 @@ namespace Lemons.Core.Data
                 Businesses = JsonConvert.DeserializeObject<List<BusinessDef>>(businessesJson, Settings),
                 Weather = JsonConvert.DeserializeObject<List<WeatherDef>>(weatherJson, Settings),
                 Minigames = minigamesJson == null ? null : JsonConvert.DeserializeObject<MinigameData>(minigamesJson, Settings),
+                Staff = employeesJson == null ? null : JsonConvert.DeserializeObject<StaffData>(employeesJson, Settings),
             };
             var errors = DataValidator.Validate(data);
             if (errors.Count > 0) throw new InvalidOperationException("Datos inválidos:\n" + string.Join("\n", errors));
@@ -78,7 +79,42 @@ namespace Lemons.Core.Data
                 foreach (var kv in w.DemandByBusiness)
                     if (d.Business(kv.Key) == null) e.Add($"Clima {w.Id}: negocio desconocido {kv.Key}");
             if (d.Minigames != null) ValidateMinigames(d.Minigames, e);
+            if (d.Staff != null) ValidateStaff(d, e);
             return e;
+        }
+
+        private static void ValidateStaff(GameData d, List<string> e)
+        {
+            var s = d.Staff;
+            if (s.Candidates == null || s.Morale == null || s.Strike == null || s.Manager == null || s.Work == null || s.Cousin == null)
+            {
+                e.Add("employees: faltan secciones (Candidates, Morale, Strike, Manager, Work, Cousin)");
+                return;
+            }
+            if (s.Candidates.PerBusiness < 1) e.Add("employees.Candidates.PerBusiness debe ser >= 1");
+            if (s.Candidates.HeadhunterCost < 0) e.Add("employees.Candidates.HeadhunterCost negativo");
+            if (s.Candidates.AskJitter < 0 || s.Candidates.AskJitter >= 1) e.Add("employees.Candidates.AskJitter fuera de [0,1)");
+            if (s.Morale.ApproachPerDay <= 0) e.Add("employees.Morale.ApproachPerDay debe ser > 0");
+            if (!(0 < s.Morale.WageMultMin && s.Morale.WageMultMin <= 1 && 1 <= s.Morale.WageMultMax)) e.Add("employees.Morale: WageMultMin <= 1 <= WageMultMax");
+            if (s.Strike.EndMorale <= s.Strike.Threshold) e.Add("employees.Strike.EndMorale debe superar Threshold");
+            if (s.Strike.WarningDays <= 0 || s.Strike.StrikeDays <= 0) e.Add("employees.Strike: días deben ser > 0");
+            if (s.Strike.PizzaSuccessChance < 0 || s.Strike.PizzaSuccessChance > 1) e.Add("employees.Strike.PizzaSuccessChance fuera de [0,1]");
+            if (s.Work.CoverShare < 0 || s.Work.CoverShare > 1) e.Add("employees.Work.CoverShare fuera de [0,1]");
+            if (s.Work.OvertimeCapacityMult < 1) e.Add("employees.Work.OvertimeCapacityMult < 1");
+            if (s.Names.Count == 0) e.Add("employees.Names vacío");
+            var ids = new HashSet<string>();
+            foreach (var t in s.Traits)
+            {
+                if (string.IsNullOrEmpty(t.Id) || !ids.Add(t.Id)) e.Add($"Rasgo con Id vacío o repetido: {t.Id}");
+                if (t.SpeedMult <= 0 || t.CustomerMult <= 0 || t.SalaryMult < 0 || t.BusinessSalaryMult <= 0) e.Add($"Rasgo {t.Id}: multiplicadores inválidos");
+                if (t.MoraleCap <= 0 || t.MoraleCap > 100) e.Add($"Rasgo {t.Id}: MoraleCap fuera de (0,100]");
+                if (t.Weight < 0) e.Add($"Rasgo {t.Id}: Weight negativo");
+            }
+            if (s.Trait(s.Cousin.Trait) == null) e.Add($"employees.Cousin.Trait desconocido: {s.Cousin.Trait}");
+            foreach (var b in d.Businesses)
+                if (!s.Manager.CostByBusiness.ContainsKey(b.Id)) e.Add($"employees.Manager.CostByBusiness: falta {b.Id}");
+            foreach (var kv in s.Manager.CostByBusiness)
+                if (d.Business(kv.Key) == null) e.Add($"employees.Manager.CostByBusiness: negocio desconocido {kv.Key}");
         }
 
         private static void ValidateMinigames(MinigameData m, List<string> e)

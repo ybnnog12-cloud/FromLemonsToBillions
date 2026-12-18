@@ -9,7 +9,9 @@ namespace Lemons.Core.Tutorial
         MeetPaco = 0,
         FirstLemonade = 1,
         FirstUpgrade = 2,
-        SaveGoal = 3,
+        /// <summary>El primo pide trabajo: primer empleado (§15, minutos 3-5).</summary>
+        FirstHire = 3,
+        SaveGoal = 4,
     }
 
     /// <summary>
@@ -24,7 +26,8 @@ namespace Lemons.Core.Tutorial
         {
             this.sim = sim;
             sim.Events.Subscribe<SaleEvent>(OnSale);
-            sim.Events.Subscribe<LevelBoughtEvent>(_ => Reach(TutorialStep.FirstUpgrade, TutorialStep.SaveGoal));
+            sim.Events.Subscribe<LevelBoughtEvent>(OnLevel);
+            sim.Events.Subscribe<WorkerHiredEvent>(_ => Reach(TutorialStep.FirstHire, TutorialStep.SaveGoal));
         }
 
         public TutorialStep Step => (TutorialStep)sim.State.TutorialStep;
@@ -36,6 +39,17 @@ namespace Lemons.Core.Tutorial
         public double Progress => Step == TutorialStep.SaveGoal && SaveGoal > 0 ? System.Math.Min(1.0, sim.State.Money / SaveGoal) : 0;
 
         public void TalkedToPaco() => Reach(TutorialStep.MeetPaco, TutorialStep.FirstLemonade);
+
+        /// <summary>Negocio donde el primo pide trabajo.</summary>
+        public string CousinBusiness { get; set; } = "lemonade";
+
+        private void OnLevel(LevelBoughtEvent e)
+        {
+            if (Step != TutorialStep.FirstUpgrade) return;
+            if (sim.Data.Staff == null) { Reach(TutorialStep.FirstUpgrade, TutorialStep.SaveGoal); return; }
+            Reach(TutorialStep.FirstUpgrade, TutorialStep.FirstHire);
+            sim.OfferCousin(CousinBusiness);
+        }
 
         private void OnSale(SaleEvent e)
         {

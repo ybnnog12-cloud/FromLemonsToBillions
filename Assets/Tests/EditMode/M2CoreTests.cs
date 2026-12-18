@@ -27,7 +27,10 @@ namespace Lemons.Tests
             ctx.Sim.Execute(new ManualSaleCommand { BusinessId = "lemonade", Quality = ManualQuality.Great });
             ctx.Sim.State.Money = 1000;
             ctx.Sim.Execute(new BuyLevelCommand { BusinessId = "lemonade", Station = 0 });
-            CollectionAssert.AreEqual(new[] { TutorialStep.FirstLemonade, TutorialStep.FirstUpgrade, TutorialStep.SaveGoal }, steps);
+            var cousin = ctx.Sim.State.Businesses["lemonade"].Candidates[0];
+            Assert.IsTrue(cousin.IsCousin, "El primo aparece el primero en la lista de candidatos");
+            ctx.Sim.Execute(new HireCandidateCommand { BusinessId = "lemonade", Candidate = 0, Station = 0 });
+            CollectionAssert.AreEqual(new[] { TutorialStep.FirstLemonade, TutorialStep.FirstUpgrade, TutorialStep.FirstHire, TutorialStep.SaveGoal }, steps);
             Assert.AreEqual(TutorialStep.SaveGoal, ctx.Tutorial.Step);
         }
 

@@ -82,6 +82,8 @@ namespace Lemons.Core.Data
         public List<WeatherDef> Weather { get; set; } = new List<WeatherDef>();
         /// <summary>Ajustes de minijuegos, clientes y tutorial (minigames.json). Puede faltar en datos de prueba.</summary>
         public MinigameData Minigames { get; set; }
+        /// <summary>Empleados, moral, huelga y gerentes (employees.json). Puede faltar en datos de prueba.</summary>
+        public StaffData Staff { get; set; }
 
         public BusinessDef Business(string id) => Businesses.Find(b => b.Id == id);
         public WeatherDef WeatherById(string id) => Weather.Find(w => w.Id == id);

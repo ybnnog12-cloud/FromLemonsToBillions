@@ -59,4 +59,31 @@ namespace Lemons.Core.Events
         public readonly Tutorial.TutorialStep Step;
         public TutorialStepEvent(Tutorial.TutorialStep step) => Step = step;
     }
+
+    public readonly struct WorkerHiredEvent
+    {
+        public readonly string BusinessId;
+        public readonly string WorkerId;
+        public readonly int Station;
+        public readonly bool ByManager;
+
+        public WorkerHiredEvent(string businessId, string workerId, int station, bool byManager)
+        {
+            BusinessId = businessId; WorkerId = workerId; Station = station; ByManager = byManager;
+        }
+    }
+
+    public enum StaffEventKind
+    {
+        StrikeWarning, StrikeStarted, StrikeEnded, PizzaFailed, ReplacedByMachines,
+        ManagerRaisedWages, ManagerPromoted, WorkerFired, CandidatesRefreshed, CousinArrived,
+    }
+
+    /// <summary>Algo ha pasado con la plantilla de un negocio (para avisos, sonidos y personajes).</summary>
+    public readonly struct StaffEvent
+    {
+        public readonly string BusinessId;
+        public readonly StaffEventKind Kind;
+        public StaffEvent(string businessId, StaffEventKind kind) { BusinessId = businessId; Kind = kind; }
+    }
 }

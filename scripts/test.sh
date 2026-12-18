@@ -12,6 +12,7 @@ fail=0
 run() {
   local platform="$1" filter="${2:-}"
   local out="$ROOT/Logs/tests/$platform${filter:+-$filter}.xml"
+  rm -f "$out"  # que un fallo de compilación no muestre resultados viejos
   echo "== $platform ${filter} =="
   "$UNITY" -batchmode -nographics -projectPath "$ROOT" -runTests -testPlatform "$platform" \
     ${filter:+-testCategory "$filter"} -testResults "$out" -logFile "$ROOT/Logs/tests/$platform.log"
