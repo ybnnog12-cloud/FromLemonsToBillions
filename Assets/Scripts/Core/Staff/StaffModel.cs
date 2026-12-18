@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Lemons.Core.Data;
 using Lemons.Core.Economy;
 using Lemons.Core.Random;
@@ -64,8 +65,14 @@ namespace Lemons.Core.Staff
         /// <summary>Clientes extra o de menos por rasgos (Influencer, DJ aficionado...).</summary>
         public static double CustomerMult(StaffData s, BusinessState b)
         {
+            // Un mismo rasgo no se acumula: diez influencers no traen diez veces más clientes que uno.
             double m = 1;
-            foreach (var w in b.AllWorkers()) m *= Trait(s, w)?.CustomerMult ?? 1.0;
+            var seen = new HashSet<string>();
+            foreach (var w in b.AllWorkers())
+            {
+                var t = Trait(s, w);
+                if (t != null && seen.Add(t.Id)) m *= t.CustomerMult;
+            }
             return m;
         }
 

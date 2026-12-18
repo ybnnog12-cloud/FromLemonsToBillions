@@ -12,7 +12,8 @@ namespace Lemons.Core.Data
             MissingMemberHandling = MissingMemberHandling.Error,
         };
 
-        public static GameData Load(string economyJson, string businessesJson, string weatherJson, string minigamesJson = null, string employeesJson = null)
+        public static GameData Load(string economyJson, string businessesJson, string weatherJson, string minigamesJson = null, string employeesJson = null,
+            string cityJson = null, string vehiclesJson = null)
         {
             var data = new GameData
             {
@@ -21,6 +22,8 @@ namespace Lemons.Core.Data
                 Weather = JsonConvert.DeserializeObject<List<WeatherDef>>(weatherJson, Settings),
                 Minigames = minigamesJson == null ? null : JsonConvert.DeserializeObject<MinigameData>(minigamesJson, Settings),
                 Staff = employeesJson == null ? null : JsonConvert.DeserializeObject<StaffData>(employeesJson, Settings),
+                City = cityJson == null ? null : JsonConvert.DeserializeObject<CityDef>(cityJson, Settings),
+                Vehicles = vehiclesJson == null ? new List<VehicleDef>() : JsonConvert.DeserializeObject<List<VehicleDef>>(vehiclesJson, Settings),
             };
             var errors = DataValidator.Validate(data);
             if (errors.Count > 0) throw new InvalidOperationException("Datos inválidos:\n" + string.Join("\n", errors));
@@ -75,9 +78,22 @@ namespace Lemons.Core.Data
                     if (s.WorkerSalaryPerDay < 0) e.Add($"{p}.{s.Id}: sueldo negativo");
                 }
             }
+            double weights = 0;
             foreach (var w in d.Weather)
+            {
                 foreach (var kv in w.DemandByBusiness)
                     if (d.Business(kv.Key) == null) e.Add($"Clima {w.Id}: negocio desconocido {kv.Key}");
+                if (w.Weight < 0) e.Add($"Clima {w.Id}: Weight negativo");
+                if (w.Next != null && d.WeatherById(w.Next) == null) e.Add($"Clima {w.Id}: Next desconocido {w.Next}");
+                weights += w.Weight;
+            }
+            if (d.Weather.Count > 0 && weights <= 0) e.Add("Ningún clima tiene peso > 0");
+            if (d.City != null) e.AddRange(City.CityModel.Validate(d.City, d.Businesses));
+            foreach (var v in d.Vehicles)
+            {
+                if (v.Speed <= 0 || v.Cost < 0) e.Add($"Vehículo {v.Id}: velocidad o precio inválidos");
+                if (d.City != null && d.City.District(v.RequiresDistrict) == null) e.Add($"Vehículo {v.Id}: barrio desconocido {v.RequiresDistrict}");
+            }
             if (d.Minigames != null) ValidateMinigames(d.Minigames, e);
             if (d.Staff != null) ValidateStaff(d, e);
             return e;

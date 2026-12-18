@@ -27,6 +27,11 @@ namespace Lemons.Core.Simulation
         public int NextWorkerId { get; set; } = 1;
         /// <summary>Último día en el que se renovaron candidatos y se aplicaron efectos diarios de la plantilla.</summary>
         public int LastStaffDay { get; set; }
+        /// <summary>Barrios con permiso municipal (§5.1). El de inicio viene abierto.</summary>
+        public List<string> Districts { get; set; } = new List<string>();
+        public List<string> Vehicles { get; set; } = new List<string>();
+        /// <summary>Último día al que se le sorteó el clima.</summary>
+        public int WeatherDay { get; set; }
     }
 
     /// <summary>Situación laboral de un negocio (§8.3).</summary>
@@ -43,6 +48,8 @@ namespace Lemons.Core.Simulation
         public double BossTouch { get; set; }
         public List<StationState> Stations { get; set; } = new List<StationState>();
         public double LifetimeRevenue { get; set; }
+        /// <summary>Dinero metido en el negocio (apertura, niveles y máquinas): base de su valor en el patrimonio.</summary>
+        public double Invested { get; set; }
         public long LifetimeSales { get; set; }
         /// <summary>Fracción de venta automática acumulada (las ventas/s no son enteras).</summary>
         public double SalesProgress { get; set; }

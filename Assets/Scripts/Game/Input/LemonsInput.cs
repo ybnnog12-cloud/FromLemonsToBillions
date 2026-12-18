@@ -14,9 +14,11 @@ namespace Lemons.Game.Input
         public readonly InputActionAsset Asset;
         public readonly InputActionMap Player, Minigame, Global;
 
-        public readonly InputAction Move, Look, Sprint, Jump, Interact, Upgrade;
+        public readonly InputAction Move, Look, Sprint, Jump, Interact, Upgrade, Vehicle;
         public readonly InputAction Squeeze, Stir, StirStick, Confirm, Skip, Leave;
-        public readonly InputAction Pause, Panel;
+        public readonly InputAction Pause, Panel, Map;
+        /// <summary>Clic izquierdo o gatillo, sostenido (arrastrar en los minijuegos de tacos, lavado y arte latte).</summary>
+        public readonly InputAction Press, Point, PointStick;
 
         /// <summary>Último dispositivo usado: cambia los rótulos de botones.</summary>
         public bool UsingGamepad { get; private set; }
@@ -49,6 +51,8 @@ namespace Lemons.Game.Input
             Interact.AddBinding("<Gamepad>/buttonWest");
             Upgrade = Player.AddAction("Upgrade", InputActionType.Button, "<Keyboard>/r");
             Upgrade.AddBinding("<Gamepad>/buttonNorth");
+            Vehicle = Player.AddAction("Vehicle", InputActionType.Button, "<Keyboard>/f");
+            Vehicle.AddBinding("<Gamepad>/rightShoulder");
 
             Squeeze = Minigame.AddAction("Squeeze", InputActionType.Button, "<Mouse>/leftButton");
             Squeeze.AddBinding("<Gamepad>/rightTrigger");
@@ -61,11 +65,18 @@ namespace Lemons.Game.Input
             Skip.AddBinding("<Gamepad>/buttonWest");
             Leave = Minigame.AddAction("Leave", InputActionType.Button, "<Mouse>/rightButton");
             Leave.AddBinding("<Gamepad>/buttonEast");
+            Press = Minigame.AddAction("Press", InputActionType.Button, "<Mouse>/leftButton");
+            Press.AddBinding("<Gamepad>/rightTrigger");
+            Press.AddBinding("<Gamepad>/buttonSouth");
+            Point = Minigame.AddAction("Point", InputActionType.PassThrough, "<Pointer>/position", expectedControlLayout: "Vector2");
+            PointStick = Minigame.AddAction("PointStick", InputActionType.Value, "<Gamepad>/leftStick", expectedControlLayout: "Vector2");
 
             Pause = Global.AddAction("Pause", InputActionType.Button, "<Keyboard>/escape");
             Pause.AddBinding("<Gamepad>/start");
             Panel = Global.AddAction("Panel", InputActionType.Button, "<Keyboard>/tab");
             Panel.AddBinding("<Gamepad>/select");
+            Map = Global.AddAction("Map", InputActionType.Button, "<Keyboard>/m");
+            Map.AddBinding("<Gamepad>/dpad/up");
 
             foreach (var map in Asset.actionMaps) map.actionTriggered += OnAnyAction;
             Global.Enable();
@@ -102,6 +113,9 @@ namespace Lemons.Game.Input
         public string SkipKey => UsingGamepad ? "X" : "E";
         public string LeaveKey => UsingGamepad ? "B" : Loc.T("key.mouseRight");
         public string PanelKey => UsingGamepad ? "Select" : Loc.T("key.panel");
+        public string VehicleKey => UsingGamepad ? "RB" : "F";
+        public string MapKey => UsingGamepad ? Loc.T("key.dpadUp") : "M";
+        public string PressKey => UsingGamepad ? "RT" : Loc.T("key.mouseLeft");
 
         public void Dispose()
         {

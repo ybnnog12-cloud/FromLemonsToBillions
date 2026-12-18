@@ -1,14 +1,16 @@
 [
   {
     "Id": "sunny",
-    "DemandByBusiness": {}
+    "DemandByBusiness": {},
+    "Weight": 5
   },
   {
     "Id": "cloudy",
     "DemandByBusiness": {
       "lemonade": 0.9,
       "carwash": 1.1
-    }
+    },
+    "Weight": 2
   },
   {
     "Id": "heatwave",
@@ -16,7 +18,8 @@
       "lemonade": 1.6,
       "gym": 0.7,
       "cafe": 0.9
-    }
+    },
+    "Weight": 2
   },
   {
     "Id": "rain",
@@ -25,12 +28,15 @@
       "carwash": 0.5,
       "cafe": 1.2,
       "delivery": 1.4
-    }
+    },
+    "Weight": 1,
+    "Next": "after_rain"
   },
   {
     "Id": "after_rain",
     "DemandByBusiness": {
       "carwash": 1.8
-    }
+    },
+    "Weight": 0
   }
 ]

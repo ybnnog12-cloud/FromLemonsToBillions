@@ -18,6 +18,8 @@ namespace Lemons.Core.Data
         /// <summary>Propina extra de una venta manual según la calidad: [Saltado, Bien, Genial, Perfecto].</summary>
         public List<double> ManualQualityTips { get; set; } = new List<double>();
         public double StartingMoney { get; set; }
+        /// <summary>Parte de lo invertido en un negocio que cuenta como su valor en el patrimonio (§6.1).</summary>
+        public double BusinessBookValue { get; set; } = 0.5;
         /// <summary>Multiplicador de clientes por hora del día (24 valores, índice = hora).</summary>
         public List<double> HourCurve { get; set; } = new List<double>();
         public List<LevelMilestone> LevelMilestones { get; set; } = new List<LevelMilestone>();
@@ -73,6 +75,10 @@ namespace Lemons.Core.Data
     {
         public string Id { get; set; }
         public Dictionary<string, double> DemandByBusiness { get; set; } = new Dictionary<string, double>();
+        /// <summary>Peso para el sorteo del clima de cada día (0 = solo aparece como consecuencia de otro).</summary>
+        public double Weight { get; set; } = 1;
+        /// <summary>Clima obligado del día siguiente (la lluvia deja "después de la lluvia").</summary>
+        public string Next { get; set; }
     }
 
     public sealed class GameData
@@ -84,6 +90,10 @@ namespace Lemons.Core.Data
         public MinigameData Minigames { get; set; }
         /// <summary>Empleados, moral, huelga y gerentes (employees.json). Puede faltar en datos de prueba.</summary>
         public StaffData Staff { get; set; }
+        /// <summary>Ciudad actual (cities/city_XX.json). Puede faltar en datos de prueba: entonces no hay barrios.</summary>
+        public CityDef City { get; set; }
+        public List<VehicleDef> Vehicles { get; set; } = new List<VehicleDef>();
+        public VehicleDef Vehicle(string id) => Vehicles.Find(v => v.Id == id);
 
         public BusinessDef Business(string id) => Businesses.Find(b => b.Id == id);
         public WeatherDef WeatherById(string id) => Weather.Find(w => w.Id == id);
@@ -94,6 +104,69 @@ namespace Lemons.Core.Data
         public LemonadeMinigameConfig Lemonade { get; set; }
         public CustomersConfig Customers { get; set; }
         public TutorialConfig Tutorial { get; set; }
+        public TacosConfig Tacos { get; set; }
+        public CarWashConfig CarWash { get; set; }
+        public LatteConfig Latte { get; set; }
+        public GymConfig Gym { get; set; }
+        public HotelConfig Hotel { get; set; }
+    }
+
+    public sealed class TacosConfig
+    {
+        /// <summary>El primero es la base (tortilla) y siempre abre la comanda.</summary>
+        public List<string> Ingredients { get; set; } = new List<string>();
+        public int OrderMin { get; set; }
+        public int OrderMax { get; set; }
+        public double PerfectSeconds { get; set; }
+        public double GreatSeconds { get; set; }
+        public int GreatMaxMistakes { get; set; }
+        public double MaxSeconds { get; set; }
+        public int ComboMax { get; set; }
+        public double ComboTipPerStep { get; set; }
+    }
+
+    public sealed class CarWashConfig
+    {
+        public int GridSize { get; set; }
+        public int Blobs { get; set; }
+        public double BlobRadius { get; set; }
+        public double BrushRadius { get; set; }
+        public double DoneThreshold { get; set; }
+        public double PerfectSeconds { get; set; }
+        public double GreatSeconds { get; set; }
+        public double MaxSeconds { get; set; }
+    }
+
+    public sealed class LatteConfig
+    {
+        public double Tolerance { get; set; }
+        public double MinPointSpacing { get; set; }
+        public double PerfectScore { get; set; }
+        public double GreatScore { get; set; }
+        public double GoodScore { get; set; }
+        public double MaxSeconds { get; set; }
+    }
+
+    public sealed class GymConfig
+    {
+        public int Attempts { get; set; }
+        public double SpinsPerSecond { get; set; }
+        public double SpeedUpPerAttempt { get; set; }
+        public double SegmentWidth { get; set; }
+        public int Excuses { get; set; }
+        public int ReputationPerPerfect { get; set; }
+        public int ReputationFloor { get; set; }
+        public double MaxSeconds { get; set; }
+    }
+
+    public sealed class HotelConfig
+    {
+        public double PerfectCornerSeconds { get; set; }
+        public double GreatCornerSeconds { get; set; }
+        public double ChocolateSwingSpeed { get; set; }
+        public double PerfectAccuracy { get; set; }
+        public double GreatAccuracy { get; set; }
+        public double MaxSeconds { get; set; }
     }
 
     /// <summary>Minijuego de limonada (§7.1). Las cantidades son fracciones de vaso/azúcar (0-1).</summary>

@@ -110,5 +110,6 @@
       "Max": 100,
       "CustomerMult": 1.15
     }
-  ]
+  ],
+  "BusinessBookValue": 0.5
 }

@@ -1,0 +1,4 @@
+[
+  { "Id": "scooter", "Speed": 11, "Cost": 450, "RequiresDistrict": "el_puerto" },
+  { "Id": "car", "Speed": 20, "Cost": 9000, "RequiresDistrict": "centro" }
+]

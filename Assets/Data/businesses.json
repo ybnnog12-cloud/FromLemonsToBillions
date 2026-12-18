@@ -6,15 +6,15 @@
     "TicketBase": 1,
     "CostRate": 1.07,
     "Elasticity": 1.4,
-    "BaseCustomersPerSecond": 0.5,
+    "BaseCustomersPerSecond": 0.4,
     "OpenHour": 6,
-    "CloseHour": 22,
+    "CloseHour": 24,
     "ManualSpeed": 0.125,
     "Stations": [
       {
         "Id": "squeeze",
         "BaseTime": 6.0,
-        "LevelCostBase": 15.0,
+        "LevelCostBase": 24.0,
         "SpeedPerLevel": 0.1,
         "WorkerSalaryPerDay": 60.0,
         "MachineCost": 250.0,
@@ -24,7 +24,7 @@
       {
         "Id": "sweeten",
         "BaseTime": 5.0,
-        "LevelCostBase": 19.5,
+        "LevelCostBase": 31.2,
         "SpeedPerLevel": 0.1,
         "WorkerSalaryPerDay": 60.0,
         "MachineCost": 250.0,
@@ -34,7 +34,7 @@
       {
         "Id": "serve",
         "BaseTime": 4.0,
-        "LevelCostBase": 24.0,
+        "LevelCostBase": 38.4,
         "SpeedPerLevel": 0.1,
         "WorkerSalaryPerDay": 60.0,
         "MachineCost": 250.0,
@@ -50,40 +50,40 @@
     "TicketBase": 6,
     "CostRate": 1.08,
     "Elasticity": 1.4,
-    "BaseCustomersPerSecond": 0.5,
+    "BaseCustomersPerSecond": 1.1,
     "OpenHour": 6,
-    "CloseHour": 22,
+    "CloseHour": 24,
     "ManualSpeed": 0.125,
     "Stations": [
       {
         "Id": "tortilla",
         "BaseTime": 6.0,
-        "LevelCostBase": 107.66,
+        "LevelCostBase": 360.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 300.95,
-        "MachineCost": 1962.52,
+        "WorkerSalaryPerDay": 90,
+        "MachineCost": 1800,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 100.32
+        "MachineUpkeepPerDay": 36.0
       },
       {
         "Id": "fill",
         "BaseTime": 6.0,
-        "LevelCostBase": 139.96,
+        "LevelCostBase": 468.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 300.95,
-        "MachineCost": 1962.52,
+        "WorkerSalaryPerDay": 90,
+        "MachineCost": 1800,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 100.32
+        "MachineUpkeepPerDay": 36.0
       },
       {
         "Id": "serve",
         "BaseTime": 6.0,
-        "LevelCostBase": 172.26,
+        "LevelCostBase": 576.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 300.95,
-        "MachineCost": 1962.52,
+        "WorkerSalaryPerDay": 90,
+        "MachineCost": 1800,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 100.32
+        "MachineUpkeepPerDay": 36.0
       }
     ]
   },
@@ -94,40 +94,40 @@
     "TicketBase": 25,
     "CostRate": 1.09,
     "Elasticity": 1.4,
-    "BaseCustomersPerSecond": 0.5,
+    "BaseCustomersPerSecond": 1.8,
     "OpenHour": 6,
     "CloseHour": 22,
     "ManualSpeed": 0.125,
     "Stations": [
       {
         "Id": "soap",
-        "BaseTime": 6.0,
-        "LevelCostBase": 517.4,
+        "BaseTime": 4.0,
+        "LevelCostBase": 3750.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 1087.17,
-        "MachineCost": 10129.1,
+        "WorkerSalaryPerDay": 300,
+        "MachineCost": 8750,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 362.39
+        "MachineUpkeepPerDay": 175.0
       },
       {
         "Id": "rinse",
-        "BaseTime": 6.0,
-        "LevelCostBase": 672.62,
+        "BaseTime": 4.0,
+        "LevelCostBase": 4875.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 1087.17,
-        "MachineCost": 10129.1,
+        "WorkerSalaryPerDay": 300,
+        "MachineCost": 8750,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 362.39
+        "MachineUpkeepPerDay": 175.0
       },
       {
         "Id": "dry",
-        "BaseTime": 6.0,
-        "LevelCostBase": 827.84,
+        "BaseTime": 4.0,
+        "LevelCostBase": 6000.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 1087.17,
-        "MachineCost": 10129.1,
+        "WorkerSalaryPerDay": 300,
+        "MachineCost": 8750,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 362.39
+        "MachineUpkeepPerDay": 175.0
       }
     ]
   },
@@ -138,50 +138,50 @@
     "TicketBase": 90,
     "CostRate": 1.1,
     "Elasticity": 1.4,
-    "BaseCustomersPerSecond": 0.5,
+    "BaseCustomersPerSecond": 1.3,
     "OpenHour": 6,
     "CloseHour": 22,
     "ManualSpeed": 0.125,
     "Stations": [
       {
         "Id": "grind",
-        "BaseTime": 6.0,
-        "LevelCostBase": 2117.18,
+        "BaseTime": 4.0,
+        "LevelCostBase": 5400.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 3443.26,
-        "MachineCost": 44189.48,
+        "WorkerSalaryPerDay": 900,
+        "MachineCost": 40500,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 1147.75
+        "MachineUpkeepPerDay": 810.0
       },
       {
         "Id": "brew",
-        "BaseTime": 6.0,
-        "LevelCostBase": 2752.34,
+        "BaseTime": 4.0,
+        "LevelCostBase": 7020.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 3443.26,
-        "MachineCost": 44189.48,
+        "WorkerSalaryPerDay": 900,
+        "MachineCost": 40500,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 1147.75
+        "MachineUpkeepPerDay": 810.0
       },
       {
         "Id": "latte_art",
-        "BaseTime": 6.0,
-        "LevelCostBase": 3387.49,
+        "BaseTime": 4.0,
+        "LevelCostBase": 8640.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 3443.26,
-        "MachineCost": 44189.48,
+        "WorkerSalaryPerDay": 900,
+        "MachineCost": 40500,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 1147.75
+        "MachineUpkeepPerDay": 810.0
       },
       {
         "Id": "serve",
-        "BaseTime": 6.0,
-        "LevelCostBase": 4022.64,
+        "BaseTime": 4.0,
+        "LevelCostBase": 10260.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 3443.26,
-        "MachineCost": 44189.48,
+        "WorkerSalaryPerDay": 900,
+        "MachineCost": 40500,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 1147.75
+        "MachineUpkeepPerDay": 810.0
       }
     ]
   },
@@ -192,40 +192,40 @@
     "TicketBase": 400,
     "CostRate": 1.11,
     "Elasticity": 1.4,
-    "BaseCustomersPerSecond": 0.5,
+    "BaseCustomersPerSecond": 0.28,
     "OpenHour": 0,
     "CloseHour": 24,
     "ManualSpeed": 0.125,
     "Stations": [
       {
         "Id": "reception",
-        "BaseTime": 6.0,
-        "LevelCostBase": 10923.39,
+        "BaseTime": 5.0,
+        "LevelCostBase": 80000.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 13182.73,
-        "MachineCost": 245645.61,
+        "WorkerSalaryPerDay": 3000,
+        "MachineCost": 200000,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 4394.24
+        "MachineUpkeepPerDay": 4000.0
       },
       {
         "Id": "sales",
-        "BaseTime": 6.0,
-        "LevelCostBase": 14200.4,
+        "BaseTime": 5.0,
+        "LevelCostBase": 104000.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 13182.73,
-        "MachineCost": 245645.61,
+        "WorkerSalaryPerDay": 3000,
+        "MachineCost": 200000,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 4394.24
+        "MachineUpkeepPerDay": 4000.0
       },
       {
         "Id": "cleaning",
-        "BaseTime": 6.0,
-        "LevelCostBase": 17477.42,
+        "BaseTime": 5.0,
+        "LevelCostBase": 128000.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 13182.73,
-        "MachineCost": 245645.61,
+        "WorkerSalaryPerDay": 3000,
+        "MachineCost": 200000,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 4394.24
+        "MachineUpkeepPerDay": 4000.0
       }
     ]
   },
@@ -236,50 +236,50 @@
     "TicketBase": 2000,
     "CostRate": 1.12,
     "Elasticity": 1.4,
-    "BaseCustomersPerSecond": 0.5,
+    "BaseCustomersPerSecond": 0.4,
     "OpenHour": 0,
     "CloseHour": 24,
     "ManualSpeed": 0.125,
     "Stations": [
       {
         "Id": "reception",
-        "BaseTime": 6.0,
-        "LevelCostBase": 64154.08,
+        "BaseTime": 5.0,
+        "LevelCostBase": 240000.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 56114.91,
-        "MachineCost": 1563595.83,
+        "WorkerSalaryPerDay": 12000,
+        "MachineCost": 1400000,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 18704.97
+        "MachineUpkeepPerDay": 28000.0
       },
       {
         "Id": "housekeeping",
-        "BaseTime": 6.0,
-        "LevelCostBase": 83400.3,
+        "BaseTime": 5.0,
+        "LevelCostBase": 312000.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 56114.91,
-        "MachineCost": 1563595.83,
+        "WorkerSalaryPerDay": 12000,
+        "MachineCost": 1400000,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 18704.97
+        "MachineUpkeepPerDay": 28000.0
       },
       {
         "Id": "minibar",
-        "BaseTime": 6.0,
-        "LevelCostBase": 102646.52,
+        "BaseTime": 5.0,
+        "LevelCostBase": 384000.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 56114.91,
-        "MachineCost": 1563595.83,
+        "WorkerSalaryPerDay": 12000,
+        "MachineCost": 1400000,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 18704.97
+        "MachineUpkeepPerDay": 28000.0
       },
       {
         "Id": "concierge",
-        "BaseTime": 6.0,
-        "LevelCostBase": 121892.74,
+        "BaseTime": 5.0,
+        "LevelCostBase": 456000.0,
         "SpeedPerLevel": 0.1,
-        "WorkerSalaryPerDay": 56114.91,
-        "MachineCost": 1563595.83,
+        "WorkerSalaryPerDay": 12000,
+        "MachineCost": 1400000,
         "MachineMult": 3.0,
-        "MachineUpkeepPerDay": 18704.97
+        "MachineUpkeepPerDay": 28000.0
       }
     ]
   },

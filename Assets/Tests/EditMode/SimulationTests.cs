@@ -57,9 +57,11 @@ namespace Lemons.Tests
         {
             var sim = TestData.NewSim();
             sim.State.Money = 100;
+            double cost = sim.LevelCost(sim.Data.Business("lemonade"), sim.State.Businesses["lemonade"].Stations[0], 1);
+            Assert.AreEqual(sim.Data.Business("lemonade").Stations[0].LevelCostBase, cost, 1e-9);
             Assert.AreEqual(CommandResult.Ok, sim.Execute(new BuyLevelCommand { BusinessId = "lemonade", Station = 0 }));
             Assert.AreEqual(2, sim.State.Businesses["lemonade"].Stations[0].Level);
-            Assert.AreEqual(85, sim.State.Money, 1e-9);
+            Assert.AreEqual(100 - cost, sim.State.Money, 1e-9);
         }
 
         [Test]

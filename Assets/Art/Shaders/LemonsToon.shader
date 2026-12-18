@@ -18,6 +18,7 @@ Shader "Lemons/Toon"
         _SpecSize ("Tamaño del brillo", Range(0.8, 0.999)) = 0.97
         _OutlineColor ("Color de contorno", Color) = (0.06, 0.05, 0.08, 1)
         _OutlineWidth ("Grosor de contorno (px a 1080p)", Range(0, 8)) = 2.2
+        [HDR] _EmissionColor ("Emisión (ventanas y farolas de noche)", Color) = (0, 0, 0, 1)
     }
 
     SubShader
@@ -41,6 +42,7 @@ Shader "Lemons/Toon"
             half _SpecSize;
             half4 _OutlineColor;
             half _OutlineWidth;
+            half4 _EmissionColor;
         CBUFFER_END
         ENDHLSL
 
@@ -119,6 +121,7 @@ Shader "Lemons/Toon"
 
                 half rim = pow(1.0 - saturate(dot(n, v)), _RimPower) * toMid;
                 col += rim * _RimStrength * _RimColor.rgb;
+                col += _EmissionColor.rgb * i.color.rgb;
 
                 col = MixFog(col, i.fog);
                 return half4(col, 1);

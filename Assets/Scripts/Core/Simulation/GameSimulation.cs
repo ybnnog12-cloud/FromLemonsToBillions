@@ -2,6 +2,7 @@ using System;
 using Lemons.Core.Data;
 using Lemons.Core.Economy;
 using Lemons.Core.Events;
+using Lemons.Core.Random;
 
 namespace Lemons.Core.Simulation
 {
@@ -25,6 +26,11 @@ namespace Lemons.Core.Simulation
         public static GameState NewGame(GameData data, ulong seed)
         {
             var g = new GameState { Seed = seed, Money = data.Economy.StartingMoney, RngState = seed ^ 0x5DEECE66DUL };
+            if (data.City != null)
+            {
+                var start = data.City.DistrictByIndex(City.CityModel.DistrictIndex(data.City, data.City.Start.X, data.City.Start.Y));
+                g.Districts.Add(start.Id);
+            }
             var first = data.Businesses.Find(b => b.UnlockCost <= 0);
             if (first != null)
             {
@@ -92,6 +98,86 @@ namespace Lemons.Core.Simulation
             staff.Tick(dt);
             State.Time += dt;
             ApplyDailyTax();
+            RollWeather();
+        }
+
+        /// <summary>Clima de cada día (§5.4): sorteo con pesos, salvo que el de ayer obligue (lluvia → después de la lluvia).</summary>
+        private void RollWeather()
+        {
+            int day = EconomyModel.Day(Data.Economy, State.Time);
+            if (day <= State.WeatherDay || Data.Weather.Count == 0) return;
+            State.WeatherDay = day;
+            var today = Data.WeatherById(State.WeatherId);
+            string next = today?.Next;
+            if (next == null)
+            {
+                double total = 0;
+                foreach (var w in Data.Weather) total += w.Weight;
+                ulong rng = State.RngState;
+                double pick = SeededRng.NextDouble(ref rng) * total;
+                State.RngState = rng;
+                foreach (var w in Data.Weather)
+                {
+                    pick -= w.Weight;
+                    if (w.Weight > 0 && pick < 0) { next = w.Id; break; }
+                }
+                next ??= Data.Weather.Find(w => w.Weight > 0).Id;
+            }
+            State.WeatherId = next;
+            Events.Publish(new WeatherChangedEvent(next));
+        }
+
+        /// <summary>Patrimonio (§6.1): dinero más el valor de los negocios. Inmuebles y lujos llegan en M7.</summary>
+        public double NetWorth()
+        {
+            double value = 0;
+            foreach (var st in State.Businesses.Values) value += st.Invested;
+            return State.Money + value * Data.Economy.BusinessBookValue;
+        }
+
+        public bool DistrictOpen(string districtId) => Data.City == null || State.Districts.Contains(districtId);
+
+        /// <summary>El negocio se puede abrir en esta ciudad y su barrio tiene permiso.</summary>
+        public bool BusinessAvailable(string businessId)
+        {
+            var city = Data.City;
+            if (city == null) return true;
+            if (!city.PlayableBusinesses.Contains(businessId)) return false;
+            var d = city.DistrictOfBusiness(businessId);
+            return d == null || State.Districts.Contains(d.Id);
+        }
+
+        /// <summary>Precio del permiso, con o sin sobre.</summary>
+        public double PermitCost(DistrictDef d, bool bribe) => bribe ? d.PermitCost * Data.City.Permits.BribeCostMult : d.PermitCost;
+
+        public bool CanBribe => Data.City?.Permits != null && State.Reputation <= Data.City.Permits.BribeMaxReputation;
+
+        private CommandResult BuyPermit(BuyPermitCommand cmd)
+        {
+            var d = Data.City?.District(cmd.DistrictId);
+            if (d == null) return CommandResult.InvalidTarget;
+            if (State.Districts.Contains(d.Id)) return CommandResult.AlreadyDone;
+            if (cmd.Bribe && !CanBribe) return CommandResult.Locked;
+            double cost = PermitCost(d, cmd.Bribe);
+            if (State.Money < cost) return CommandResult.NotEnoughMoney;
+            State.Money -= cost;
+            State.Districts.Add(d.Id);
+            if (cmd.Bribe) State.Reputation = Math.Max(-100, State.Reputation + Data.City.Permits.BribeReputation);
+            Events.Publish(new DistrictUnlockedEvent(d.Id, cmd.Bribe));
+            return CommandResult.Ok;
+        }
+
+        private CommandResult BuyVehicle(BuyVehicleCommand cmd)
+        {
+            var v = Data.Vehicle(cmd.VehicleId);
+            if (v == null) return CommandResult.InvalidTarget;
+            if (State.Vehicles.Contains(v.Id)) return CommandResult.AlreadyDone;
+            if (!DistrictOpen(v.RequiresDistrict)) return CommandResult.Locked;
+            if (State.Money < v.Cost) return CommandResult.NotEnoughMoney;
+            State.Money -= v.Cost;
+            State.Vehicles.Add(v.Id);
+            Events.Publish(new VehicleBoughtEvent(v.Id));
+            return CommandResult.Ok;
         }
 
         private void ApplyDailyTax()
@@ -110,6 +196,8 @@ namespace Lemons.Core.Simulation
             switch (command)
             {
                 case UnlockBusinessCommand u: return Unlock(u);
+                case BuyPermitCommand bp: return BuyPermit(bp);
+                case BuyVehicleCommand bv: return BuyVehicle(bv);
                 case BuyLevelCommand b: return BuyLevel(b);
                 case SetPriceCommand p: return SetPrice(p);
                 case BuyMachineCommand m: return BuyMachine(m);
@@ -138,10 +226,14 @@ namespace Lemons.Core.Simulation
             var def = Data.Business(cmd.BusinessId);
             if (def == null) return CommandResult.InvalidTarget;
             if (State.Businesses.ContainsKey(def.Id)) return CommandResult.AlreadyDone;
+            if (!BusinessAvailable(def.Id)) return CommandResult.Locked;
             if (State.Money < def.UnlockCost) return CommandResult.NotEnoughMoney;
             State.Money -= def.UnlockCost;
-            State.Businesses[def.Id] = CreateBusinessState(def);
-            StaffSystem.FillCandidates(Data, State, def, State.Businesses[def.Id]);
+            var st = CreateBusinessState(def);
+            st.Invested = def.UnlockCost;
+            State.Businesses[def.Id] = st;
+            StaffSystem.FillCandidates(Data, State, def, st);
+            Events.Publish(new BusinessUnlockedEvent(def.Id));
             return CommandResult.Ok;
         }
 
@@ -161,6 +253,7 @@ namespace Lemons.Core.Simulation
             double cost = CostMath.BulkCost(sdef.LevelCostBase, def.CostRate, station.Level - 1, count);
             if (cost > State.Money) return CommandResult.NotEnoughMoney;
             State.Money -= cost;
+            st.Invested += cost;
             station.Level += count;
             Events.Publish(new LevelBoughtEvent(def.Id, cmd.Station, station.Level, cost));
             return CommandResult.Ok;
@@ -183,6 +276,7 @@ namespace Lemons.Core.Simulation
             double cost = def.Stations[cmd.Station].MachineCost;
             if (cost > State.Money) return CommandResult.NotEnoughMoney;
             State.Money -= cost;
+            st.Invested += cost;
             station.HasMachine = true;
             return CommandResult.Ok;
         }
@@ -192,7 +286,8 @@ namespace Lemons.Core.Simulation
             if (!TryGetBusiness(cmd.BusinessId, out var def, out var st)) return CommandResult.InvalidTarget;
             var c = Data.Economy;
             double tip = c.ManualQualityTips[(int)cmd.Quality];
-            double amount = EconomyModel.RevenuePerSale(Data, def, st, State) * (1.0 + tip) * EconomyModel.BossTouchMult(c, st);
+            double amount = EconomyModel.RevenuePerSale(Data, def, st, State) * (1.0 + tip + Math.Max(0, cmd.ExtraTip)) * EconomyModel.BossTouchMult(c, st);
+            if (cmd.ReputationDelta != 0) State.Reputation = Math.Max(-100, Math.Min(100, State.Reputation + cmd.ReputationDelta));
             State.Money += amount;
             State.DayProfit += amount;
             State.TotalEarned += amount;

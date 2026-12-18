@@ -86,4 +86,29 @@ namespace Lemons.Core.Events
         public readonly StaffEventKind Kind;
         public StaffEvent(string businessId, StaffEventKind kind) { BusinessId = businessId; Kind = kind; }
     }
+
+    public readonly struct DistrictUnlockedEvent
+    {
+        public readonly string DistrictId;
+        public readonly bool Bribed;
+        public DistrictUnlockedEvent(string districtId, bool bribed) { DistrictId = districtId; Bribed = bribed; }
+    }
+
+    public readonly struct BusinessUnlockedEvent
+    {
+        public readonly string BusinessId;
+        public BusinessUnlockedEvent(string businessId) { BusinessId = businessId; }
+    }
+
+    public readonly struct VehicleBoughtEvent
+    {
+        public readonly string VehicleId;
+        public VehicleBoughtEvent(string vehicleId) { VehicleId = vehicleId; }
+    }
+
+    public readonly struct WeatherChangedEvent
+    {
+        public readonly string WeatherId;
+        public WeatherChangedEvent(string weatherId) { WeatherId = weatherId; }
+    }
 }
