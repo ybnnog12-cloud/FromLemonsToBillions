@@ -60,7 +60,12 @@ namespace Lemons.Core.Simulation
                 State.DayProfit += revenue - costs;
                 State.TotalEarned += revenue;
                 st.LifetimeRevenue += revenue;
-                if (st.BossTouch > 0) st.BossTouch = Math.Max(0, st.BossTouch - dt);
+                if (st.BossTouch > 0)
+                {
+                    // Restar 0,1 en double deja residuos de ~1e-16: por debajo de medio tick se da por agotado.
+                    st.BossTouch -= dt;
+                    if (st.BossTouch < dt * 0.5) st.BossTouch = 0;
+                }
             }
             State.Time += dt;
             ApplyDailyTax();

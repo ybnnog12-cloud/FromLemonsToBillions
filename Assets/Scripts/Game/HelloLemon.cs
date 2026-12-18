@@ -7,6 +7,8 @@ namespace Lemons.Game
     {
         [SerializeField] private string message = "Hola, limón";
 
+        private void Start() => Debug.Log("[Lemons] Arranque correcto: " + message);
+
         private void OnGUI()
         {
             var style = new GUIStyle(GUI.skin.label) { fontSize = 48, alignment = TextAnchor.MiddleCenter };
